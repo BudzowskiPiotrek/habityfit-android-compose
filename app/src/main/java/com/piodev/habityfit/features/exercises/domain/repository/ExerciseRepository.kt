@@ -1,6 +1,6 @@
 package com.piodev.habityfit.features.exercises.domain.repository
 
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 import kotlinx.coroutines.flow.Flow
 
 interface ExerciseRepository {

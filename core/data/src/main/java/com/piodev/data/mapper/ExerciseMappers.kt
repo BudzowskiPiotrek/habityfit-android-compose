@@ -5,6 +5,7 @@ import com.piodev.data.model.MuscleGroup
 import com.piodev.database.entities.ExerciseEntity
 import com.piodev.database.entities.MuscleGroupEntity
 import com.piodev.database.entities.ExerciseMuscleGroupEntity
+import com.piodev.database.model.ExerciseWithMuscleGroups
 import com.piodev.database.model.SyncStatus
 import com.piodev.network.dto.sync.ExerciseDto
 import com.piodev.network.dto.sync.MuscleGroupDto
@@ -73,6 +74,10 @@ fun ExerciseDto.toDomain() = Exercise(
     description = this.description,
     imageUrl = this.imageUrl,
     equipmentType = this.equipmentType
+)
+
+fun ExerciseWithMuscleGroups.toDomain() = exercise.toDomain(
+    muscleGroups = muscleGroups.map { it.toDomain() }
 )
 
 fun ExerciseEntity.toDomain(muscleGroups: List<MuscleGroup> = emptyList()) = Exercise(

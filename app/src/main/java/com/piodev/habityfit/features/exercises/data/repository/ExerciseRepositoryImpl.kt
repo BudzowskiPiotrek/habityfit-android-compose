@@ -1,10 +1,10 @@
 package com.piodev.habityfit.features.exercises.data.repository
 
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.model.Exercise
 import com.piodev.database.dao.ExerciseDao
-import com.piodev.habityfit.features.exercises.data.mapper.toDomain
 import com.piodev.habityfit.features.exercises.domain.repository.ExerciseRepository
 import kotlinx.coroutines.flow.Flow
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 

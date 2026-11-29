@@ -1,6 +1,6 @@
 package com.piodev.habityfit.features.exercises.presentation.state
 
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 import com.piodev.habityfit.features.graphics.domain.model.ExerciseProgressSeries
 
 data class ExercisesState(
