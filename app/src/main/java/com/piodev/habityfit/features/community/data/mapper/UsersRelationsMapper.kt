@@ -1,9 +1,10 @@
 package com.piodev.habityfit.features.community.data.mapper
 
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.model.User
 import com.piodev.database.entities.UserRelationEntity
 import com.piodev.database.model.SyncStatus
 import com.piodev.database.model.UserRelationWithUser
-import com.piodev.habityfit.features.community.domain.model.User
 import com.piodev.habityfit.features.community.domain.model.UserRelationCreate
 import com.piodev.habityfit.features.community.domain.model.UserRelations
 

@@ -1,6 +1,6 @@
 package com.piodev.habityfit.features.community.domain.repository
 
-import com.piodev.habityfit.features.community.domain.model.User
+import com.piodev.data.model.User
 import kotlinx.coroutines.flow.Flow
 
 interface SettingsRepository {

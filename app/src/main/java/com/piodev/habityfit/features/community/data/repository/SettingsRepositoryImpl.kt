@@ -2,9 +2,9 @@ package com.piodev.habityfit.features.community.data.repository
 
 import com.piodev.database.dao.UserDao
 import com.piodev.database.model.SyncStatus
-import com.piodev.habityfit.features.community.data.mapper.toDomain
-import com.piodev.habityfit.features.community.data.mapper.toEntity
-import com.piodev.habityfit.features.community.domain.model.User
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.mapper.toEntity
+import com.piodev.data.model.User
 import com.piodev.habityfit.features.community.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

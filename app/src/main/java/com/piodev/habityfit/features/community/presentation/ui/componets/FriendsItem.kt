@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
 
-import com.piodev.habityfit.features.community.domain.model.User
+import com.piodev.data.model.User
 
 @Composable
 fun FriendItem(

@@ -1,5 +1,6 @@
 package com.piodev.habityfit.features.auth.data.repository
 
+import com.piodev.data.mapper.toDomain
 import com.piodev.data.mapper.toEntity
 import com.piodev.data.repository.SyncRepository
 import com.piodev.database.AppDatabase
@@ -13,8 +14,7 @@ import com.piodev.network.dto.request.LoginRequestDto
 import com.piodev.network.dto.response.ApiResponse
 import com.piodev.network.dto.response.LoginResponseDto
 import com.piodev.habityfit.core.config.LimitsConfig
-import com.piodev.habityfit.features.auth.data.mapper.toDomain
-import com.piodev.habityfit.features.auth.domain.model.User
+import com.piodev.data.model.User
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -126,7 +126,7 @@ class AuthRepositoryImpl @Inject constructor(
         // 01/01/2000 00:00:00 UTC
         userDao.insert(userEntity)
 
-        return Result.success(loginData.toDomain())
+        return Result.success(loginData.user.toDomain())
     }
 
     private fun mapRegisterError(code: Int): String = when (code) {

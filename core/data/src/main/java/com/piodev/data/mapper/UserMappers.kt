@@ -40,18 +40,21 @@ fun UserEntity.toDomain() = User(
     termsAcceptedAt = this.termsAcceptedAt
 )
 
-fun User.toEntity(passwordHash: String = ""): UserEntity = UserEntity(
+fun User.toEntity(
+    existingEntity: UserEntity? = null,
+    passwordHash: String = ""
+): UserEntity = UserEntity(
     email = this.email,
     passwordHash = passwordHash,
     fullName = this.fullName,
     sex = this.sex,
     birthDate = this.birthDate,
     height = this.height,
-    lastSyncDate = null,
-    termsAcceptedAt = this.termsAcceptedAt,
-    ID = this.id.ifBlank { UUID.randomUUID().toString() },
-    CREATED_AT = System.currentTimeMillis(),
-    UPDATED_AT = null,
+    lastSyncDate = existingEntity?.lastSyncDate,
+    termsAcceptedAt = this.termsAcceptedAt ?: existingEntity?.termsAcceptedAt,
+    ID = this.id.ifBlank { existingEntity?.ID ?: UUID.randomUUID().toString() },
+    CREATED_AT = existingEntity?.CREATED_AT ?: System.currentTimeMillis(),
+    UPDATED_AT = existingEntity?.let { System.currentTimeMillis() },
     DELETED_AT = null,
     SYNC_STATUS = SyncStatus.PENDING
 )
@@ -200,17 +203,18 @@ fun BodyEntity.toDomain() = BodyMeasurement(
     bodyWater = this.bodyWater
 )
 
-fun BodyMeasurement.toEntity(): BodyEntity {
+fun BodyMeasurement.toEntity(existingEntity: BodyEntity? = null): BodyEntity {
+    val now = System.currentTimeMillis()
     val entity = BodyEntity(
-        idUser = this.idUser,
+        idUser = this.idUser.ifBlank { existingEntity?.idUser ?: "" },
         date = this.date,
         weight = this.weight,
         muscleMass = this.muscleMass,
         fatMass = this.fatMass,
         bodyWater = this.bodyWater,
-        ID = this.id,
-        CREATED_AT = System.currentTimeMillis(),
-        UPDATED_AT = null,
+        ID = this.id.ifBlank { existingEntity?.ID ?: UUID.randomUUID().toString() },
+        CREATED_AT = existingEntity?.CREATED_AT ?: now,
+        UPDATED_AT = now,
         DELETED_AT = null,
         SYNC_STATUS = SyncStatus.PENDING
     )
