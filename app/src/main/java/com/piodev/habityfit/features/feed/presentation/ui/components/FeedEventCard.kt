@@ -22,7 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
-import com.piodev.habityfit.features.feed.domain.model.FeedEvent
+import com.piodev.data.model.FeedEvent
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

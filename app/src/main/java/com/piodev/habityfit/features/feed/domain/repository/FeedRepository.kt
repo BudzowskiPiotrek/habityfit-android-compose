@@ -1,7 +1,7 @@
 package com.piodev.habityfit.features.feed.domain.repository
 
 import com.piodev.database.model.FeedEventType
-import com.piodev.habityfit.features.feed.domain.model.FeedEvent
+import com.piodev.data.model.FeedEvent
 import kotlinx.coroutines.flow.Flow
 
 interface FeedRepository {

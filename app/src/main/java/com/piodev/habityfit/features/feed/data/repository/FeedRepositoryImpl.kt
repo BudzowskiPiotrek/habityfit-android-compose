@@ -1,11 +1,11 @@
 package com.piodev.habityfit.features.feed.data.repository
 
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.mapper.toEntity
+import com.piodev.data.model.FeedEvent
 import com.piodev.database.dao.FeedEventDao
 import com.piodev.database.model.FeedEventType
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
-import com.piodev.habityfit.features.feed.data.mapper.toDomain
-import com.piodev.habityfit.features.feed.data.mapper.toEntity
-import com.piodev.habityfit.features.feed.domain.model.FeedEvent
 import com.piodev.habityfit.features.feed.domain.repository.FeedRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
