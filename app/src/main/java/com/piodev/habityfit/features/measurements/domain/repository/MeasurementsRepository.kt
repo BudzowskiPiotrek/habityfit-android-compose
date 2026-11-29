@@ -1,20 +1,20 @@
 package com.piodev.habityfit.features.measurements.domain.repository
 
-import com.piodev.habityfit.features.measurements.domain.model.Body
+import com.piodev.data.model.BodyMeasurement
 import kotlinx.coroutines.flow.Flow
 
 interface MeasurementsRepository {
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // LECTURA
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    fun getBodyData(userId: String): Flow<List<Body>>
-    suspend fun getBodyById(id: String): Body?
+    fun getBodyData(userId: String): Flow<List<BodyMeasurement>>
+    suspend fun getBodyById(id: String): BodyMeasurement?
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // ESCRITURA
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    suspend fun saveBodyData(userId: String, body: Body)
-    suspend fun updateBody(body: Body)
+    suspend fun saveBodyData(userId: String, body: BodyMeasurement)
+    suspend fun updateBody(body: BodyMeasurement)
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // BORRAR

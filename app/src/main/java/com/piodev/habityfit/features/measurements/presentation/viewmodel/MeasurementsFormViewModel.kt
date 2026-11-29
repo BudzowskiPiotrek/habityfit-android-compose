@@ -8,7 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.piodev.habityfit.core.config.LimitsConfig
 import com.piodev.habityfit.core.util.normalizeDouble
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
-import com.piodev.habityfit.features.measurements.domain.model.Body
+import com.piodev.data.model.BodyMeasurement
 import com.piodev.habityfit.features.measurements.domain.repository.MeasurementsRepository
 import com.piodev.habityfit.features.measurements.presentation.state.MeasurementsState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -52,8 +52,9 @@ class MeasurementsFormViewModel @Inject constructor(
             state = state.copy(isLoading = true)
             val userId = authRepository.getCurrentUser().first()?.id ?: ""
             if (userId.isNotBlank()) {
-                val measurement = Body(
+                val measurement = BodyMeasurement(
                     id = state.id ?: "",
+                    idUser = userId,
                     date = state.date,
                     weight = w,
                     muscleMass = state.muscleMass.toDoubleOrNull(),
