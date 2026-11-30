@@ -1,7 +1,7 @@
 package com.piodev.habityfit.features.routine.presentation.state
 
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
-import com.piodev.habityfit.features.routine.domain.model.RoutineExercise
+import com.piodev.data.model.Exercise
+import com.piodev.data.model.RoutineExercise
 
 data class RoutineEditorState(
     val routineId: String? = null,

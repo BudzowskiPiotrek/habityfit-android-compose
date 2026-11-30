@@ -17,7 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 import com.piodev.habityfit.features.graphics.domain.model.ExerciseProgressSeries
 import com.piodev.habityfit.features.graphics.domain.model.ProgressMetric
 import com.piodev.habityfit.features.graphics.presentation.state.ExerciseSeriesUiItem
@@ -29,6 +29,7 @@ fun ExerciseDetailOverlay(
     series: ExerciseProgressSeries?,
     onClose: () -> Unit
 ) {
+    val description = exercise.description
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -51,10 +52,10 @@ fun ExerciseDetailOverlay(
                 }
             }
 
-            if (!exercise.description.isNullOrBlank()) {
+            if (!description.isNullOrBlank()) {
                 item {
                     Text(
-                        text = exercise.description,
+                        text = description,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         textAlign = TextAlign.Justify,

@@ -15,7 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 
 @Composable
 fun ExerciseCard(
@@ -23,6 +23,8 @@ fun ExerciseCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {}
 ) {
+    val equipmentType = exercise.equipmentType
+
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -51,10 +53,10 @@ fun ExerciseCard(
                     color = MaterialTheme.colorScheme.secondary
                 )
             }
-            if (exercise.equipment != null) {
+            if (equipmentType != null) {
                 Text(
                     text = stringResource(R.string.exercises_card_equipment_text)
-                            + exercise.equipment,
+                            + equipmentType,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

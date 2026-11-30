@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.piodev.database.model.Sex
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
-import com.piodev.habityfit.features.community.domain.model.User
+import com.piodev.data.model.User
 import com.piodev.habityfit.features.community.domain.repository.SettingsRepository
 import com.piodev.habityfit.features.community.presentation.state.SettingsState
 import dagger.hilt.android.lifecycle.HiltViewModel

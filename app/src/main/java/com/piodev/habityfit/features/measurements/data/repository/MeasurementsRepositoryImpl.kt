@@ -1,9 +1,9 @@
 package com.piodev.habityfit.features.measurements.data.repository
 
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.mapper.toEntity
+import com.piodev.data.model.BodyMeasurement
 import com.piodev.database.dao.BodyDao
-import com.piodev.habityfit.features.measurements.data.mapper.toDomain
-import com.piodev.habityfit.features.measurements.data.mapper.toEntity
-import com.piodev.habityfit.features.measurements.domain.model.Body
 import com.piodev.habityfit.features.measurements.domain.repository.MeasurementsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -15,28 +15,28 @@ class MeasurementsRepositoryImpl @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // LECTURA
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    override fun getBodyData(userId: String): Flow<List<Body>> {
+    override fun getBodyData(userId: String): Flow<List<BodyMeasurement>> {
         return dao.getHistoryByUserId(userId).map { list -> list.map { it.toDomain() } }
     }
 
-    override suspend fun getBodyById(id: String): Body? {
+    override suspend fun getBodyById(id: String): BodyMeasurement? {
         return dao.getBodyById(id)?.toDomain()
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // ESCRITURA
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    override suspend fun saveBodyData(userId: String, body: Body) {
-        val bodyEntity = body.toEntity(userId)
+    override suspend fun saveBodyData(userId: String, body: BodyMeasurement) {
+        val bodyEntity = body.copy(idUser = userId).toEntity()
         dao.insert(bodyEntity)
     }
 
-    override suspend fun updateBody(body: Body) {
+    override suspend fun updateBody(body: BodyMeasurement) {
 
         val existing = dao.getBodyById(body.id)
         if (existing != null) {
 
-            dao.update(body.toEntity(existing.idUser, existing))
+            dao.update(body.copy(idUser = existing.idUser).toEntity(existing))
         }
     }
 

@@ -19,13 +19,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSet
+import com.piodev.data.model.ExerciseSet
 import androidx.compose.ui.text.input.KeyboardType
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
 
 @Composable
 fun SetEditorRow(
-    set: WorkoutSet,
+    set: ExerciseSet,
     onEvent: (SetEvent) -> Unit
 ) {
     var repsText by remember(set.id) { mutableStateOf(set.reps.toString()) }

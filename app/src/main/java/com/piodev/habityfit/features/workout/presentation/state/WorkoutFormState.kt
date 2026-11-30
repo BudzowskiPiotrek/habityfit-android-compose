@@ -1,6 +1,6 @@
 package com.piodev.habityfit.features.workout.presentation.state
 
-import com.piodev.habityfit.features.routine.domain.model.Routine
+import com.piodev.data.model.Routine
 
 data class WorkoutFormState(
     val workoutId: String? = null,

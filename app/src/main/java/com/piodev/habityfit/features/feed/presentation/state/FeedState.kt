@@ -1,6 +1,6 @@
 package com.piodev.habityfit.features.feed.presentation.state
 
-import com.piodev.habityfit.features.feed.domain.model.FeedEvent
+import com.piodev.data.model.FeedEvent
 
 data class FeedState(
     val events: List<FeedEvent> = emptyList(),

@@ -20,7 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
-import com.piodev.habityfit.features.routine.domain.model.Routine
+import com.piodev.data.model.Routine
 
 
 @Composable
@@ -43,6 +43,7 @@ fun RoutineSelectionItem(
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
     ) {
+        val description = routine.description
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -57,9 +58,9 @@ fun RoutineSelectionItem(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                if (!routine.description.isNullOrBlank()) {
+                if (!description.isNullOrBlank()) {
                     Text(
-                        text = routine.description,
+                        text = description,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 6,

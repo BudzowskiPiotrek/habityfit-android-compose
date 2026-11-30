@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_DURATION
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSession
+import com.piodev.data.model.WorkoutSession
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi

@@ -1,5 +1,21 @@
 # Historial de Cambios
 
+## 2026-11-30 — Unificación de modelos y mappers en `:core:data`
+
+- **Fecha:** 2026-11-30
+- **Descripción:** Se completó la unificación de los modelos de dominio y mappers duplicados entre `:core:data` y los features. Se migraron a `:core:data` los modelos de `User`, `FeedEvent`, `Exercise`/`MuscleGroup`, `BodyMeasurement`, `Routine`/`RoutineExercise`/`RoutineRequest` y `WorkoutSession`/`WorkoutExercise`/`ExerciseSet`, eliminando los modelos y mappers duplicados de auth, community, feed, exercises, measurements, routine y workout. Se añadieron los mappers de relaciones en core (`ExerciseWithMuscleGroups`, `RoutineWithExercises`, `RoutineRequestWithDetails`, `WorkoutSessionWithExercises` y `WorkoutExerciseWithDetails`), se conservaron IDs, fechas y `SYNC_STATUS`, y se actualizaron imports, tipos y smart casts afectados. `GraphicsMapper` se mantuvo en su ubicación por contener lógica de UI.
+- **Motivo:** Eliminar la deuda técnica de mappers y modelos duplicados, dejando una única fuente de verdad por transformación y un único modelo de dominio compartido entre features.
+- **Archivos afectados:** `core/data/src/main/java/com/piodev/data/mapper/*`, `core/data/src/main/java/com/piodev/data/model/*`, modelos y mappers de `features/auth`, `features/community`, `features/feed`, `features/exercises`, `features/measurements`, `features/routine` y `features/workout`, repositorios e interfaces que los consumen, `app/src/main/java/com/piodev/habityfit/features/workout/data/repository/WorkoutRepositoryImpl.
+- **Verificación:** Implementación completada en 6 fases. Las 6 fases fueron subidas y validadas por el usuario.
+
+## 2026-11-27 — Preparación del repositorio para publicación y auditoría de seguridad
+
+- **Fecha:** 2026-11-27
+- **Descripción:** Preparación del repositorio para hacerse público: README reescrito y actualizado, capturas de la app añadidas en `.dock/`, licencia Apache-2.0 y badges. Se realizó una revisión de secretos en el árbol y en todo el historial (sin hallazgos) y una auditoría de seguridad. Se registraron en `TASK.md` las tareas aprobadas: unificar mappers duplicados, cifrar Room, eliminar restos de `TOKEN_APP`, eliminar `PASSWORD_HASH` y añadir tests.
+- **Motivo:** Publicar el cliente Android con documentación y licencia correctas, y dejar planificadas las mejoras de seguridad y deuda técnica detectadas.
+- **Archivos afectados:** `README.md`, `LICENSE`, `.dock/1784625201453.jpg`, `.dock/1784625203852.jpg`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Revisión de los ficheros trackeados y del historial de git sin secretos; `local.properties` nunca versionado. Licencia Apache-2.0 oficial añadida.
+
 ## 2026-11-15 — Inicialización del entorno de agente
 
 - **Fecha:** 2026-11-15

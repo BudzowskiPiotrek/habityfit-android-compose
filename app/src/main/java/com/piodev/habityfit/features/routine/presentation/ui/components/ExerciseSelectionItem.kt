@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
-import com.piodev.habityfit.features.routine.domain.model.RoutineExercise
+import com.piodev.data.model.RoutineExercise
 
 @Composable
 fun ExerciseSelectionItem(

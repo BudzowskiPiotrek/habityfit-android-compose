@@ -14,16 +14,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.piodev.habityfit.features.measurements.domain.model.Body
+import com.piodev.data.model.BodyMeasurement
 import java.text.SimpleDateFormat
 import java.util.*
 import com.piodev.habityfit.R
 
 @Composable
 fun MeasurementsMedicionItem(
-    medicion: Body,
+    medicion: BodyMeasurement,
     modifier: Modifier = Modifier
 ) {
+    val fatMass = medicion.fatMass
     val dateFormatter = remember { SimpleDateFormat("dd MMM yyyy", Locale.getDefault()) }
     val formattedDate = dateFormatter.format(Date(medicion.date))
 
@@ -88,15 +89,15 @@ fun MeasurementsMedicionItem(
                         modifier = Modifier.weight(1f)
                     )
                 }
-                medicion.fatMass?.let {
+                fatMass?.let {
                     MeasurementsMetricChip(
                         label = stringResource(R.string.measurements_metric_fat_text),
                         value = "$it kg",
                         modifier = Modifier.weight(1f)
                     )
                 }
-                if (medicion.fatMass != null && medicion.weight > 0) {
-                    val fatPercentage = (medicion.fatMass / medicion.weight) * 100
+                if (fatMass != null && medicion.weight > 0) {
+                    val fatPercentage = (fatMass / medicion.weight) * 100
                     val formattedPercent = "%.1f".format(fatPercentage)
 
                     MeasurementsMetricChip(
@@ -119,8 +120,8 @@ fun MeasurementsMedicionItem(
                     )
                 }
 
-                if (medicion.fatMass != null && medicion.weight > 0) {
-                    val leanBodyMass = medicion.weight - medicion.fatMass
+                if (fatMass != null && medicion.weight > 0) {
+                    val leanBodyMass = medicion.weight - fatMass
                     val bmr = 370 + (21.6 * leanBodyMass)
 
                     MeasurementsMetricChip(

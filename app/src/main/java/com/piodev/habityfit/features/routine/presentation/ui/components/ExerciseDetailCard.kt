@@ -31,13 +31,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.features.exercises.presentation.ui.componets.ExercisePatternViewer
-import com.piodev.habityfit.features.routine.domain.model.RoutineExercise
+import com.piodev.data.model.RoutineExercise
 
 @Composable
 fun ExerciseDetailCard(
     exercise: RoutineExercise,
     onClick: (() -> Unit)? = null
 ) {
+    val targetWeight = exercise.targetWeight
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -107,9 +108,9 @@ fun ExerciseDetailCard(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.Bottom
                     ) {
-                        if (exercise.targetWeight != null) {
+                        if (targetWeight != null) {
                             Text(
-                                text = "Peso objetivo: ${exercise.targetWeight} kg",
+                                text = "Peso objetivo: ${targetWeight} kg",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

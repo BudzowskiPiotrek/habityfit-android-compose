@@ -15,7 +15,8 @@ fun FeedEventEntity.toDomain() = FeedEvent(
     eventType = this.eventType,
     exerciseId = this.exerciseId,
     metricValue = this.metricValue,
-    customText = this.customText
+    customText = this.customText,
+    createdAt = this.CREATED_AT
 )
 
 fun FeedEvent.toEntity(): FeedEventEntity = FeedEventEntity(
@@ -25,8 +26,8 @@ fun FeedEvent.toEntity(): FeedEventEntity = FeedEventEntity(
     metricValue = this.metricValue,
     customText = this.customText,
     ID = this.id.ifBlank { UUID.randomUUID().toString() },
-    CREATED_AT = System.currentTimeMillis(),
-    UPDATED_AT = null,
+    CREATED_AT = this.createdAt.takeIf { it > 0L } ?: System.currentTimeMillis(),
+    UPDATED_AT = System.currentTimeMillis(),
     DELETED_AT = null,
     SYNC_STATUS = SyncStatus.PENDING
 )

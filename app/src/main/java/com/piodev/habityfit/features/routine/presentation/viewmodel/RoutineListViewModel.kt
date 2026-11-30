@@ -13,10 +13,10 @@ import com.piodev.habityfit.core.config.LimitsConfig.MAX_SETS
 import com.piodev.habityfit.core.util.normalizeDouble
 import com.piodev.habityfit.core.util.normalizeForSearch
 import com.piodev.habityfit.core.util.normalizeInt
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 import com.piodev.habityfit.features.exercises.domain.repository.ExerciseRepository
-import com.piodev.habityfit.features.routine.domain.model.Routine
-import com.piodev.habityfit.features.routine.domain.model.RoutineExercise
+import com.piodev.data.model.Routine
+import com.piodev.data.model.RoutineExercise
 import com.piodev.habityfit.features.routine.domain.repository.RoutineRepository
 import com.piodev.habityfit.features.routine.presentation.state.ExerciseConfigForm
 import com.piodev.habityfit.features.routine.presentation.state.RoutineEditorState
@@ -114,6 +114,7 @@ class RoutineListViewModel @Inject constructor(
         viewModelScope.launch {
             val newExercise = RoutineExercise(
                 id = "",
+                routineId = routineId,
                 exerciseId = exercise.id,
                 name = exercise.name,
                 sets = sets,

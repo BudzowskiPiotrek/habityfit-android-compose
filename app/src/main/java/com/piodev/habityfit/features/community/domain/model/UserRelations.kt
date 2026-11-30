@@ -1,5 +1,6 @@
 package com.piodev.habityfit.features.community.domain.model
 
+import com.piodev.data.model.User
 import com.piodev.database.model.RelationStatus
 
 data class UserRelations (

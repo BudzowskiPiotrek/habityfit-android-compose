@@ -6,5 +6,6 @@ data class WorkoutExercise(
     val exerciseName: String = "",
     val order: Int,
     val sets: List<ExerciseSet> = emptyList(),
-    val restSecond: Int
+    val restSecond: Int,
+    val imageUrl: String? = null
 )

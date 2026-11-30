@@ -9,5 +9,5 @@ data class User(
     val sex: Sex?,
     val birthDate: Long?,
     val height: Double?,
-    val termsAcceptedAt: Long?
+    val termsAcceptedAt: Long? = null
 )

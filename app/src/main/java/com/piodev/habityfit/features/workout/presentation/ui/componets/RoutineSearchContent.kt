@@ -36,9 +36,9 @@ import com.piodev.habityfit.R
 fun RoutineSearchContent(
     query: String,
     onQueryChange: (String) -> Unit,
-    results: List<com.piodev.habityfit.features.routine.domain.model.Routine>,
+    results: List<com.piodev.data.model.Routine>,
     isSearching: Boolean,
-    onRoutineSelected: (com.piodev.habityfit.features.routine.domain.model.Routine) -> Unit
+    onRoutineSelected: (com.piodev.data.model.Routine) -> Unit
 ) {
     Column(
         modifier = Modifier

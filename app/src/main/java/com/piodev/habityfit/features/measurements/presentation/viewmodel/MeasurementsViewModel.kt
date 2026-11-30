@@ -3,7 +3,7 @@ package com.piodev.habityfit.features.measurements.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
-import com.piodev.habityfit.features.measurements.domain.model.Body
+import com.piodev.data.model.BodyMeasurement
 import com.piodev.habityfit.features.measurements.domain.repository.MeasurementsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -24,7 +24,7 @@ class MeasurementsViewModel @Inject constructor(
     // STATE
     ////////////////////////////////////////////////////////////////////////////////////////////////
     @OptIn(ExperimentalCoroutinesApi::class)
-    val measurements: StateFlow<List<Body>> = authRepository.getCurrentUser()
+    val measurements: StateFlow<List<BodyMeasurement>> = authRepository.getCurrentUser()
         .flatMapLatest { user ->
             if (user != null) repository.getBodyData(user.id)
             else flowOf(emptyList())
