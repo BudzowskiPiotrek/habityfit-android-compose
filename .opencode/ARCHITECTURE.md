@@ -46,10 +46,10 @@ Carpetas excluidas de la documentación por ser generadas o configuración local
 
 Aplicación Android **offline-first** organizada en módulos por capas:
 
-- `:app` concentra la capa de presentación y la lógica por feature. Cada feature sigue, con distinto grado de completitud, la estructura `data` (repositorios y mappers), `domain` (modelos y contratos de repositorio) y `presentation` (estado, UI Compose y ViewModel).
+- `:app` concentra la capa de presentación y la lógica por feature. Cada feature sigue, con distinto grado de completitud, la estructura `data` (repositorios), `domain` (contratos de repositorio y modelos exclusivos del feature) y `presentation` (estado, UI Compose y ViewModel).
 - `:core:database` es la fuente de verdad local (Room).
 - `:core:network` encapsula la API remota (Retrofit) y la sesión JWT.
-- `:core:data` implementa la sincronización entre red y base de datos y los mappers de transporte.
+- `:core:data` implementa la sincronización entre red y base de datos, los mappers de transporte y los modelos de dominio compartidos entre features.
 
 Patrón **MVVM** con Hilt para inyección de dependencias. La UI observa estado de ViewModels/Flows y Room.
 
