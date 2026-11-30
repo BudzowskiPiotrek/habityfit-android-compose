@@ -94,7 +94,6 @@ sdk.dir=/path/to/Android/Sdk
 BASE_URL=https://your-api-host/
 
 # :app
-TOKEN_APP=
 LINK_APK=
 EMAIL_APP=
 ```
@@ -102,7 +101,6 @@ EMAIL_APP=
 | Key | Module | Used for |
 |---|---|---|
 | `BASE_URL` | `:core:network` | Retrofit base URL |
-| `TOKEN_APP` | `:app` | App token exposed through `BuildConfig` |
 | `LINK_APK` | `:app` | Download/update link shown by the update-required screen |
 | `EMAIL_APP` | `:app` | Contact address used by the feed header |
 

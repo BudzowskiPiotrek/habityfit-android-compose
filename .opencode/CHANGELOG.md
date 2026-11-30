@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-11-30 — Eliminación de `TOKEN_APP`
+
+- **Fecha:** 2026-11-30
+- **Descripción:** Se eliminó la constante `TOKEN_APP`, que ya no se utilizaba tras retirar el token del registro. Se quitó `const val TOKEN_APP` de `LimitsConfig`, el `buildConfigField("TOKEN_APP", ...)` de Gradle y las referencias del README (clave de `local.properties` y fila de la tabla).
+- **Motivo:** Reducir superficie y evitar manejar un secreto innecesario en el cliente.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/core/config/LimitsConfig.kt`, `app/build.gradle.kts`, `README.md` y `.opencode/CHANGELOG.md`.
+- **Verificación:** Validado por el usuario; no quedan referencias activas a `TOKEN_APP` en código, Gradle ni documentación (solo menciones históricas).
+
 ## 2026-11-30 — Unificación de modelos y mappers en `:core:data`
 
 - **Fecha:** 2026-11-30
