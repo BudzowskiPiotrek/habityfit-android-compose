@@ -1,7 +1,7 @@
 package com.piodev.habityfit.features.routine.domain.usecase
 
 import com.piodev.habityfit.core.util.normalizeForSearch
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 import com.piodev.habityfit.features.exercises.domain.repository.ExerciseRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

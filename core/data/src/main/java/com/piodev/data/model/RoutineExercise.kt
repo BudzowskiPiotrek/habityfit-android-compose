@@ -8,5 +8,7 @@ data class RoutineExercise(
     val sets: Int,
     val reps: Int,
     val targetWeight: Double?,
-    val restSecond: Int
+    val restSecond: Int,
+    val name: String = "",
+    val imageUrl: String? = null
 )

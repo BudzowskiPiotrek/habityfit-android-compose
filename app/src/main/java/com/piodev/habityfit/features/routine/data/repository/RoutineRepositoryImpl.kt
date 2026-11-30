@@ -1,16 +1,16 @@
 package com.piodev.habityfit.features.routine.data.repository
 
 import android.util.Log
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.mapper.toEntity
 import com.piodev.database.dao.RoutineDao
 import com.piodev.database.dao.RoutineExerciseDao
 import com.piodev.database.dao.RoutineRequestDao
 import com.piodev.database.model.SyncStatus
-import com.piodev.habityfit.features.routine.data.mapper.toDomain
-import com.piodev.habityfit.features.routine.data.mapper.toEntity
 import com.piodev.habityfit.features.routine.domain.repository.RoutineRepository
-import com.piodev.habityfit.features.routine.domain.model.Routine
-import com.piodev.habityfit.features.routine.domain.model.RoutineExercise
-import com.piodev.habityfit.features.routine.domain.model.RoutineRequest
+import com.piodev.data.model.Routine
+import com.piodev.data.model.RoutineExercise
+import com.piodev.data.model.RoutineRequest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -47,7 +47,7 @@ class RoutineRepositoryImpl @Inject constructor(
         exercises: List<RoutineExercise>,
         userId: String
     ) {
-        val routineEntity = routine.toEntity(userId)
+        val routineEntity = routine.copy(userId = userId).toEntity()
         dao.insert(routineEntity)
 
         val relationEntities = exercises.map { it.toEntity(routineEntity.ID) }

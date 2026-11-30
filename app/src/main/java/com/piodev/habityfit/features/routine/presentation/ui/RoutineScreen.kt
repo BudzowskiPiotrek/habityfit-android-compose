@@ -67,7 +67,7 @@ fun RoutineScreen(
             AlertModalInfo(
                 description = stringResource(
                     R.string.routine_description_Alert_modal,
-                    state.friends.find { it.friend.id == state.pendingRequest?.targetUserId }
+                    state.friends.find { it.friend.id == state.pendingRequest?.receiverId }
                         ?.friend?.email ?: "")
             )
         },

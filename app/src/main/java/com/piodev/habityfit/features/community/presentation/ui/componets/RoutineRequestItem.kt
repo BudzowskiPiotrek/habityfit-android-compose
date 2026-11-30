@@ -22,7 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
-import com.piodev.habityfit.features.community.domain.model.RoutineRequest
+import com.piodev.data.model.RoutineRequest
 
 
 @Composable

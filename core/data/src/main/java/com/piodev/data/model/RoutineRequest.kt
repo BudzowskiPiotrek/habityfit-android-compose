@@ -8,4 +8,6 @@ data class RoutineRequest(
     val receiverId: String,
     val routineId: String,
     val status: RequestStatus,
+    val senderEmail: String = "",
+    val routineName: String = ""
 )

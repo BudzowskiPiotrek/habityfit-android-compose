@@ -1,9 +1,9 @@
 package com.piodev.habityfit.features.community.data.repository
 
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.model.RoutineRequest
 import com.piodev.database.dao.RoutineRequestDao
 import com.piodev.database.model.RequestStatus
-import com.piodev.habityfit.features.community.data.mapper.toDomain
-import com.piodev.habityfit.features.community.domain.model.RoutineRequest
 import com.piodev.habityfit.features.community.domain.repository.RoutineRequestRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

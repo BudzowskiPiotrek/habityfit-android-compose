@@ -10,7 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.stringResource
 import com.piodev.habityfit.R
@@ -56,7 +56,7 @@ fun ExerciseSearchContent(
                 ListItem(
                     headlineContent = { Text(exercise.name) },
                     supportingContent = {
-                        Text(exercise.equipment ?: stringResource(R.string.routine_search_exercise_equipment_text))
+                        Text(exercise.equipmentType ?: stringResource(R.string.routine_search_exercise_equipment_text))
                     },
                     modifier = Modifier.clickable {
                         onExerciseSelected(exercise)

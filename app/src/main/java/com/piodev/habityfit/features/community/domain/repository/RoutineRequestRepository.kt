@@ -1,6 +1,6 @@
 package com.piodev.habityfit.features.community.domain.repository
 
-import com.piodev.habityfit.features.community.domain.model.RoutineRequest
+import com.piodev.data.model.RoutineRequest
 import kotlinx.coroutines.flow.Flow
 
 interface RoutineRequestRepository {

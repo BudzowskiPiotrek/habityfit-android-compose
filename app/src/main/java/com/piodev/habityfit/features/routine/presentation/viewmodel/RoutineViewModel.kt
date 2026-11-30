@@ -6,7 +6,8 @@ import com.piodev.data.repository.SyncRepository
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.habityfit.features.community.domain.model.UserRelations
 import com.piodev.habityfit.features.community.domain.repository.FriendsRepository
-import com.piodev.habityfit.features.routine.domain.model.RoutineRequest
+import com.piodev.data.model.RoutineRequest
+import com.piodev.database.model.RequestStatus
 import com.piodev.habityfit.features.routine.domain.repository.RoutineRepository
 import com.piodev.habityfit.features.routine.presentation.state.RoutineState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -41,8 +42,11 @@ class RoutineViewModel @Inject constructor(
         _state.update {
             it.copy(
                 pendingRequest = RoutineRequest(
-                    targetUserId = relation.friend.id,
-                    routineId = routineId
+                    id = "",
+                    senderId = "",
+                    receiverId = relation.friend.id,
+                    routineId = routineId,
+                    status = RequestStatus.PENDING
                 )
             )
         }

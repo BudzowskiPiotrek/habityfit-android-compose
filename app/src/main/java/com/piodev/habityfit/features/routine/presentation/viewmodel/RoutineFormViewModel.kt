@@ -4,8 +4,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.piodev.habityfit.features.exercises.domain.repository.ExerciseRepository
-import com.piodev.habityfit.features.routine.domain.model.Routine
-import com.piodev.habityfit.features.routine.domain.model.RoutineExercise
+import com.piodev.data.model.Routine
+import com.piodev.data.model.RoutineExercise
 import com.piodev.habityfit.features.routine.domain.repository.RoutineRepository
 import com.piodev.habityfit.features.routine.presentation.state.RoutineEditorState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,7 +24,7 @@ import com.piodev.habityfit.core.util.normalizeDouble
 import com.piodev.habityfit.core.util.normalizeForSearch
 import com.piodev.habityfit.core.util.normalizeInt
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
-import com.piodev.habityfit.features.exercises.domain.model.Exercise
+import com.piodev.data.model.Exercise
 import com.piodev.habityfit.features.routine.presentation.state.ExerciseConfigForm
 import kotlinx.coroutines.flow.first
 
@@ -107,6 +107,7 @@ class RoutineFormViewModel @Inject constructor(
         state.selectedExerciseForConfig?.let { exercise ->
             val newList = state.selectedExercises + RoutineExercise(
                 id = "",
+                routineId = "",
                 exerciseId = exercise.id,
                 name = exercise.name,
                 order = state.selectedExercises.size,
@@ -140,12 +141,13 @@ class RoutineFormViewModel @Inject constructor(
             state = state.copy(isLoading = true)
             try {
                 val currentId = state.routineId ?: ""
+                val userId = authRepository.getCurrentUser().first()?.id ?: ""
                 val routine = Routine(
                     id = currentId,
+                    userId = userId,
                     name = state.name,
                     description = state.description
                 )
-                val userId = authRepository.getCurrentUser().first()?.id ?: ""
                 if (state.routineId.isNullOrBlank()) {
                     routineRepository.saveRoutineWithExercises(
                         routine = routine,
@@ -199,7 +201,7 @@ class RoutineFormViewModel @Inject constructor(
                     state = state.copy(
                         name = routine.name,
                         description = routine.description ?: "",
-                        selectedExercises = routine.exercises ?: emptyList(),
+                        selectedExercises = routine.exercises,
                         isDataLoaded = true
                     )
                 } else {
