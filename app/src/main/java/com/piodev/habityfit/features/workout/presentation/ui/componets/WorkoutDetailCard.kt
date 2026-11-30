@@ -14,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSession
+import com.piodev.data.model.WorkoutSession
 import java.text.SimpleDateFormat
 import java.util.*
 import com.piodev.habityfit.R
@@ -26,6 +26,7 @@ fun WorkoutDetailCard(
     onFinishSessionClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val notes = session.notes
     val dateFormatter = remember { SimpleDateFormat("dd MMM yyyy", Locale.getDefault()) }
     val formattedDate = dateFormatter.format(Date(session.date))
 
@@ -99,10 +100,10 @@ fun WorkoutDetailCard(
                 }
             }
 
-            if (!session.notes.isNullOrBlank()) {
+            if (!notes.isNullOrBlank()) {
                 Row(verticalAlignment = Alignment.Top) {
                     Text(
-                        text = session.notes,
+                        text = notes,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 3,

@@ -3,7 +3,7 @@ package com.piodev.habityfit.features.workout.presentation.viewmodel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSession
+import com.piodev.data.model.WorkoutSession
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*

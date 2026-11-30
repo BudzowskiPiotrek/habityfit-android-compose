@@ -14,10 +14,9 @@ import com.piodev.database.entities.WorkoutSessionEntity
 import com.piodev.database.model.FeedEventType
 import com.piodev.database.model.SyncStatus
 import com.piodev.habityfit.features.feed.domain.repository.FeedRepository
-import com.piodev.data.mapper.toDomain as coreToDomain
-import com.piodev.habityfit.features.workout.data.mapper.toDomain
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSession
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSet
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.model.ExerciseSet
+import com.piodev.data.model.WorkoutSession
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -51,7 +50,7 @@ class WorkoutRepositoryImpl @Inject constructor(
         return workDao.getSessionByIdFlow(sessionId).map { it?.toDomain() }
     }
 
-    override fun getSetsForExercise(workoutExerciseId: String): Flow<List<WorkoutSet>> {
+    override fun getSetsForExercise(workoutExerciseId: String): Flow<List<ExerciseSet>> {
         return setDao.getSetsByWorkoutExercise(workoutExerciseId)
             .map { entities -> entities.map { it.toDomain() } }
     }
@@ -69,7 +68,7 @@ class WorkoutRepositoryImpl @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     override suspend fun updateSet(
         workoutExerciseId: String,
-        set: WorkoutSet
+        set: ExerciseSet
     ) {
         val entity = ExerciseSetEntity(
             ID = set.id,
@@ -111,7 +110,7 @@ class WorkoutRepositoryImpl @Inject constructor(
         // Fase 2: obtener exercicios de la rutina y creamos lista de ejercicios y sets a insertar
 
         val routineWithEx = routineDao.getRoutineWithExercises(routineId)
-            .map { it.coreToDomain() }.first() ?: return
+            .map { it.toDomain() }.first() ?: return
 
         val exercisesToInsert = mutableListOf<WorkoutExerciseEntity>()
         val setsToInsert = mutableListOf<ExerciseSetEntity>()

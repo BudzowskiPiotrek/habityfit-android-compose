@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
 import com.piodev.habityfit.features.exercises.presentation.ui.componets.ExercisePatternViewer
-import com.piodev.habityfit.features.workout.domain.model.WorkoutExercise
+import com.piodev.data.model.WorkoutExercise
 
 @Composable
 fun RoutineDetailCard(
@@ -94,7 +94,7 @@ fun RoutineDetailCard(
                     contentAlignment = Alignment.TopStart
                 ) {
                     Text(
-                        text = workout.name,
+                        text = workout.exerciseName,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontWeight = FontWeight.ExtraBold,

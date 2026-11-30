@@ -8,7 +8,7 @@ import com.piodev.habityfit.core.config.LimitsConfig.MAX_SET_RPE
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_SET_WEIGHT
 import com.piodev.habityfit.core.util.normalizeDouble
 import com.piodev.habityfit.core.util.normalizeInt
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSet
+import com.piodev.data.model.ExerciseSet
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -28,7 +28,7 @@ class SetEditViewModel @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     private var currentWorkoutExerciseId: String? = null
     private var restSecondsForExercise: Int = 0
-    private val _setsState = MutableStateFlow<List<WorkoutSet>>(emptyList())
+    private val _setsState = MutableStateFlow<List<ExerciseSet>>(emptyList())
     val setsState = _setsState.asStateFlow()
     private val _timerValue = MutableStateFlow(0)
     val timerValue = _timerValue.asStateFlow()
@@ -112,7 +112,7 @@ class SetEditViewModel @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     private fun updateSet(
         setId: String,
-        update: (WorkoutSet) -> WorkoutSet
+        update: (ExerciseSet) -> ExerciseSet
     ) {
         val current = _setsState.value.toMutableList()
         val index = current.indexOfFirst { it.id == setId }
@@ -123,7 +123,7 @@ class SetEditViewModel @Inject constructor(
         debounceUpdate(updated)
     }
 
-    private fun debounceUpdate(set: WorkoutSet) {
+    private fun debounceUpdate(set: ExerciseSet) {
         val exerciseId = currentWorkoutExerciseId ?: return
         updateJobs[set.id]?.cancel()
         updateJobs[set.id] = viewModelScope.launch {

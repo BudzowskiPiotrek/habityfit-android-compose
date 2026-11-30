@@ -11,7 +11,7 @@ import com.piodev.habityfit.core.util.limitTextLength
 import com.piodev.habityfit.core.util.normalizeInt
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.habityfit.features.routine.domain.repository.RoutineRepository
-import com.piodev.habityfit.features.workout.domain.model.WorkoutSession
+import com.piodev.data.model.WorkoutSession
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import com.piodev.habityfit.features.workout.presentation.state.WorkoutFormState
 import dagger.hilt.android.lifecycle.HiltViewModel
