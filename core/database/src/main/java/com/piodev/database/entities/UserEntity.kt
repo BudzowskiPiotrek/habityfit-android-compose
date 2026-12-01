@@ -21,8 +21,6 @@ data class UserEntity(
 
     @ColumnInfo(name = "EMAIL") val email: String,
 
-    @ColumnInfo(name = "PASSWORD_HASH") val passwordHash: String?,
-
     @ColumnInfo(name = "NAME") val fullName: String,
 
     @ColumnInfo(name = "SEX") val sex: Sex?,

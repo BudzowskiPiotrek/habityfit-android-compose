@@ -8,7 +8,6 @@ import java.util.TimeZone
 object LimitsConfig {
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // APP DATES
-    const val TOKEN_APP = BuildConfig.TOKEN_APP
     const val EMAIL_APP = BuildConfig.EMAIL_APP
     const val LINK_APK = BuildConfig.LINK_APK
 

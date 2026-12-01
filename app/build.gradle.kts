@@ -30,11 +30,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
-            "TOKEN_APP",
-            "\"${localProperties.getProperty("TOKEN_APP", "")}\""
-        )
-        buildConfigField(
-            "String",
             "LINK_APK",
             "\"${localProperties.getProperty("LINK_APK", "")}\""
         )

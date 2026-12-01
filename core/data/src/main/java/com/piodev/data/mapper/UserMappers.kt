@@ -41,11 +41,9 @@ fun UserEntity.toDomain() = User(
 )
 
 fun User.toEntity(
-    existingEntity: UserEntity? = null,
-    passwordHash: String = ""
+    existingEntity: UserEntity? = null
 ): UserEntity = UserEntity(
     email = this.email,
-    passwordHash = passwordHash,
     fullName = this.fullName,
     sex = this.sex,
     birthDate = this.birthDate,
@@ -72,9 +70,8 @@ fun UserEntity.toDto() = UserDto(
     termsAcceptedAt = this.termsAcceptedAt?.let { Date(it) }
 )
 
-fun UserDto.toEntity(passwordHash: String = ""): UserEntity = UserEntity(
+fun UserDto.toEntity(): UserEntity = UserEntity(
     email = this.email,
-    passwordHash = passwordHash,
     fullName = this.fullName,
     sex = this.sex,
     birthDate = this.birthDate?.time,

@@ -1,5 +1,29 @@
 # Historial de Cambios
 
+## 2026-12-01 — Eliminación de logs sensibles
+
+- **Fecha:** 2026-12-01
+- **Descripción:** Se eliminaron los logs que exponían datos en release: la URL de imagen de ejercicio en `FeedEventCard`, el ID de ejercicio en `RoutineRepositoryImpl.updateExerciseConfiguration` y un `Log.e` comentado en `MainViewModel`. Se añadió a `proguard-rules.pro` la regla `-assumenosideeffects` para `android.util.Log`, de modo que R8 elimine cualquier llamada a `Log.v/d/i/w/e/wtf/println` en builds de release como defensa en profundidad. El `HttpLoggingInterceptor` de `NetworkModule` se mantiene intacto y desactivado por decisión explícita del usuario.
+- **Motivo:** Evitar que URLs, identificadores, tokens o datos de usuario acaben en logcat en builds de release.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/FeedEventCard.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/data/repository/RoutineRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt` y `app/proguard-rules.pro`.
+- **Verificación:** Validado por el usuario; no quedan referencias a `Log.*` en el código Kotlin.
+
+## 2026-12-01 — Eliminación de `PASSWORD_HASH`
+
+- **Fecha:** 2026-12-01
+- **Descripción:** Se eliminó la columna `PASSWORD_HASH` de `UserEntity` y los parámetros `passwordHash` de los mappers `User.toEntity` y `UserDto.toEntity`. Se incrementó la versión de Room a 5 y se añadió `MIGRATION_4_5`, que recrea la tabla `USERS` sin la columna conservando el resto de campos y registros.
+- **Motivo:** El cliente no debe almacenar hashes de contraseña; esos campos solo se rellenaban con `null`/`""`.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/entities/UserEntity.kt`, `core/data/src/main/java/com/piodev/data/mapper/UserMappers.kt`, `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt` y `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario; no quedan referencias a `passwordHash` en código.
+
+## 2026-11-30 — Eliminación de `TOKEN_APP`
+
+- **Fecha:** 2026-11-30
+- **Descripción:** Se eliminó la constante `TOKEN_APP`, que ya no se utilizaba tras retirar el token del registro. Se quitó `const val TOKEN_APP` de `LimitsConfig`, el `buildConfigField("TOKEN_APP", ...)` de Gradle y las referencias del README (clave de `local.properties` y fila de la tabla).
+- **Motivo:** Reducir superficie y evitar manejar un secreto innecesario en el cliente.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/core/config/LimitsConfig.kt`, `app/build.gradle.kts`, `README.md` y `.opencode/CHANGELOG.md`.
+- **Verificación:** Validado por el usuario; no quedan referencias activas a `TOKEN_APP` en código, Gradle ni documentación (solo menciones históricas).
+
 ## 2026-11-30 — Unificación de modelos y mappers en `:core:data`
 
 - **Fecha:** 2026-11-30
