@@ -51,6 +51,47 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
     }
 }
 
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("PRAGMA defer_foreign_keys = ON")
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `USERS_NEW` (
+                `ID` TEXT NOT NULL,
+                `CREATED_AT` INTEGER NOT NULL,
+                `UPDATED_AT` INTEGER,
+                `DELETED_AT` INTEGER,
+                `SYNC_STATUS` TEXT NOT NULL,
+                `EMAIL` TEXT NOT NULL,
+                `NAME` TEXT NOT NULL,
+                `SEX` TEXT,
+                `BIRTH_DATE` INTEGER,
+                `HEIGHT` REAL,
+                `LAST_SYNC_DATE` INTEGER,
+                `TERMS_ACCEPTED_AT` INTEGER,
+                PRIMARY KEY(`ID`)
+            )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+            INSERT INTO `USERS_NEW` (
+                `ID`, `CREATED_AT`, `UPDATED_AT`, `DELETED_AT`, `SYNC_STATUS`,
+                `EMAIL`, `NAME`, `SEX`, `BIRTH_DATE`, `HEIGHT`, `LAST_SYNC_DATE`,
+                `TERMS_ACCEPTED_AT`
+            )
+            SELECT
+                `ID`, `CREATED_AT`, `UPDATED_AT`, `DELETED_AT`, `SYNC_STATUS`,
+                `EMAIL`, `NAME`, `SEX`, `BIRTH_DATE`, `HEIGHT`, `LAST_SYNC_DATE`,
+                `TERMS_ACCEPTED_AT`
+            FROM `USERS`
+            """.trimIndent()
+        )
+        db.execSQL("DROP TABLE `USERS`")
+        db.execSQL("ALTER TABLE `USERS_NEW` RENAME TO `USERS`")
+    }
+}
+
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
@@ -67,6 +108,7 @@ object DatabaseModule {
             .addMigrations(MIGRATION_1_2)
             .addMigrations(MIGRATION_2_3)
             .addMigrations(MIGRATION_3_4)
+            .addMigrations(MIGRATION_4_5)
             .build()
     }
 

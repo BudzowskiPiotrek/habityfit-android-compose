@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-01 — Eliminación de `PASSWORD_HASH`
+
+- **Fecha:** 2026-12-01
+- **Descripción:** Se eliminó la columna `PASSWORD_HASH` de `UserEntity` y los parámetros `passwordHash` de los mappers `User.toEntity` y `UserDto.toEntity`. Se incrementó la versión de Room a 5 y se añadió `MIGRATION_4_5`, que recrea la tabla `USERS` sin la columna conservando el resto de campos y registros.
+- **Motivo:** El cliente no debe almacenar hashes de contraseña; esos campos solo se rellenaban con `null`/`""`.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/entities/UserEntity.kt`, `core/data/src/main/java/com/piodev/data/mapper/UserMappers.kt`, `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt` y `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario; no quedan referencias a `passwordHash` en código.
+
 ## 2026-11-30 — Eliminación de `TOKEN_APP`
 
 - **Fecha:** 2026-11-30
