@@ -29,5 +29,21 @@
 -dontwarn okio.**
 
 # -------------------------------------------------------------------------
-# 4. NOTAS DE MANTENIMIENTO
+# 4. ELIMINACIÓN DE LOGS EN RELEASE
+# -------------------------------------------------------------------------
+
+# R8 elimina las llamadas a android.util.Log en builds de release,
+# evitando que URLs, IDs o datos de usuario lleguen a logcat.
+-assumenosideeffects class android.util.Log {
+    public static *** v(...);
+    public static *** d(...);
+    public static *** i(...);
+    public static *** w(...);
+    public static *** e(...);
+    public static *** wtf(...);
+    public static *** println(...);
+}
+
+# -------------------------------------------------------------------------
+# 5. NOTAS DE MANTENIMIENTO
 # -------------------------------------------------------------------------

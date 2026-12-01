@@ -1,6 +1,5 @@
 package com.piodev.habityfit.features.feed.presentation.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,7 +34,6 @@ fun FeedEventCard(
     modifier: Modifier = Modifier,
     exerciseImageUrl: String? = null
 ) {
-    Log.d("FeedEventCard", "Exercise image URL: $exerciseImageUrl")
     val isSystemEvent = event.userId.isBlank() || event.userId == EMPTY_USER_ID
 
     Card(

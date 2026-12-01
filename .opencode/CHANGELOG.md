@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-01 — Eliminación de logs sensibles
+
+- **Fecha:** 2026-12-01
+- **Descripción:** Se eliminaron los logs que exponían datos en release: la URL de imagen de ejercicio en `FeedEventCard`, el ID de ejercicio en `RoutineRepositoryImpl.updateExerciseConfiguration` y un `Log.e` comentado en `MainViewModel`. Se añadió a `proguard-rules.pro` la regla `-assumenosideeffects` para `android.util.Log`, de modo que R8 elimine cualquier llamada a `Log.v/d/i/w/e/wtf/println` en builds de release como defensa en profundidad. El `HttpLoggingInterceptor` de `NetworkModule` se mantiene intacto y desactivado por decisión explícita del usuario.
+- **Motivo:** Evitar que URLs, identificadores, tokens o datos de usuario acaben en logcat en builds de release.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/FeedEventCard.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/data/repository/RoutineRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt` y `app/proguard-rules.pro`.
+- **Verificación:** Validado por el usuario; no quedan referencias a `Log.*` en el código Kotlin.
+
 ## 2026-12-01 — Eliminación de `PASSWORD_HASH`
 
 - **Fecha:** 2026-12-01

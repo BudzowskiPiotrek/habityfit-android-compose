@@ -92,7 +92,7 @@ class MainViewModel @Inject constructor(
                     try {
                         syncRepository.syncAll()
                     } catch (e: Exception) {
-//                        Log.e("SYNC", "Error en sync", e)
+                        // Sync failure is non-critical here; session remains valid.
                     }
                 }
             }

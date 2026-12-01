@@ -1,6 +1,5 @@
 package com.piodev.habityfit.features.routine.data.repository
 
-import android.util.Log
 import com.piodev.data.mapper.toDomain
 import com.piodev.data.mapper.toEntity
 import com.piodev.database.dao.RoutineDao
@@ -83,7 +82,6 @@ class RoutineRepositoryImpl @Inject constructor(
         repsSeconds: Int,
         weight: Double?
     ) {
-        Log.d("RoutineRepositoryImpl", "Updating exercise configuration: $id")
         exerciseDao.updateExerciseDetails(
             id,
             sets,
