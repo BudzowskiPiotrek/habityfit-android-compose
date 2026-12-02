@@ -1,5 +1,21 @@
 # Historial de Cambios
 
+## 2026-12-02 — Tests unitarios en los módulos principales
+
+- **Fecha:** 2026-12-02
+- **Descripción:** Se añadió una base de tests unitarios JVM con JUnit 4 y MockK en `:app`, `:core:data`, `:core:database` y `:core:network`. Se cubrieron validadores (`Validator`, `LimitsConfig` y `RMCalculateUseCase`), los cinco grupos de mappers de `:core:data`, los ViewModels de autenticación, medidas, rutinas y entrenos, la lógica de push/pull de `SyncRepositoryImpl`, los `TypeConverter` de Room y los adaptadores y DTOs de Moshi. Se añadieron `kotlinx-coroutines-test` y `MainDispatcherRule` para controlar `viewModelScope`. En `:core:database` se optó por tests JVM puros de convertidores y modelos, sin Room real, Robolectric ni emulador.
+- **Motivo:** Proteger mappers, validadores, ViewModels y sincronización frente a regresiones sin depender de dispositivos ni de la base de datos real.
+- **Archivos afectados:** `app/build.gradle.kts`, `core/data/build.gradle.kts`, `app/src/test/...`, `core/data/src/test/...`, `core/database/src/test/...` y `core/network/src/test/...`.
+- **Verificación:** Validado por el usuario; tests unitarios ejecutados con `./gradlew testDebugUnitTest` en su entorno.
+
+## 2026-12-02 — Integración continua para tests unitarios
+
+- **Fecha:** 2026-12-02
+- **Descripción:** Se añadió `.github/workflows/ci.yml` para ejecutar `./gradlew testDebugUnitTest --no-daemon` en `ubuntu-latest` con JDK 17 Temurin y caché de Gradle. El workflow se activa en pushes y pull requests dirigidos a `main`, y da permisos de ejecución a `gradlew` antes de lanzar los tests.
+- **Motivo:** Verificar automáticamente que los tests unitarios pasan en cada cambio dirigido a la rama principal, sin compilar la app ni ejecutar tests instrumentados.
+- **Archivos afectados:** `.github/workflows/ci.yml`.
+- **Verificación:** Configuración revisada y validada por el usuario; pendiente de ejecución en el primer push o pull request a `main`.
+
 ## 2026-12-01 — Eliminación de logs sensibles
 
 - **Fecha:** 2026-12-01
