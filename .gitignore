@@ -23,7 +23,6 @@ local.properties
 /core/data/build
 /core/database/build
 /core/network/build
-/app/src/main/res
 /app/release
 /opencode.jsonc
 .opencode/TASK.md

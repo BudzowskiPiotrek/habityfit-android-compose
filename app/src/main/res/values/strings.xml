@@ -1,0 +1,237 @@
+<resources>
+    <!-- APP STRING -->
+    <string name="app_name">HabityFit</string>
+    <string name="accept">Aceptar</string>
+    <string name="decline">Rechazar</string>
+    <string name="eliminate">Eliminar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="cancel">Calcelar</string>
+    <string name="back">Atrás</string>
+    <string name="send">Enviar</string>
+    <string name="load">Cargando</string>
+    <string name="add">Añadir</string>
+    <string name="save">Guardar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Borrar</string>
+    <string name="core_form_exit_confirm_text">¿Seguro que quieres salir sin guardar?</string>
+    <string name="core_form_save_confirm_text">¿Seguro que quieres confirmar los cambios y guardarlos?</string>
+    <string name="core_deactivate_toast_text">¡Opción en desarollo! Espera hasta que recibas más actualizaciones.</string>
+    <string name="core_generic_delete_confirm_text">¿Estás seguro de eliminar este elemento? Esta acción no se puede deshacer.</string>
+
+    <!-- APP_MENU -->
+    <string name="app_nav_menu_routine">Rutina</string>
+    <string name="app_nav_menu_exercises">Biblia</string>
+    <string name="app_nav_menu_workout">Entreno</string>
+    <string name="app_nav_menu_feed">Feed</string>
+    <string name="app_nav_menu_profile">Perfil</string>
+
+    <!-- ACCOUNT_MENU -->
+    <string name="account_menu_synchronize_cd">Sincronizar</string>
+    <string name="account_menu_title_text">Centro de Control</string>
+    <string name="account_nav_menu_rm1">RM1</string>
+    <string name="account_nav_menu_info">Informe</string>
+    <string name="account_nav_menu_composition">Composición</string>
+    <string name="account_nav_menu_community">Comunidad</string>
+    <string name="account_nav_menu_market">Market</string>
+    <string name="account_nav_menu_requests">Solicitudes</string>
+    <string name="account_nav_menu_settings">Ajustes</string>
+    <string name="account_nav_menu_logout">Salir</string>
+
+    <!-- EXPIRED -->
+    <string name="expired_title_text">Tu versión de HabityFit ya no está actualizada.</string>
+    <string name="expired_body_text">Hay una nueva versión disponible.\nPulsa en el enlace de abajo para descargarla y continuar tu aventura.</string>
+    <string name="expired_download_icon">Descargar actualización</string>
+
+    <!-- TERMS_ACCEPTANCE_SCREEN -->
+    <string name="terms_title">Términos y Condiciones</string>
+    <string name="terms_section_ai_title">Exención de Responsabilidad sobre Contenido Visual</string>
+    <string name="terms_section_ai_body">Los ejercicios, demostraciones y GIFs presentados en esta aplicación han sido generados mediante Inteligencia Artificial. Estos archivos tienen un propósito exclusivamente ilustrativo y de referencia. El desarrollador no garantiza la precisión técnica, biomecánica o seguridad de los movimientos mostrados. El uso de esta información es bajo su propio riesgo; el usuario debe consultar a un entrenador profesional o profesional de la salud antes de iniciar cualquier rutina. El desarrollador no se hace responsable de lesiones, daños físicos o cualquier consecuencia derivada de la ejecución de los ejercicios ilustrados.</string>
+    <string name="terms_section_data_title">Uso y Tratamiento de Datos</string>
+    <string name="terms_section_data_body">Al utilizar \"HabityFit\", usted acepta que sus datos de rendimiento, rutinas, historial de actividad y perfil de usuario puedan ser anonimizados, analizados y compartidos con terceros con fines comerciales, de investigación o de marketing. El desarrollador se reserva el derecho de monetizar bases de datos anonimizadas derivadas del uso de la aplicación para fines estadísticos o publicitarios. La información será tratada de acuerdo con nuestra política de privacidad vigente, garantizando, en la medida de lo técnico, la desvinculación de su identidad personal en las métricas compartidas con dichos terceros.</string>
+    <string name="terms_section_routines_title">Propiedad de las Rutinas</string>
+    <string name="terms_section_routines_body">Las rutinas creadas por el usuario dentro de la plataforma pasan a ser contenido licenciado para su distribución y comercialización por parte de \"HabityFit\". Al publicar una rutina, el usuario cede los derechos de uso comercial a la plataforma. El desarrollador no garantiza ingresos económicos por la venta de rutinas de usuario, y se reserva el derecho de establecer las comisiones aplicables a cualquier transacción realizada dentro de la app.</string>
+    <string name="terms_section_usage_title">Uso del Servicio</string>
+    <string name="terms_section_usage_body">El usuario es el único responsable de asegurar que su estado físico es apto para el ejercicio. \"HabityFit\" es una herramienta de organización, no un servicio médico. Cualquier recomendación de carga o volumen de entrenamiento es una sugerencia basada en algoritmos y no debe sustituir la supervisión de un profesional cualificado.</string>
+    <string name="terms_section_conduct_title">Normas de Conducta</string>
+    <string name="terms_section_conduct_body">El usuario se compromete a no publicar contenido que sea ofensivo, difamatorio, ilegal o que infrinja derechos de propiedad intelectual de terceros. \"HabityFit\" se reserva el derecho de eliminar, sin previo aviso, cualquier rutina o perfil de usuario que incumpla estas normas de convivencia o que presente un riesgo para la seguridad de la comunidad.</string>
+    <string name="terms_button_read">Leído</string>
+
+    <!-- FEATURES_AUTH -->
+    <string name="auth_title_text">HabityFit: Forja tu leyenda.</string>
+    <string name="auth_fullname_label">Nombre completo</string>
+    <string name="auth_fullname_st">Tu nombre visible en la app</string>
+    <string name="auth_password_label">Contraseña</string>
+    <string name="auth_password_st">Mín. 12 caracteres, 1 mayúscula y 1 número</string>
+    <string name="auth_password_repeat_label">Repetir contraseña</string>
+    <string name="auth_password_repeat_st">Repite la misma contraseña</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_create_button">Crear cuenta</string>
+    <string name="auth_enter_button">Entrar</string>
+    <string name="auth_no_account_button">Ya tengo cuenta</string>
+    <string name="auth_account_button">No tengo cuenta</string>
+    <string name="register_success_message">¡Ya casi estamos! Revisa tu correo y haz clic en el enlace de verificación que te hemos enviado. (¿No lo ves? Comprueba tu carpeta de spam).</string>
+
+    <!-- FEATURES_FRIENDS -->
+    <string name="friends_title_text">Comunidad</string>
+    <string name="friends_no_data_text">Aún no tienes amigos. ¡Comparte tu código para empezar!</string>
+    <string name="friends_form_exists_title">Añadir Amigo</string>
+    <string name="friends_form_new_title">Invitar por Email</string>
+    <string name="friends_form_exists_confirmation_text">¿Estás seguro de enviar una solicitud de amistad a este usuario?</string>
+    <string name="friends_form_new_confirmation_text">¿Estás seguro de enviar una invitación a este correo electrónico?</string>
+    <string name="friends_form_exists_tab_text">Usuario Existente</string>
+    <string name="friends_form_new_tab_text">Invitar por Email</string>
+    <string name="friends_form_exists_body_text">Introduce el código de tu amigo para enviarle una solicitud de conexión.</string>
+    <string name="friends_form_new_body_text">Introduce el correo electrónico de la persona que quieres invitar a HabityFit.</string>
+    <string name="friends_form_friend_exists_label">Código de Amigo (ID)</string>
+    <string name="friends_form_friend_new_label">Correo Electrónico</string>
+    <string name="friends_form_friend_exists_ph">Ej: 550e8400-e29b...</string>
+    <string name="friends_form_friend_new_ph">Ej: amigo@email.com</string>
+    <string name="friends_card_eliminate_icon_cd">Eliminar</string>
+
+    <!-- FEATURES_REQUEST_FRIENDS -->
+    <string name="request_title_text">Solicitudes</string>
+    <string name="request_no_data_text">No tienes solicitudes recibidas.</string>
+
+    <!-- FEATURES_REQUEST_ROUTINE -->
+    <string name="request_routine_title_text">Solicitudes de Rutina</string>
+    <string name="request_routine_no_data_text">No tienes solicitudes de rutina pendientes.</string>
+    <string name="request_routine_card_routine_text">"Rutina: "</string>
+
+    <!-- FEATURES_SEND_REQUEST -->
+    <string name="send_request_title_text">Solicitudes Enviadas</string>
+    <string name="send_request_no_data_text">No has enviado solicitudes pendientes.</string>
+    <string name="send_request_card_pending_text">Pendiente</string>
+
+    <!-- FEATURES_SETTINGS -->
+    <string name="settings_title_text">Mi Perfil</string>
+    <string name="settings_name_input_label">Nombre</string>
+    <string name="settings_fullname_text">Atleta Setpoint</string>
+    <string name="settings_sex_label">Sexo</string>
+    <string name="settings_sex_value">No especificado</string>
+    <string name="settings_height_label">Altura</string>
+    <string name="settings_birth_label">Nacimiento</string>
+    <string name="settings_desactivate_text_button">Desactivar cuenta de atleta</string>
+    <string name="settings_card_friend_code_text">FRIEND CODE</string>
+    <string name="settings_card_copy_toast">ID copiado al portapapeles</string>
+    <string name="settings__card_copy_icon_cd">Copiar ID</string>
+    <string name="settings_picker_sex_text">Selecciona Sexo</string>
+
+    <!-- FEATURES_EXERCISES -->
+    <string name="exercises_search_label">Buscar</string>
+    <string name="exercises_no_data_text">No hay datos. ¿Ejecutaste la sincronización?</string>
+    <string name="exercises_detail_est_weight_text">1RM Estimado por sesión (kg)</string>
+    <string name="exercises_detail_max_weight_text">Peso máximo por sesión (kg)</string>
+    <string name="exercises_card_muscle_text">"Músculos: "</string>
+    <string name="exercises_card_equipment_text">"Equipo: "</string>
+    <string name="exercises_pattern_gif_cd">Patrón de movimiento</string>
+    <string name="exercises_pattern_no_data_text">Sin imagen</string>
+    <string name="exercises_pattern_close_icon">Cerrar</string>
+
+    <!-- FEATURES_FEED -->
+    <string name="feed_no_data_text">No hay actividad reciente.</string>
+    <string name="feed_card_link_text">Pulsa Aquí</string>
+    <string name="feed_event_image_cd">"Imagen de evento "</string>
+    <string name="feed_header_title_text">¡Hola! Soy Cristóbal</string>
+    <string name="feed_header_body_text">El desarrollador de HabityFit.\nEstoy construyendo esta app en mi tiempo libre con el objetivo de crear la mejor herramienta de entrenamiento posible. Si encuentras un error o tienes una idea para mejorarla, me encantará leerla.</string>
+    <string name="feed_header_image_cd">Foto de perfil del desarrollador</string>
+
+    <!-- FEATURES_GRAPHICS -->
+    <string name="graphics_title_text">Progreso</string>
+    <string name="graphics_no_data_text">Aún no hay datos de progreso para esta rutina. Completa al menos una sesión para ver tus gráficas.</string>
+    <string name="graphics_no_data_exercise_text">Activa al menos un ejercicio.</string>
+    <string name="graphics_rm1_title">1RM estimado por sesión (kg)</string>
+    <string name="graphics_volume_title">Volumen total por sesión (kg·reps)</string>
+    <string name="graphics_max_weight_title">Peso máximo por sesión (kg)</string>
+    <string name="graphics_list_exercises_title">Ejercicios</string>
+
+    <string name="informe_title_text">Informe</string>
+    <string name="informe_period_week">Últimos 7 días</string>
+    <string name="informe_period_month">Este mes</string>
+    <string name="informe_period_3_months">Últimos 3 meses</string>
+    <string name="informe_period_year">Año completo</string>
+    <string name="informe_summary_title">Resumen</string>
+    <string name="informe_summary_workouts">Entrenamientos</string>
+    <string name="informe_summary_duration">Duración</string>
+    <string name="informe_summary_volume">Volumen</string>
+    <string name="informe_summary_sets">Series</string>
+    <string name="informe_muscle_column_text">Músculo</string>
+    <string name="informe_series_column_text">Series | Meta/Sem </string>
+    <string name="informe_total_text">Total</string>
+
+    <!-- FEATURES_MEASUREMENTS -->
+    <string name="measurements_title_text">Mis Mediciones</string>
+    <string name="measurements_no_data_text">Aún no tienes mediciones. ¡Crea la primera!</string>
+    <string name="measurements_form_title_text">Nueva Medición</string>
+    <string name="measurements_form_weight_label">Peso (kg)</string>
+    <string name="measurements_form_muscle_mass_label">Masa Muscular (kg)</string>
+    <string name="measurements_form_fat_mass_label">Masa Grasa (kg)</string>
+    <string name="measurements_form_body_water_label">Agua Corporal (l)</string>
+    <string name="measurements_edit_title">Editar Medición</string>
+    <string name="measurements_metric_bmr_text">BMR</string>
+    <string name="measurements_metric_water_text">Agua</string>
+    <string name="measurements_metric_fat_perc_text">Grasa %</string>
+    <string name="measurements_metric_fat_text">Grasa</string>
+    <string name="measurements_metric_muscle_text">Músculo</string>
+
+    <!-- FEATURES_RM1 -->
+    <string name="rm1_title_text">Calculadora de 1RM</string>
+    <string name="rm1_weight_lifted_label">Peso levantado (kg)</string>
+    <string name="rm1_repetitions_label">Repeticiones realizadas</string>
+    <string name="rm1_body_text">Una repetición máxima estimada</string>
+
+    <!-- FEATURES_ROUTINE -->
+    <string name="routine_title_text">Mis Rutinas</string>
+    <string name="routine_no_data_text">Aún no tienes rutinas. ¡Crea la primera!</string>
+    <string name="routine_description_Alert_modal">¿Seguro que quieres enviar esta rutina a %1$s?</string>
+    <string name="routine_card_send_icon_cd">Enviar rutina</string>
+    <string name="routine_search_title_text">Enviar a un amigo</string>
+    <string name="routine_search_no_data_text">No tienes amigos</string>
+    <string name="routine_form_title_text">Nueva Rutina</string>
+    <string name="routine_form_add_cd">Añadir Ejercicio</string>
+    <string name="routine_form_name_label">Nombre de la rutina</string>
+    <string name="routine_form_description_label">Descripción (opcional)</string>
+    <string name="routine_form_body_text">Ejercicios</string>
+    <string name="routine_edit_title_text">Editar Rutina</string>
+    <string name="routine_form_sets_label">Número de series</string>
+    <string name="routine_form_reps_label">Número de repeticiones</string>
+    <string name="routine_form_rest_label">Tiempo de descanso entre series (en segundos)</string>
+    <string name="routine_form_target_label">Peso objetivo (en kg)</string>
+    <string name="routine_edit_exercise_title_text">Editar Ajustes del Ejercicio</string>
+    <string name="routine_list_no_data_text">No hay ejercicios en esta rutina.</string>
+    <string name="routine_list_progres_icon_cd">Progreso</string>
+    <string name="routine_exercise_detail_title_text">"Configurar "</string>
+    <string name="routine_exercise_detail_sets_label">Series</string>
+    <string name="routine_exercise_detail_reps_label">Reps</string>
+    <string name="routine_exercise_detail_rest_label">Descanso (seg)</string>
+    <string name="routine_exercise_detail_weight_label">Objetivo (kl)</string>
+    <string name="routine_exercise_detail_add_button_text">Añadir a la rutina</string>
+    <string name="routine_search_exercise_query_label">Buscar ejercicio...</string>
+    <string name="routine_search_exercise_equipment_text">Sin equipo específico</string>
+    <string name="routine_search_exercise_no_found_text">No se encontraron ejercicios</string>
+    <string name="routine_card_eliminate_icon_cd">Eliminar ejercicio</string>
+
+    <!-- FEATURES_WORKOUT -->
+    <string name="workout_title_text">Mis Sesiones</string>
+    <string name="workout_no_data_text">Aún no tienes sesiones de entrenamientos. ¡Crea la primera!</string>
+    <string name="workout_list_title_text">Lista de Ejercicios</string>
+    <string name="workout_list_no_data_text">No hay ejercicios en esta rutina.</string>
+    <string name="workout_list_best_set_text">"Mejor: "</string>
+    <string name="workout_list_order_text">"Orden: "</string>
+    <string name="workout_list_sets_no_data_text">Sin series registradas</string>
+    <string name="workout_list_sets_size_text">Nº Series: </string>
+    <string name="workout_form_title_text">Nueva Sesión</string>
+    <string name="workout_form_date_label">Fecha</string>
+    <string name="workout_form_routine_label">Rutina</string>
+    <string name="workout_form_routine_ph">Selecciona una rutina para hoy</string>
+    <string name="workout_form_notes_label">Notas de la sesión</string>
+    <string name="workout_form_duration_label">Duración (minutos)</string>
+    <string name="workout_edit_title_text">Editar Sesión</string>
+    <string name="workout_edit_sets_title_text">Editar Series</string>
+    <string name="workout_rest_timer_body_text">RECUPERANDO...</string>
+    <string name="workout_search_title_text">Seleccionar Rutina</string>
+    <string name="workout_search_querry_label">Buscar rutina...</string>
+    <string name="workout_search_description_text">Sin descripción</string>
+    <string name="workout_search_no_data_text">No tienes rutinas creadas</string>
+    <string name="workout_search_no_found_text">No se encontraron resultados</string>
+    <string name="workout_card_duration_text_button">¡Finalizar sesión!</string>
+</resources>
