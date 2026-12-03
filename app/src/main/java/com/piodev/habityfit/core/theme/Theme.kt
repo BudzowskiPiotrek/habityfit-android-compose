@@ -26,6 +26,8 @@ private val DarkColorScheme = darkColorScheme(
     //////////////////////////////////////////////////////////////////////////// BOTONES SECUNDARIOS
     secondary = Color(0xFF03A9F4),
     onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFF404A33),
+    onSecondaryContainer = Color(0xFFDCE7C8),
     /////////////////////////////////////////////////////////////// Contraste de los card y su texto
     tertiary = Color(0xFFD4E157),
     onTertiary = Color(0xFF000000),
@@ -55,6 +57,8 @@ private val LightColorScheme = lightColorScheme(
     //////////////////////////////////////////////////////////////////////////// BOTONES SECUNDARIOS
     secondary = Color(0xFF1A73E8),
     onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFDCE7C8),
+    onSecondaryContainer = Color(0xFF151E0B),
     /////////////////////////////////////////////////////////////// Contraste de los card y su texto
     tertiary = Color(0xFFFFEB3B),
     onTertiary = Color(0xFF000000),

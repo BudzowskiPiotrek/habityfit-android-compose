@@ -5,5 +5,6 @@ data class Routine(
     val userId: String,
     val name: String,
     val description: String?,
+    val createdAt: Long,
     val exercises: List<RoutineExercise> = emptyList()
 )

@@ -50,6 +50,7 @@ fun <T> GenericScreen(
     onBack: (() -> Unit)? = null,
     enableSwipeActions: Boolean = true,
     actions: @Composable RowScope.() -> Unit = {},
+    listHeader: (@Composable () -> Unit)? = null,
     paddingValues: PaddingValues = PaddingValues(10.dp),
     itemContent: @Composable (T) -> Unit
 ) {
@@ -139,6 +140,9 @@ fun <T> GenericScreen(
                 contentPadding = paddingValues,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                listHeader?.let { header ->
+                    item { header() }
+                }
                 items(items, key = itemKey) { item ->
                     if (enableSwipeActions) {
                         SwipeActions(

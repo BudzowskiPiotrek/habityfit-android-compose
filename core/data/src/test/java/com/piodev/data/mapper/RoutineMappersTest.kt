@@ -63,7 +63,8 @@ class RoutineMappersTest {
             id = "",
             userId = "",
             name = "Legs",
-            description = "Squats"
+            description = "Squats",
+            createdAt = 1_000L
         ).toEntity(existing)
 
         assertEquals("existing", entity.ID)
