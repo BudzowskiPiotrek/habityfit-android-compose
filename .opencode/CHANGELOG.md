@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-03 — Rediseño de la edición de series
+
+- **Fecha:** 2026-12-03
+- **Descripción:** `SetEditScreen` muestra el nombre del ejercicio en el título (con fallback a `Editar Series`), la foto/GIF del ejercicio a ancho completo con proporción `1.2` y una sección `Series` antes de la cabecera de columnas. Se eliminó el contenedor `Row`/`Box` que limitaba la imagen a la mitad del ancho. `SetEditorRow` incorpora una cabecera única `# KG Reps/Seg RPE` alineada con los campos, elimina labels y placeholder de los `OutlinedTextField`, reduce la separación entre filas y muestra el número de serie centrado en un círculo de 32.dp. Se añadió el rol `surfaceContainer` a `Theme.kt` (`#1E211B` oscuro / `#EEEFE3` claro).
+- **Motivo:** Simplificar la edición de series y mejorar la legibilidad y el aprovechamiento del espacio de la pantalla.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/SetEditorRow.kt`, `app/src/main/java/com/piodev/habityfit/core/theme/Theme.kt` y `app/src/main/res/values/strings.xml`.
+- **Verificación:** Validado y confirmado por el usuario.
+
 ## 2026-12-03 — Agrupación mensual de sesiones de entrenamiento
 
 - **Fecha:** 2026-12-02

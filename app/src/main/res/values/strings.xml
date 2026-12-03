@@ -228,6 +228,7 @@
     <string name="workout_form_duration_label">Duración (minutos)</string>
     <string name="workout_edit_title_text">Editar Sesión</string>
     <string name="workout_edit_sets_title_text">Editar Series</string>
+    <string name="workout_edit_sets_section_title">Series</string>
     <string name="workout_rest_timer_body_text">RECUPERANDO...</string>
     <string name="workout_search_title_text">Seleccionar Rutina</string>
     <string name="workout_search_querry_label">Buscar rutina...</string>

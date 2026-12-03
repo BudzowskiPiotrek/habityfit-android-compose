@@ -17,6 +17,7 @@ private val DarkColorScheme = darkColorScheme(
     ///////////////////////////////////////////////////////////////////////////// Nav Bar y su texto
     surface = Color(0xFF121212),
     onSurface = Color(0xFFF2F2F2),
+    surfaceContainer = Color(0xFF1E211B),
     ///////////////// Color de Iconos de Nav Bar (no seleccionados) y fondo de las Card y sus textos
     surfaceVariant = Color(0xFF363434),
     onSurfaceVariant = Color(0xFFBDBDBD),
@@ -48,6 +49,7 @@ private val LightColorScheme = lightColorScheme(
     ///////////////////////////////////////////////////////////////////////////// Nav Bar y su texto
     surface = Color(0xFFF2F2F0),
     onSurface = Color(0xFF000000),
+    surfaceContainer = Color(0xFFEEEFE3),
     ///////////////// Color de Iconos de Nav Bar (no seleccionados) y fondo de las Card y sus textos
     surfaceVariant = Color(0xFFD2D2CE),
     onSurfaceVariant = Color(0xFF454545),

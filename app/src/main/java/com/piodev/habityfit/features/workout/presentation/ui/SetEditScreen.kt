@@ -5,10 +5,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.piodev.habityfit.features.workout.presentation.ui.componets.SetEditorHeader
 import com.piodev.habityfit.features.workout.presentation.ui.componets.SetEditorRow
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.remember
@@ -72,7 +73,8 @@ fun SetEditScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = stringResource(R.string.workout_edit_sets_title_text),
+                            text = exercise?.name
+                                ?: stringResource(R.string.workout_edit_sets_title_text),
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleLarge,
                             maxLines = 1,
@@ -116,27 +118,27 @@ fun SetEditScreen(
                 }
                 .padding(padding),
             contentPadding = PaddingValues(14.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             item {
-                Row(
+                ExercisePatternViewer(
+                    imageUrl = exercise?.imageUrl,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(170.dp)
-                        .padding(horizontal = 0.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Box(modifier = Modifier.weight(1f)) {
-                        // En futuro pondremos aqui algo
-                    }
-                    ExercisePatternViewer(
-                        imageUrl = exercise?.imageUrl,
-                        modifier = Modifier
-                            .fillMaxWidth(0.5f)
-                            .fillMaxHeight()
-                            .alpha(0.9f)
-                    )
-                }
+                        .aspectRatio(1.2f)
+                        .alpha(0.9f)
+                )
+            }
+            item {
+                Text(
+                    text = stringResource(R.string.workout_edit_sets_section_title),
+                    modifier = Modifier.padding(top = 4.dp),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            item {
+                SetEditorHeader()
             }
             items(sets, key = { it.id }) { set ->
                 SetEditorRow(
