@@ -2,13 +2,15 @@ package com.piodev.habityfit.features.workout.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.piodev.database.entities.ExerciseEntity
+import com.piodev.data.model.Exercise
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_SET_REPS
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_SET_RPE
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_SET_WEIGHT
 import com.piodev.habityfit.core.util.normalizeDouble
 import com.piodev.habityfit.core.util.normalizeInt
 import com.piodev.data.model.ExerciseSet
+import com.piodev.habityfit.features.graphics.domain.model.ExerciseProgressSeries
+import com.piodev.habityfit.features.graphics.domain.repository.GraphicsRepository
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,7 +23,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SetEditViewModel @Inject constructor(
-    private val repository: WorkoutRepository
+    private val repository: WorkoutRepository,
+    private val graphicsRepository: GraphicsRepository
 ) : ViewModel() {
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // INIT ESTADO Y EVENTOS DE FORMULARIO
@@ -36,9 +39,13 @@ class SetEditViewModel @Inject constructor(
     private var timerJob: Job? = null
     private val updateJobs = mutableMapOf<String, Job>()
 
-    private val _exercise = MutableStateFlow<ExerciseEntity?>(null)
+    private val _exercise = MutableStateFlow<Exercise?>(null)
 
     val exercise = _exercise.asStateFlow()
+
+    private val _exerciseSeries = MutableStateFlow<ExerciseProgressSeries?>(null)
+
+    val exerciseSeries = _exerciseSeries.asStateFlow()
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // EVENTOS
@@ -144,7 +151,15 @@ class SetEditViewModel @Inject constructor(
         currentWorkoutExerciseId = workoutExerciseId
         viewModelScope.launch {
             restSecondsForExercise = repository.getRestSecondsForExercise(workoutExerciseId)
-            _exercise.value = repository.getExerciseByWorkoutExerciseId(workoutExerciseId)
+            val exercise = repository.getExerciseByWorkoutExerciseId(workoutExerciseId)
+            _exercise.value = exercise
+            _exerciseSeries.value = null
+            exercise?.let {
+                viewModelScope.launch {
+                    graphicsRepository.getProgressSeriesForExercise(it.id)
+                        .collect { series -> _exerciseSeries.value = series }
+                }
+            }
             repository.getSetsForExercise(workoutExerciseId)
                 .collect { sets ->
                     _setsState.value = sets

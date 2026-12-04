@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-04 — Detalle de ejercicio desde la foto y vista enriquecida
+
+- **Fecha:** 2026-12-04
+- **Descripción:** La foto/GIF de `SetEditScreen` ahora es pulsable y abre `ExerciseDetailOverlay` con el ejercicio correspondiente. El overlay se cierra con doble toque en cualquier punto o con el botón atrás, muestra el aviso «Doble click para ir atrás», aplica margen y proporción `1.2` a la imagen, y añade secciones de grupos musculares y equipo necesario como chips con borde redondeado. También carga y muestra el historial de progreso (1RM y peso máximo) igual que en `ExercisesScreen`. La descripción usa `onSurfaceVariant` para mantener la misma legibilidad que los chips en modo nocturno. `WorkoutRepository.getExerciseByWorkoutExerciseId` pasa a devolver `Exercise` con los grupos musculares cargados.
+- **Motivo:** Acceder al detalle del ejercicio desde la edición de series y ofrecer una vista completa con contexto, material necesario e historial de progreso.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExercisePatternViewer.kt`, `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExerciseDetailOverlay.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/SetEditViewModel.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/domain/repository/WorkoutRepository.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/data/repository/WorkoutRepositoryImpl.kt`, `app/src/main/res/values/strings.xml`, `app/src/test/java/com/piodev/habityfit/features/workout/presentation/viewmodel/SetEditViewModelTest.kt`.
+- **Verificación:** Cambios validados progresivamente por el usuario; este optó por realizarlos de forma manual.
+
 ## 2026-12-04 — Marcar serie completada con botón check
 
 - **Fecha:** 2026-12-04

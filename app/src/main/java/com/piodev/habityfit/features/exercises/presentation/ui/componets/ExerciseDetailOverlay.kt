@@ -1,17 +1,26 @@
 package com.piodev.habityfit.features.exercises.presentation.ui.componets
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -30,10 +39,14 @@ fun ExerciseDetailOverlay(
     onClose: () -> Unit
 ) {
     val description = exercise.description
+    val equipmentType = exercise.equipmentType
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .pointerInput(Unit) {
+                detectTapGestures(onDoubleTap = { onClose() })
+            }
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -43,12 +56,66 @@ fun ExerciseDetailOverlay(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(300.dp)
+                        .padding(horizontal = 14.dp)
+                        .aspectRatio(1.2f)
                 ) {
                     ExercisePatternViewer(
-                        imageUrl = exercise.imageUrl,
-                        onClose = onClose
+                        imageUrl = exercise.imageUrl
                     )
+                }
+            }
+            item {
+                Text(
+                    text = stringResource(R.string.exercises_detail_double_tap_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                )
+            }
+
+            if (exercise.muscleGroups.isNotEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.exercises_detail_muscle_groups_text),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    )
+                }
+                item {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .padding(horizontal = 14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        exercise.muscleGroups.forEach { muscleGroup ->
+                            DetailChip(text = muscleGroup.name)
+                        }
+                    }
+                }
+            }
+
+            if (!equipmentType.isNullOrBlank()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.exercises_detail_equipment_text),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    )
+                }
+                item {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .padding(horizontal = 14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        DetailChip(text = equipmentType)
+                    }
                 }
             }
 
@@ -57,7 +124,7 @@ fun ExerciseDetailOverlay(
                     Text(
                         text = description,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Justify,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                     )
@@ -101,5 +168,24 @@ fun ExerciseDetailOverlay(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DetailChip(text: String) {
+    Box(
+        modifier = Modifier
+            .border(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
+                shape = RoundedCornerShape(16.dp)
+            )
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }

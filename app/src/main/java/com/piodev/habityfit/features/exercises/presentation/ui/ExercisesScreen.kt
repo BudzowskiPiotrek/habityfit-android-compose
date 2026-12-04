@@ -61,9 +61,6 @@ fun ExercisesScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Box(modifier = Modifier.weight(1f)) {
-                // TODO: Implement a dropdown menu for categories
-            }
-            Box(modifier = Modifier.weight(1f)) {
                 OutlinedTextField(
                     value = state.query,
                     onValueChange = { viewModel.onQueryChange(it) },

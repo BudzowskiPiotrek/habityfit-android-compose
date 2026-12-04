@@ -121,6 +121,9 @@
     <string name="exercises_no_data_text">No hay datos. ¿Ejecutaste la sincronización?</string>
     <string name="exercises_detail_est_weight_text">1RM Estimado por sesión (kg)</string>
     <string name="exercises_detail_max_weight_text">Peso máximo por sesión (kg)</string>
+    <string name="exercises_detail_double_tap_hint">Doble click para ir atrás</string>
+    <string name="exercises_detail_muscle_groups_text">Grupos musculares</string>
+    <string name="exercises_detail_equipment_text">Equipo necesario</string>
     <string name="exercises_card_muscle_text">"Músculos: "</string>
     <string name="exercises_card_equipment_text">"Equipo: "</string>
     <string name="exercises_pattern_gif_cd">Patrón de movimiento</string>
@@ -182,7 +185,7 @@
     <!-- FEATURES_ROUTINE -->
     <string name="routine_title_text">Mis Rutinas</string>
     <string name="routine_no_data_text">Aún no tienes rutinas. ¡Crea la primera!</string>
-    <string name="routine_list_help_text">Toca una rutina para abrirla. Deslízala a la derecha para editarla o a la izquierda para eliminarla, o mantenla pulsada para seleccionar varias.</string>
+    <string name="routine_list_help_text">Toca una rutina para abrirla. Deslízala a la derecha para editarla o a la izquierda para eliminarla. ¿Quieres mandársela a tus amigos? Toca la flecha para compartirla.</string>
     <string name="routine_description_Alert_modal">¿Seguro que quieres enviar esta rutina a %1$s?</string>
     <string name="routine_card_send_icon_cd">Enviar rutina</string>
     <string name="routine_search_title_text">Enviar a un amigo</string>
