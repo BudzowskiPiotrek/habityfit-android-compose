@@ -5,6 +5,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -116,7 +117,10 @@ fun SetEditScreen(
                 ) {
                     focusManager.clearFocus()
                 }
-                .padding(padding),
+                .padding(
+                    top = padding.calculateTopPadding(),
+                    bottom = 10.dp
+                ),
             contentPadding = PaddingValues(14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -130,12 +134,17 @@ fun SetEditScreen(
                 )
             }
             item {
+                Spacer(modifier = Modifier.height(10.dp))
+            }
+            item {
                 Text(
                     text = stringResource(R.string.workout_edit_sets_section_title),
-                    modifier = Modifier.padding(top = 4.dp),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
+            }
+            item {
+                Spacer(modifier = Modifier.height(10.dp))
             }
             item {
                 SetEditorHeader()

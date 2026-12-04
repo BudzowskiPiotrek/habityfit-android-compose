@@ -5,6 +5,7 @@ import com.piodev.habityfit.core.testing.MainDispatcherRule
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
@@ -83,6 +84,28 @@ class SetEditViewModelTest {
         val updated = viewModel.setsState.value.first()
         assertEquals(60.0, updated.weight!!, 0.0)
         assertEquals(10, updated.reps)
+    }
+
+    @Test
+    fun `completed toggles and persists`() = runTest(mainDispatcherRule.testDispatcher) {
+        prepareSet()
+        val viewModel = SetEditViewModel(repository)
+        viewModel.loadSets("we-1")
+        advanceUntilIdle()
+
+        viewModel.onEvent(SetEvent.OnCompletedChanged("set-1", true))
+        advanceUntilIdle()
+        assertEquals(true, viewModel.setsState.value.first().completed)
+        coVerify {
+            repository.updateSet(
+                "we-1",
+                match { it.id == "set-1" && it.completed }
+            )
+        }
+
+        viewModel.onEvent(SetEvent.OnCompletedChanged("set-1", false))
+        advanceUntilIdle()
+        assertEquals(false, viewModel.setsState.value.first().completed)
     }
 
     @Test

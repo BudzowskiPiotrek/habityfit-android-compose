@@ -77,6 +77,7 @@ class WorkoutRepositoryImpl @Inject constructor(
             reps = set.reps,
             weight = set.weight ?: 0.0,
             rpe = set.rpe,
+            completed = set.completed,
             CREATED_AT = System.currentTimeMillis(),
             UPDATED_AT = System.currentTimeMillis(),
             DELETED_AT = null,
@@ -153,6 +154,7 @@ class WorkoutRepositoryImpl @Inject constructor(
                         weight = previousSet?.weight
                             ?: 0.0, // Si existe historial lo pone, si no 0.0
                         rpe = null,
+                        completed = false,
                         CREATED_AT = now,
                         UPDATED_AT = now,
                         DELETED_AT = null,

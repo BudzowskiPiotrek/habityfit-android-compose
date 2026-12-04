@@ -48,6 +48,7 @@ class SetEditViewModel @Inject constructor(
             is SetEvent.OnWeightChanged -> handleWeight(event)
             is SetEvent.OnRepsChanged -> handleReps(event)
             is SetEvent.OnRpeChanged -> handleRpe(event)
+            is SetEvent.OnCompletedChanged -> handleCompleted(event)
             is SetEvent.OnStartTimer -> startTimer()
         }
     }
@@ -85,6 +86,10 @@ class SetEditViewModel @Inject constructor(
         val parsed = value.toDoubleOrNull() ?: return
         var normalizer = normalizeDouble(parsed.toString(), max = MAX_SET_RPE).toDouble()
         updateSet(event.id) { it.copy(rpe = normalizer) }
+    }
+
+    private fun handleCompleted(event: SetEvent.OnCompletedChanged) {
+        updateSet(event.id) { it.copy(completed = event.completed) }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////

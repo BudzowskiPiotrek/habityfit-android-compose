@@ -165,7 +165,8 @@ fun ExerciseSetDto.toDomain() = ExerciseSet(
     setNumber = this.setNumber,
     reps = this.reps,
     weight = this.weight,
-    rpe = this.rpe
+    rpe = this.rpe,
+    completed = this.completed ?: false
 )
 
 fun ExerciseSetEntity.toDomain() = ExerciseSet(
@@ -173,7 +174,8 @@ fun ExerciseSetEntity.toDomain() = ExerciseSet(
     setNumber = this.setNumber,
     reps = this.reps,
     weight = this.weight,
-    rpe = this.rpe
+    rpe = this.rpe,
+    completed = this.completed
 )
 
 fun ExerciseSet.toEntity(
@@ -187,6 +189,7 @@ fun ExerciseSet.toEntity(
         reps = this.reps,
         weight = this.weight,
         rpe = this.rpe,
+        completed = this.completed,
         ID = this.id.ifBlank { existingEntity?.ID ?: UUID.randomUUID().toString() },
         CREATED_AT = existingEntity?.CREATED_AT ?: now,
         UPDATED_AT = now,
@@ -204,7 +207,8 @@ fun ExerciseSetEntity.toDto() = ExerciseSetDto(
     workoutExerciseId = workoutExerciseId,
     reps = this.reps,
     weight = this.weight,
-    rpe = this.rpe
+    rpe = this.rpe,
+    completed = this.completed
 )
 fun ExerciseSetDto.toEntity(workoutExerciseId: String): ExerciseSetEntity = ExerciseSetEntity(
     workoutExerciseId = workoutExerciseId,
@@ -212,6 +216,7 @@ fun ExerciseSetDto.toEntity(workoutExerciseId: String): ExerciseSetEntity = Exer
     reps = this.reps,
     weight = this.weight,
     rpe = this.rpe,
+    completed = this.completed ?: false,
     ID = this.id,
     CREATED_AT = this.createdAt.time,
     UPDATED_AT = this.updatedAt?.time,

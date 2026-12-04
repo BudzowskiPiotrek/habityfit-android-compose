@@ -114,19 +114,41 @@ class WorkoutMappersTest {
             setNumber = 1,
             reps = 10,
             weight = 60.5,
-            rpe = 8.5
+            rpe = 8.5,
+            completed = true
         )
 
         val entity = dto.toEntity(workoutExerciseId = dto.workoutExerciseId)
         assertEquals("set-1", entity.ID)
         assertEquals("we-1", entity.workoutExerciseId)
         assertEquals(SyncStatus.SYNCED, entity.SYNC_STATUS)
+        assertTrue(entity.completed)
 
         val domain = entity.toDomain()
         assertEquals("set-1", domain.id)
         assertEquals(10, domain.reps)
         assertEquals(60.5, domain.weight!!, 0.0)
         assertEquals(8.5, domain.rpe!!, 0.0)
+        assertTrue(domain.completed)
+        assertTrue(entity.toDto().completed!!)
+    }
+
+    @Test
+    fun `missing completed in dto defaults to false`() {
+        val dto = ExerciseSetDto(
+            id = "set-1",
+            createdAt = Date(1_000L),
+            updatedAt = null,
+            deletedAt = null,
+            workoutExerciseId = "we-1",
+            setNumber = 1,
+            reps = 10,
+            weight = 60.5,
+            rpe = 8.5
+        )
+
+        assertEquals(false, dto.toEntity("we-1").completed)
+        assertEquals(false, dto.toDomain().completed)
     }
 
     @Test

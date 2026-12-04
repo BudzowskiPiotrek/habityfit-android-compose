@@ -4,12 +4,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckBox
+import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -28,6 +34,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.piodev.data.model.ExerciseSet
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.res.stringResource
+import com.piodev.habityfit.R
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
 
 @Composable
@@ -55,6 +63,7 @@ fun SetEditorHeader() {
             text = "RPE",
             modifier = Modifier.weight(1f)
         )
+        Spacer(modifier = Modifier.width(48.dp))
     }
 }
 
@@ -85,21 +94,31 @@ fun SetEditorRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 1.dp, horizontal = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(vertical = 2.dp, horizontal = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
                 .size(32.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceContainer),
+                .background(
+                    if (set.completed) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainer
+                    }
+                ),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = set.setNumber.toString(),
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = if (set.completed) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                }
             )
         }
 
@@ -163,5 +182,32 @@ fun SetEditorRow(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true
         )
+
+        // CHECK
+        IconButton(
+            onClick = {
+                onEvent(SetEvent.OnCompletedChanged(set.id, !set.completed))
+            }
+        ) {
+            Icon(
+                imageVector = if (set.completed) {
+                    Icons.Default.CheckBox
+                } else {
+                    Icons.Outlined.CheckBoxOutlineBlank
+                },
+                contentDescription = stringResource(
+                    if (set.completed) {
+                        R.string.workout_set_completed_unmark_cd
+                    } else {
+                        R.string.workout_set_completed_mark_cd
+                    }
+                ),
+                tint = if (set.completed) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
+            )
+        }
     }
 }

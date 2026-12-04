@@ -5,5 +5,6 @@ data class ExerciseSet(
     val setNumber: Int,
     val reps: Int,
     val weight: Double?,
-    val rpe: Double?
+    val rpe: Double?,
+    val completed: Boolean = false
 )

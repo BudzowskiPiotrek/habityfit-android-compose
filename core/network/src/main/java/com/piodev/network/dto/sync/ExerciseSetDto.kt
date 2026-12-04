@@ -16,4 +16,5 @@ data class ExerciseSetDto(
     @Json(name = "REPS") val reps: Int,
     @Json(name = "WEIGHT") val weight: Double?,
     @Json(name = "RPE") val rpe: Double?,
+    @Json(name = "COMPLETED") val completed: Boolean? = null,
 )
