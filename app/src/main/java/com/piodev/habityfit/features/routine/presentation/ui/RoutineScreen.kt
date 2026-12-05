@@ -1,8 +1,6 @@
 package com.piodev.habityfit.features.routine.presentation.ui
 
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -14,13 +12,13 @@ import androidx.compose.runtime.setValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.piodev.habityfit.core.componets.GenericScreen
+import com.piodev.habityfit.core.componets.TextHelp
 import com.piodev.habityfit.core.util.groupByMonth
 import com.piodev.habityfit.features.routine.presentation.viewmodel.RoutineViewModel
 import com.piodev.habityfit.features.routine.presentation.ui.components.RoutineMonthGroupCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.componets.AlertModalButton
@@ -56,10 +54,8 @@ fun RoutineScreen(
         actions = { /* acciones adicionales si es necesario */ },
 
         listHeader = {
-            Text(
-                text = stringResource(R.string.routine_list_help_text),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            TextHelp(
+                text = stringResource(R.string.routine_help_text),
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
         },

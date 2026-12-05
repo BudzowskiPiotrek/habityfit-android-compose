@@ -6,6 +6,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -47,6 +48,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.piodev.habityfit.R
+import com.piodev.habityfit.core.componets.BorderedText
+import com.piodev.habityfit.core.componets.TextHelp
 import com.piodev.habityfit.features.exercises.presentation.ui.componets.ExerciseDetailOverlay
 import com.piodev.habityfit.features.exercises.presentation.ui.componets.ExercisePatternViewer
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
@@ -61,6 +64,7 @@ fun SetEditScreen(
 ) {
     val sets by viewModel.setsState.collectAsStateWithLifecycle()
     val timerValue by viewModel.timerValue.collectAsStateWithLifecycle()
+    val restSecond by viewModel.restSeconds.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
     val exercise by viewModel.exercise.collectAsStateWithLifecycle()
     val exerciseSeries by viewModel.exerciseSeries.collectAsStateWithLifecycle()
@@ -148,17 +152,39 @@ fun SetEditScreen(
                 )
             }
             item {
-                Spacer(modifier = Modifier.height(10.dp))
-            }
-            item {
-                Text(
-                    text = stringResource(R.string.workout_edit_sets_section_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                TextHelp(
+                    text = stringResource(R.string.workout_set_edit_helper_text)
                 )
             }
             item {
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(5.dp))
+            }
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 0.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.workout_edit_sets_section_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    if (restSecond > 0) {
+                        BorderedText(
+                            text = stringResource(
+                                R.string.workout_set_edit_rest_seconds_text,
+                                restSecond
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.outlineVariant,
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
             }
             item {
                 SetEditorHeader()

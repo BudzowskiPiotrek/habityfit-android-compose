@@ -1,12 +1,15 @@
 package com.piodev.habityfit.features.workout.presentation.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.piodev.habityfit.R
@@ -14,6 +17,7 @@ import com.piodev.habityfit.core.componets.AlertModalButton
 import com.piodev.habityfit.core.componets.AlertModalInfo
 import com.piodev.habityfit.core.componets.FullScreenBlurBlocker
 import com.piodev.habityfit.core.componets.GenericScreen
+import com.piodev.habityfit.core.componets.TextHelp
 import com.piodev.habityfit.core.util.groupByMonth
 import com.piodev.habityfit.features.workout.presentation.ui.componets.WorkoutMonthGroupCard
 import com.piodev.habityfit.features.workout.presentation.viewmodel.WorkoutViewModel
@@ -42,6 +46,13 @@ fun WorkoutScreen(
         onDelete = { viewModel.deleteWorkout(it) },
         onEdit = { onEditSession(it) },
         actions = { /* acciones adicionales si es necesario */ },
+
+        listHeader = {
+            TextHelp(
+                text = stringResource(R.string.workout_help_text),
+                modifier = Modifier.padding(horizontal = 4.dp)
+            )
+        },
 
         itemContent = { group ->
             WorkoutMonthGroupCard(

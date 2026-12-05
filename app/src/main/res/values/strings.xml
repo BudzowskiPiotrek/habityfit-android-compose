@@ -121,7 +121,7 @@
     <string name="exercises_no_data_text">No hay datos. ¿Ejecutaste la sincronización?</string>
     <string name="exercises_detail_est_weight_text">1RM Estimado por sesión (kg)</string>
     <string name="exercises_detail_max_weight_text">Peso máximo por sesión (kg)</string>
-    <string name="exercises_detail_double_tap_hint">Doble click para ir atrás</string>
+    <string name="exercises_detail_double_tap_hint">ⓘ Doble click para ir atrás</string>
     <string name="exercises_detail_muscle_groups_text">Grupos musculares</string>
     <string name="exercises_detail_equipment_text">Equipo necesario</string>
     <string name="exercises_card_muscle_text">"Músculos: "</string>
@@ -135,7 +135,7 @@
     <string name="feed_card_link_text">Pulsa Aquí</string>
     <string name="feed_event_image_cd">"Imagen de evento "</string>
     <string name="feed_header_title_text">¡Hola! Soy Cristóbal</string>
-    <string name="feed_header_body_text">El desarrollador de HabityFit.\nEstoy construyendo esta app en mi tiempo libre con el objetivo de crear la mejor herramienta de entrenamiento posible. Si encuentras un error o tienes una idea para mejorarla, me encantará leerla.</string>
+    <string name="feed_header_body_text">El desarrollador de HabityFit, estoy construyendo esta app en mi tiempo libre con el objetivo de crear la mejor herramienta de entrenamiento posible. Si encuentras un error o tienes una idea para mejorarla, me encantará leerla.</string>
     <string name="feed_header_image_cd">Foto de perfil del desarrollador</string>
 
     <!-- FEATURES_GRAPHICS -->
@@ -185,7 +185,8 @@
     <!-- FEATURES_ROUTINE -->
     <string name="routine_title_text">Mis Rutinas</string>
     <string name="routine_no_data_text">Aún no tienes rutinas. ¡Crea la primera!</string>
-    <string name="routine_list_help_text">Toca una rutina para abrirla. Deslízala a la derecha para editarla o a la izquierda para eliminarla. ¿Quieres mandársela a tus amigos? Toca la flecha para compartirla.</string>
+    <string name="routine_help_text">ⓘ Toca una rutina para abrirla. Deslízala a la derecha para editarla o a la izquierda para eliminarla. ¿Quieres mandársela a tus amigos? Toca la flecha para compartirla.</string>
+    <string name="routine_list_help_text">ⓘ Pulsa + para añadir ejercicios, desliza para editarlos o eliminarlos. ¿Quieres ver tu progreso? Toca las estadísticas arriba.</string>
     <string name="routine_description_Alert_modal">¿Seguro que quieres enviar esta rutina a %1$s?</string>
     <string name="routine_card_send_icon_cd">Enviar rutina</string>
     <string name="routine_search_title_text">Enviar a un amigo</string>
@@ -241,4 +242,8 @@
     <string name="workout_search_no_data_text">No tienes rutinas creadas</string>
     <string name="workout_search_no_found_text">No se encontraron resultados</string>
     <string name="workout_card_duration_text_button">¡Finalizar sesión!</string>
+    <string name="workout_set_edit_helper_text">ⓘ Pulsa en la foto para ver más detalles</string>
+    <string name="workout_help_text">ⓘ Consulta, edita o elimina tu historial de entrenamientos. ¿Listo para entrenar hoy? Pulsa + y elige tu rutina.</string>
+    <string name="workout_list_help_text">ⓘ Pulsa un ejercicio para registrar los resultados de tus series o ver su información detallada.</string>
+    <string name="workout_set_edit_rest_seconds_text">%1$dseg</string>
 </resources>

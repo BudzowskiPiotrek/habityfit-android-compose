@@ -1,5 +1,14 @@
 # Historial de Cambios
 
+## 2026-12-05 — Textos de ayuda, chips reutilizables
+
+- **Fecha:** 2026-12-05
+- **Contexto previo:** Antes de arrancar el agente, el usuario completó los ajustes visuales iniciales: eliminó los bordes de `FeedEventCard`, `ExerciseDetailCard` y `RoutineDetailCard`, retiró el salto de línea del texto de cabecera del feed, añadió los hints informativos con `ⓘ` en rutinas, entrenamientos, detalle de ejercicio y edición de series, aplicó justificación con hyphenation y `LineBreak.Paragraph`, mostró el descanso configurado en `SetEditScreen` mediante `restSeconds` del ViewModel, bloqueó la orientación vertical de `MainActivity` y reorganizó el estado de `SetEditViewModel`.
+- **Descripción:** Se centralizó el estilo de los textos de ayuda en el composable `TextHelp` y se sustituyeron las implementaciones duplicadas en las pantallas de rutinas, rutinas de entrenamiento, historial de entrenamientos, edición de series y detalle de ejercicio. También se extrajo el antiguo `DetailChip` a `BorderedText`, reutilizándolo en grupos musculares, equipo necesario y el indicador de segundos de descanso. Se conservaron paddings, colores, estilos y forma, y se limpiaron imports duplicados.
+- **Motivo:** Evitar duplicación de estilos y contenedores, unificar la presentación de los textos de ayuda y mantener los ajustes visuales solicitados por el usuario.
+- **Archivos afectados:** `app/src/main/AndroidManifest.xml`, `app/src/main/java/com/piodev/habityfit/core/componets/TextHelp.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/core/componets/BorderedText.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExerciseDetailOverlay.kt`, `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/FeedEventCard.kt`, `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/HeaderSection.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/RoutineScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/RoutineListScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/components/ExerciseDetailCard.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/WorkoutScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/WorkoutListScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/RoutineDetailCard.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/SetEditViewModel.kt` y `app/src/main/res/values/strings.xml`.
+- **Verificación:** Cambios validados por el usuario.
+
 ## 2026-12-04 — Detalle de ejercicio desde la foto y vista enriquecida
 
 - **Fecha:** 2026-12-04

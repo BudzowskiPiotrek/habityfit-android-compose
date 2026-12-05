@@ -31,21 +31,24 @@ class SetEditViewModel @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     private var currentWorkoutExerciseId: String? = null
     private var restSecondsForExercise: Int = 0
-    private val _setsState = MutableStateFlow<List<ExerciseSet>>(emptyList())
-    val setsState = _setsState.asStateFlow()
-    private val _timerValue = MutableStateFlow(0)
-    val timerValue = _timerValue.asStateFlow()
 
+    // mutable state flows to hold the current state of the sets, exercise, and timer
+    private val _setsState = MutableStateFlow<List<ExerciseSet>>(emptyList())
+    private val _exerciseSeries = MutableStateFlow<ExerciseProgressSeries?>(null)
+    private val _exercise = MutableStateFlow<Exercise?>(null)
+    private val _timerValue = MutableStateFlow(0)
+    private var _restSeconds = MutableStateFlow(0)
+
+    // public state flows to expose the current state to the UI
+    val setsState = _setsState.asStateFlow()
+    val timerValue = _timerValue.asStateFlow()
+    val restSeconds = _restSeconds.asStateFlow()
+    val exercise = _exercise.asStateFlow()
+    val exerciseSeries = _exerciseSeries.asStateFlow()
+
+    // job to manage the timer coroutine
     private var timerJob: Job? = null
     private val updateJobs = mutableMapOf<String, Job>()
-
-    private val _exercise = MutableStateFlow<Exercise?>(null)
-
-    val exercise = _exercise.asStateFlow()
-
-    private val _exerciseSeries = MutableStateFlow<ExerciseProgressSeries?>(null)
-
-    val exerciseSeries = _exerciseSeries.asStateFlow()
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // EVENTOS
@@ -150,6 +153,7 @@ class SetEditViewModel @Inject constructor(
     fun loadSets(workoutExerciseId: String) {
         currentWorkoutExerciseId = workoutExerciseId
         viewModelScope.launch {
+            _restSeconds.value = repository.getRestSecondsForExercise(workoutExerciseId)
             restSecondsForExercise = repository.getRestSecondsForExercise(workoutExerciseId)
             val exercise = repository.getExerciseByWorkoutExerciseId(workoutExerciseId)
             _exercise.value = exercise

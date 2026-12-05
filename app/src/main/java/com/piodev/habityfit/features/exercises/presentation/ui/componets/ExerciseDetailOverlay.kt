@@ -1,7 +1,6 @@
 package com.piodev.habityfit.features.exercises.presentation.ui.componets
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
+import com.piodev.habityfit.core.componets.BorderedText
+import com.piodev.habityfit.core.componets.TextHelp
 import com.piodev.data.model.Exercise
 import com.piodev.habityfit.features.graphics.domain.model.ExerciseProgressSeries
 import com.piodev.habityfit.features.graphics.domain.model.ProgressMetric
@@ -65,10 +65,8 @@ fun ExerciseDetailOverlay(
                 }
             }
             item {
-                Text(
+                TextHelp(
                     text = stringResource(R.string.exercises_detail_double_tap_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                 )
             }
@@ -91,7 +89,7 @@ fun ExerciseDetailOverlay(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         exercise.muscleGroups.forEach { muscleGroup ->
-                            DetailChip(text = muscleGroup.name)
+                            BorderedText(text = muscleGroup.name)
                         }
                     }
                 }
@@ -114,7 +112,7 @@ fun ExerciseDetailOverlay(
                             .padding(horizontal = 14.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        DetailChip(text = equipmentType)
+                        BorderedText(text = equipmentType)
                     }
                 }
             }
@@ -168,24 +166,5 @@ fun ExerciseDetailOverlay(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun DetailChip(text: String) {
-    Box(
-        modifier = Modifier
-            .border(
-                width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant,
-                shape = RoundedCornerShape(16.dp)
-            )
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
     }
 }
