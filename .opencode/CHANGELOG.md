@@ -1,5 +1,54 @@
 # Historial de Cambios
 
+## 2026-12-05 — Textos de ayuda, chips reutilizables
+
+- **Fecha:** 2026-12-05
+- **Contexto previo:** Antes de arrancar el agente, el usuario completó los ajustes visuales iniciales: eliminó los bordes de `FeedEventCard`, `ExerciseDetailCard` y `RoutineDetailCard`, retiró el salto de línea del texto de cabecera del feed, añadió los hints informativos con `ⓘ` en rutinas, entrenamientos, detalle de ejercicio y edición de series, aplicó justificación con hyphenation y `LineBreak.Paragraph`, mostró el descanso configurado en `SetEditScreen` mediante `restSeconds` del ViewModel, bloqueó la orientación vertical de `MainActivity` y reorganizó el estado de `SetEditViewModel`.
+- **Descripción:** Se centralizó el estilo de los textos de ayuda en el composable `TextHelp` y se sustituyeron las implementaciones duplicadas en las pantallas de rutinas, rutinas de entrenamiento, historial de entrenamientos, edición de series y detalle de ejercicio. También se extrajo el antiguo `DetailChip` a `BorderedText`, reutilizándolo en grupos musculares, equipo necesario y el indicador de segundos de descanso. Se conservaron paddings, colores, estilos y forma, y se limpiaron imports duplicados.
+- **Motivo:** Evitar duplicación de estilos y contenedores, unificar la presentación de los textos de ayuda y mantener los ajustes visuales solicitados por el usuario.
+- **Archivos afectados:** `app/src/main/AndroidManifest.xml`, `app/src/main/java/com/piodev/habityfit/core/componets/TextHelp.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/core/componets/BorderedText.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExerciseDetailOverlay.kt`, `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/FeedEventCard.kt`, `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/HeaderSection.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/RoutineScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/RoutineListScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/components/ExerciseDetailCard.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/WorkoutScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/WorkoutListScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/RoutineDetailCard.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/SetEditViewModel.kt` y `app/src/main/res/values/strings.xml`.
+- **Verificación:** Cambios validados por el usuario.
+
+## 2026-12-04 — Detalle de ejercicio desde la foto y vista enriquecida
+
+- **Fecha:** 2026-12-04
+- **Descripción:** La foto/GIF de `SetEditScreen` ahora es pulsable y abre `ExerciseDetailOverlay` con el ejercicio correspondiente. El overlay se cierra con doble toque en cualquier punto o con el botón atrás, muestra el aviso «Doble click para ir atrás», aplica margen y proporción `1.2` a la imagen, y añade secciones de grupos musculares y equipo necesario como chips con borde redondeado. También carga y muestra el historial de progreso (1RM y peso máximo) igual que en `ExercisesScreen`. La descripción usa `onSurfaceVariant` para mantener la misma legibilidad que los chips en modo nocturno. `WorkoutRepository.getExerciseByWorkoutExerciseId` pasa a devolver `Exercise` con los grupos musculares cargados.
+- **Motivo:** Acceder al detalle del ejercicio desde la edición de series y ofrecer una vista completa con contexto, material necesario e historial de progreso.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExercisePatternViewer.kt`, `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExerciseDetailOverlay.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/SetEditViewModel.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/domain/repository/WorkoutRepository.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/data/repository/WorkoutRepositoryImpl.kt`, `app/src/main/res/values/strings.xml`, `app/src/test/java/com/piodev/habityfit/features/workout/presentation/viewmodel/SetEditViewModelTest.kt`.
+- **Verificación:** Cambios validados progresivamente por el usuario; este optó por realizarlos de forma manual.
+
+## 2026-12-04 — Marcar serie completada con botón check
+
+- **Fecha:** 2026-12-04
+- **Descripción:** Se añadió `COMPLETED` a `EXERCISE_SETS` (Room versión 6 y `MIGRATION_5_6`), se propagó `completed` por dominio, DTO y mappers, y se creó `SetEvent.OnCompletedChanged` para alternar el estado con autosave mediante `updateSet`. En `SetEditorRow` se añadió un `IconButton` con icono de check cuadrado (`CheckBox`/`CheckBoxOutlineBlank`) y se adaptó el círculo del número de serie (`primary`/`onPrimary` cuando está completada).
+- **Motivo:** Permitir marcar y desmarcar series completadas de forma persistente y sincronizada.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/entities/ExerciseSetEntity.kt`, `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt`, `core/data/src/main/java/com/piodev/data/model/ExerciseSet.kt`, `core/data/src/main/java/com/piodev/data/mapper/WorkoutMappers.kt`, `core/network/src/main/java/com/piodev/network/dto/sync/ExerciseSetDto.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/data/repository/WorkoutRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/state/SetEvent.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/SetEditViewModel.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/SetEditorRow.kt`, `app/src/main/res/values/strings.xml`, tests de mappers y ViewModel, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores.
+
+## 2026-12-03 — Rediseño de la edición de series
+
+- **Fecha:** 2026-12-03
+- **Descripción:** `SetEditScreen` muestra el nombre del ejercicio en el título (con fallback a `Editar Series`), la foto/GIF del ejercicio a ancho completo con proporción `1.2` y una sección `Series` antes de la cabecera de columnas. Se eliminó el contenedor `Row`/`Box` que limitaba la imagen a la mitad del ancho. `SetEditorRow` incorpora una cabecera única `# KG Reps/Seg RPE` alineada con los campos, elimina labels y placeholder de los `OutlinedTextField`, reduce la separación entre filas y muestra el número de serie centrado en un círculo de 32.dp. Se añadió el rol `surfaceContainer` a `Theme.kt` (`#1E211B` oscuro / `#EEEFE3` claro).
+- **Motivo:** Simplificar la edición de series y mejorar la legibilidad y el aprovechamiento del espacio de la pantalla.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/SetEditorRow.kt`, `app/src/main/java/com/piodev/habityfit/core/theme/Theme.kt` y `app/src/main/res/values/strings.xml`.
+- **Verificación:** Validado y confirmado por el usuario.
+
+## 2026-12-03 — Agrupación mensual de sesiones de entrenamiento
+
+- **Fecha:** 2026-12-03
+- **Descripción:** Se reutilizó `groupByMonth` para agrupar las sesiones de workout por su `date` de más reciente a más antiguo. Se creó `WorkoutMonthGroupCard`, que pinta la cabecera `Mes Año` y una carta unificada con las sesiones separadas por divisores. `WorkoutDetailCard` pasó de ser una carta propia a una fila reutilizable dentro de la carta mensual, conservando click, finalización de duración y swipe individuales. `WorkoutScreen` consume los grupos con confirmación de borrado independiente mediante `pendingDeleteWorkoutId`.
+- **Motivo:** Mejorar la organización visual de las sesiones de entrenamiento agrupándolas por mes sin perder las acciones individuales existentes.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/WorkoutMonthGroupCard.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/WorkoutDetailCard.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/WorkoutScreen.kt`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores en la estructura de la carta.
+
+## 2026-12-03 — Agrupación mensual de rutinas
+
+- **Fecha:** 2026-12-03
+- **Descripción:** Se añadió `createdAt` al modelo de dominio `Routine` y se propagó desde los mappers de Room y DTO. Se creó la utilidad compartida `groupByMonth`, que agrupa por mes con clave `yyyy-MM` y etiqueta tipo `Noviembre 2026`, ordenando grupos y elementos de más reciente a más antiguo. Se creó `RoutineMonthGroupCard` para renderizar una cabecera de mes y una carta unificada con las rutinas separadas, manteniendo click, envío y swipe individuales. `RoutineSelectionItem` pasó de ser una carta propia a una fila reutilizable dentro de la carta mensual, y `RoutineScreen` consume los grupos con confirmación de borrado independiente.
+- **Motivo:** Mejorar la organización visual de las rutinas agrupándolas por mes sin perder las acciones individuales existentes.
+- **Archivos afectados:** `core/data/src/main/java/com/piodev/data/model/Routine.kt`, `core/data/src/main/java/com/piodev/data/mapper/RoutineMappers.kt`, `app/src/main/java/com/piodev/habityfit/core/util/MonthGrouping.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/components/RoutineMonthGroupCard.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/components/RoutineSelectionItem.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/ui/RoutineScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/routine/presentation/viewmodel/RoutineFormViewModel.kt`, `core/data/src/test/java/com/piodev/data/mapper/RoutineMappersTest.kt`.
+- **Verificación:** Validado por el usuario, que aplicó un ajuste menor posterior.
+
 ## 2026-12-02 — Tests unitarios en los módulos principales
 
 - **Fecha:** 2026-12-02

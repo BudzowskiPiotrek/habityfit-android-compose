@@ -24,6 +24,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
@@ -54,8 +56,11 @@ fun HeaderSection() {
 
             Text(
                 text = stringResource(R.string.feed_header_body_text),
-                style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Justify
+                style = MaterialTheme.typography.bodySmall.copy(
+                    hyphens = Hyphens.Auto,
+                    textAlign = TextAlign.Justify,
+                    lineBreak = LineBreak.Paragraph
+                ),
             )
 
             Spacer(modifier = Modifier.height(4.dp))

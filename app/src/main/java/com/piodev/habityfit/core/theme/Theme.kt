@@ -17,6 +17,7 @@ private val DarkColorScheme = darkColorScheme(
     ///////////////////////////////////////////////////////////////////////////// Nav Bar y su texto
     surface = Color(0xFF121212),
     onSurface = Color(0xFFF2F2F2),
+    surfaceContainer = Color(0xFF1E211B),
     ///////////////// Color de Iconos de Nav Bar (no seleccionados) y fondo de las Card y sus textos
     surfaceVariant = Color(0xFF363434),
     onSurfaceVariant = Color(0xFFBDBDBD),
@@ -26,6 +27,8 @@ private val DarkColorScheme = darkColorScheme(
     //////////////////////////////////////////////////////////////////////////// BOTONES SECUNDARIOS
     secondary = Color(0xFF03A9F4),
     onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFF404A33),
+    onSecondaryContainer = Color(0xFFDCE7C8),
     /////////////////////////////////////////////////////////////// Contraste de los card y su texto
     tertiary = Color(0xFFD4E157),
     onTertiary = Color(0xFF000000),
@@ -46,6 +49,7 @@ private val LightColorScheme = lightColorScheme(
     ///////////////////////////////////////////////////////////////////////////// Nav Bar y su texto
     surface = Color(0xFFF2F2F0),
     onSurface = Color(0xFF000000),
+    surfaceContainer = Color(0xFFEEEFE3),
     ///////////////// Color de Iconos de Nav Bar (no seleccionados) y fondo de las Card y sus textos
     surfaceVariant = Color(0xFFD2D2CE),
     onSurfaceVariant = Color(0xFF454545),
@@ -55,6 +59,8 @@ private val LightColorScheme = lightColorScheme(
     //////////////////////////////////////////////////////////////////////////// BOTONES SECUNDARIOS
     secondary = Color(0xFF1A73E8),
     onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFDCE7C8),
+    onSecondaryContainer = Color(0xFF151E0B),
     /////////////////////////////////////////////////////////////// Contraste de los card y su texto
     tertiary = Color(0xFFFFEB3B),
     onTertiary = Color(0xFF000000),

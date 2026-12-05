@@ -25,7 +25,7 @@ import com.piodev.database.dao.*
         ExerciseSetEntity::class,
         FeedEventEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

@@ -21,6 +21,7 @@ fun RoutineDto.toDomain(exercises: List<RoutineExercise> = emptyList()) = Routin
     userId = this.userId,
     name = this.name,
     description = this.description,
+    createdAt = this.createdAt.time,
     exercises = exercises
 )
 
@@ -29,6 +30,7 @@ fun RoutineEntity.toDomain(exercises: List<RoutineExercise> = emptyList()) = Rou
     userId = this.userId,
     name = this.name,
     description = this.description,
+    createdAt = this.CREATED_AT,
     exercises = exercises
 )
 

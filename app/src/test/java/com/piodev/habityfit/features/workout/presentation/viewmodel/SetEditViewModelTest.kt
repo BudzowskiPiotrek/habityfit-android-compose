@@ -2,9 +2,11 @@ package com.piodev.habityfit.features.workout.presentation.viewmodel
 
 import com.piodev.data.model.ExerciseSet
 import com.piodev.habityfit.core.testing.MainDispatcherRule
+import com.piodev.habityfit.features.graphics.domain.repository.GraphicsRepository
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
@@ -21,6 +23,7 @@ class SetEditViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val repository = mockk<WorkoutRepository>(relaxed = true)
+    private val graphicsRepository = mockk<GraphicsRepository>(relaxed = true)
     private val set = ExerciseSet(
         id = "set-1",
         setNumber = 1,
@@ -38,7 +41,7 @@ class SetEditViewModelTest {
     @Test
     fun `weight reps and rpe are normalized`() = runTest(mainDispatcherRule.testDispatcher) {
         prepareSet()
-        val viewModel = SetEditViewModel(repository)
+        val viewModel = SetEditViewModel(repository, graphicsRepository)
         viewModel.loadSets("we-1")
         advanceUntilIdle()
 
@@ -56,7 +59,7 @@ class SetEditViewModelTest {
     @Test
     fun `empty weight and rpe are cleared`() = runTest(mainDispatcherRule.testDispatcher) {
         prepareSet()
-        val viewModel = SetEditViewModel(repository)
+        val viewModel = SetEditViewModel(repository, graphicsRepository)
         viewModel.loadSets("we-1")
         advanceUntilIdle()
 
@@ -72,7 +75,7 @@ class SetEditViewModelTest {
     @Test
     fun `invalid values are ignored`() = runTest(mainDispatcherRule.testDispatcher) {
         prepareSet()
-        val viewModel = SetEditViewModel(repository)
+        val viewModel = SetEditViewModel(repository, graphicsRepository)
         viewModel.loadSets("we-1")
         advanceUntilIdle()
 
@@ -86,9 +89,31 @@ class SetEditViewModelTest {
     }
 
     @Test
+    fun `completed toggles and persists`() = runTest(mainDispatcherRule.testDispatcher) {
+        prepareSet()
+        val viewModel = SetEditViewModel(repository, graphicsRepository)
+        viewModel.loadSets("we-1")
+        advanceUntilIdle()
+
+        viewModel.onEvent(SetEvent.OnCompletedChanged("set-1", true))
+        advanceUntilIdle()
+        assertEquals(true, viewModel.setsState.value.first().completed)
+        coVerify {
+            repository.updateSet(
+                "we-1",
+                match { it.id == "set-1" && it.completed }
+            )
+        }
+
+        viewModel.onEvent(SetEvent.OnCompletedChanged("set-1", false))
+        advanceUntilIdle()
+        assertEquals(false, viewModel.setsState.value.first().completed)
+    }
+
+    @Test
     fun `timer counts down to zero`() = runTest(mainDispatcherRule.testDispatcher) {
         prepareSet(restSeconds = 2)
-        val viewModel = SetEditViewModel(repository)
+        val viewModel = SetEditViewModel(repository, graphicsRepository)
         viewModel.loadSets("we-1")
         advanceUntilIdle()
 

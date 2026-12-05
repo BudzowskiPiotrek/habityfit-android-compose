@@ -146,7 +146,8 @@ class RoutineFormViewModel @Inject constructor(
                     id = currentId,
                     userId = userId,
                     name = state.name,
-                    description = state.description
+                    description = state.description,
+                    createdAt = System.currentTimeMillis()
                 )
                 if (state.routineId.isNullOrBlank()) {
                     routineRepository.saveRoutineWithExercises(

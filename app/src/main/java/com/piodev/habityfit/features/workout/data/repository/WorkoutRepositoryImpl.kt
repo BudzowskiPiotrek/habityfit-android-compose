@@ -7,7 +7,6 @@ import com.piodev.database.dao.RoutineDao
 import com.piodev.database.dao.UserDao
 import com.piodev.database.dao.WorkoutDao
 import com.piodev.database.dao.WorkoutExerciseDao
-import com.piodev.database.entities.ExerciseEntity
 import com.piodev.database.entities.ExerciseSetEntity
 import com.piodev.database.entities.WorkoutExerciseEntity
 import com.piodev.database.entities.WorkoutSessionEntity
@@ -15,6 +14,7 @@ import com.piodev.database.model.FeedEventType
 import com.piodev.database.model.SyncStatus
 import com.piodev.habityfit.features.feed.domain.repository.FeedRepository
 import com.piodev.data.mapper.toDomain
+import com.piodev.data.model.Exercise
 import com.piodev.data.model.ExerciseSet
 import com.piodev.data.model.WorkoutSession
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
@@ -59,8 +59,11 @@ class WorkoutRepositoryImpl @Inject constructor(
         return exerciseDao.getRestSeconds(workoutExerciseId) ?: 0
     }
 
-    override suspend fun getExerciseByWorkoutExerciseId(workoutExerciseId: String): ExerciseEntity? {
-        return workDao.getExerciseByWorkoutExerciseId(workoutExerciseId)
+    override suspend fun getExerciseByWorkoutExerciseId(workoutExerciseId: String): Exercise? {
+        val exercise = workDao.getExerciseByWorkoutExerciseId(workoutExerciseId) ?: return null
+        val muscleGroups = exerciseMuscleGroupDao.getMuscleGroupsByExercise(exercise.ID)
+            .mapNotNull { muscleGroupDao.getMuscleGroupById(it)?.toDomain() }
+        return exercise.toDomain(muscleGroups)
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -77,6 +80,7 @@ class WorkoutRepositoryImpl @Inject constructor(
             reps = set.reps,
             weight = set.weight ?: 0.0,
             rpe = set.rpe,
+            completed = set.completed,
             CREATED_AT = System.currentTimeMillis(),
             UPDATED_AT = System.currentTimeMillis(),
             DELETED_AT = null,
@@ -153,6 +157,7 @@ class WorkoutRepositoryImpl @Inject constructor(
                         weight = previousSet?.weight
                             ?: 0.0, // Si existe historial lo pone, si no 0.0
                         rpe = null,
+                        completed = false,
                         CREATED_AT = now,
                         UPDATED_AT = now,
                         DELETED_AT = null,

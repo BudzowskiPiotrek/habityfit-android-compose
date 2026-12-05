@@ -1,5 +1,6 @@
 package com.piodev.habityfit.features.routine.presentation.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -11,11 +12,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.componets.GenericScreen
+import com.piodev.habityfit.core.componets.TextHelp
 import com.piodev.habityfit.features.routine.presentation.ui.components.ExerciseAttachmentModal
 import com.piodev.habityfit.features.routine.presentation.ui.components.ExerciseDetailCard
 import com.piodev.habityfit.features.routine.presentation.viewmodel.RoutineListViewModel
@@ -55,6 +59,13 @@ fun RoutineListScreen(
                     contentDescription = stringResource(R.string.routine_list_progres_icon_cd)
                 )
             }
+        },
+
+        listHeader = {
+            TextHelp(
+                text = stringResource(R.string.routine_list_help_text),
+                modifier = Modifier.padding(horizontal = 4.dp)
+            )
         },
 
         itemContent = { exercise ->

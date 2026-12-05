@@ -40,8 +40,7 @@ fun FeedEventCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-        border = BorderStroke(width = 2.dp, color = MaterialTheme.colorScheme.onPrimaryContainer)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         val dateFormatter = remember {
             SimpleDateFormat("dd MMM", Locale.getDefault())

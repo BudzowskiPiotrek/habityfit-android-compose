@@ -42,6 +42,8 @@ data class ExerciseSetEntity(
 
     @ColumnInfo(name = "RPE") val rpe: Double?,
 
+    @ColumnInfo(name = "COMPLETED") val completed: Boolean = false
+
     ) : BaseEntity(
     ID = ID,
     CREATED_AT = CREATED_AT,
