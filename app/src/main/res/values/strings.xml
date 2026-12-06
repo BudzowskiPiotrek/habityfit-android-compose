@@ -229,6 +229,7 @@
     <string name="workout_form_routine_label">Rutina</string>
     <string name="workout_form_routine_ph">Selecciona una rutina para hoy</string>
     <string name="workout_form_notes_label">Notas de la sesión</string>
+    <string name="workout_form_title_label">Título de la sesión</string>
     <string name="workout_form_duration_label">Duración (minutos)</string>
     <string name="workout_edit_title_text">Editar Sesión</string>
     <string name="workout_edit_sets_title_text">Editar Series</string>

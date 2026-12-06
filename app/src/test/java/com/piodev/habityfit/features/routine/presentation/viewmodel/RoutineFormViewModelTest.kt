@@ -55,7 +55,7 @@ class RoutineFormViewModelTest {
         viewModel.onNameChange("a".repeat(30))
         viewModel.onDescriptionChange("b".repeat(250))
 
-        assertEquals(20, viewModel.state.name.length)
+        assertEquals(25, viewModel.state.name.length)
         assertEquals(200, viewModel.state.description.length)
     }
 

@@ -8,6 +8,7 @@ import com.piodev.habityfit.R
 import com.piodev.habityfit.core.componets.GenericEditFormScreen
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_DURATION
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_NOTES
+import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_TITLE
 import com.piodev.habityfit.core.model.EditableField
 import com.piodev.habityfit.features.workout.presentation.viewmodel.WorkoutFormViewModel
 
@@ -28,6 +29,13 @@ fun WorkoutEditScreen(
     }
 
     val fields = listOf(
+        EditableField.Text(
+            key = "title",
+            label = stringResource(R.string.workout_form_title_label),
+            value = state.title,
+            isRequired = false,
+            max = MAX_WORKOUT_TITLE
+        ),
         EditableField.Number(
             key = "duration",
             label = stringResource(R.string.workout_form_duration_label),

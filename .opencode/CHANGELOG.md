@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-06 — Título en la sesión de entrenamiento
+
+- **Fecha:** 2026-12-06
+- **Descripción:** Se añadió `TITLE` nullable a `WORKOUT_SESSIONS` (Room versión 7 y `MIGRATION_6_7`), se propagó `title` por dominio, DTO y todos los mappers, y se guarda automáticamente el nombre de la rutina al crear la sesión. El título se puede editar en `WorkoutEditScreen` (máximo 25 caracteres) y se muestra en `WorkoutDetailCard` con `titleMedium`/`onSurface`, mientras las notas pasan a `bodySmall`/`onSurfaceVariant`. Si no hay título, no se pinta esa línea. Las sesiones antiguas quedan con `title = null`.
+- **Motivo:** Que el cliente recuerde qué rutina consumió cada sesión sin introducir el título manualmente, manteniéndolo como snapshot aunque la rutina se renombre o borre.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt`, `core/database/src/main/java/com/piodev/database/entities/WorkoutSessionEntity.kt`, `core/database/src/main/java/com/piodev/database/dao/WorkoutDao.kt`, `core/network/src/main/java/com/piodev/network/dto/sync/WorkoutSessionDto.kt`, `core/data/src/main/java/com/piodev/data/model/WorkoutSession.kt`, `core/data/src/main/java/com/piodev/data/mapper/WorkoutMappers.kt`, `core/data/src/test/java/com/piodev/data/mapper/WorkoutMappersTest.kt`, `app/src/main/java/com/piodev/habityfit/core/config/LimitsConfig.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/data/repository/WorkoutRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/domain/repository/WorkoutRepository.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/state/WorkoutFormState.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/WorkoutFormViewModel.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/WorkoutEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/WorkoutDetailCard.kt`, `app/src/main/res/values/strings.xml`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores.
+
 ## 2026-12-05 — Textos de ayuda, chips reutilizables
 
 - **Fecha:** 2026-12-05

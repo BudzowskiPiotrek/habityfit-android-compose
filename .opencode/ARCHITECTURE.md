@@ -83,7 +83,7 @@ UI Compose → ViewModel → Repository (feature) → Room (estado local, SYNC_S
 
 ## 6. Gestión del Estado
 
-- **Estado persistente principal:** Room, base de datos `setpoint_db`, versión 6, con migraciones 1→2, 2→3, 3→4, 4→5 y 5→6 en `DatabaseModule`. `EXERCISE_SETS` incluye `COMPLETED` para el estado de serie completada. `AppDatabase` agrupa 14 entidades y 16 DAOs (incluido `InformeDao`).
+- **Estado persistente principal:** Room, base de datos `setpoint_db`, versión 7, con migraciones 1→2, 2→3, 3→4, 4→5, 5→6 y 6→7 en `DatabaseModule`. `EXERCISE_SETS` incluye `COMPLETED` para el estado de serie completada; `WORKOUT_SESSIONS` incluye `TITLE` nullable, copiado del nombre de la rutina al crear la sesión y editable después. `AppDatabase` agrupa 14 entidades y 16 DAOs (incluido `InformeDao`).
 - **Sesión:** `SessionManager` usa `EncryptedSharedPreferences` (`setpoint_auth_prefs_encrypted`) para JWT e ID de usuario, con migración desde las preferencias legacy y validación de expiración del JWT.
 - **Estado de UI:** `mutableStateOf` en `MainViewModel` y `StateFlow`/estados de presentación por feature; Compose consume el estado.
 - **Navegación:** `navigation-compose` dentro de `AppScreen`, con rutas `routines`, `exercises`, `workouts`, `feed`, `profile` y subrutas de detalle/edición.

@@ -27,6 +27,8 @@ fun WorkoutDetailCard(
     modifier: Modifier = Modifier
 ) {
     val notes = session.notes
+    val title = session.title
+    val hasTitle = !title.isNullOrBlank()
     val dayFormatter = remember { SimpleDateFormat("d", Locale.getDefault()) }
     val formattedDay = dayFormatter.format(Date(session.date))
 
@@ -34,8 +36,8 @@ fun WorkoutDetailCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .padding(10.dp),
+        verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(
@@ -60,16 +62,34 @@ fun WorkoutDetailCard(
             )
         }
 
-        Text(
-            text = notes.orEmpty(),
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis
-        )
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(top = if (hasTitle) 8.dp else 12.dp)
+        ) {
+            if (hasTitle) {
+                Text(
+                    text = title.orEmpty(),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            if (!notes.isNullOrBlank()) {
+                Text(
+                    text = notes,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 6,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = if (hasTitle) Modifier.padding(top = 2.dp) else Modifier
+                )
+            }
+        }
 
         Surface(
+            modifier = Modifier.padding(top = 8.dp),
             color = if (session.durationMinutes == 0)
                 MaterialTheme.colorScheme.error
             else

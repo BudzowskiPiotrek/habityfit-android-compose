@@ -97,7 +97,13 @@ class WorkoutRepositoryImpl @Inject constructor(
         val sessionId = UUID.randomUUID().toString()
         val now = System.currentTimeMillis()
         ////////////////////////////////////////////////////////////////////////////////////////////
-        // Fase 1: Crear la sesión de entrenamiento
+        // Fase 1: obtener exercicios de la rutina y creamos lista de ejercicios y sets a insertar
+
+        val routineWithEx = routineDao.getRoutineWithExercises(routineId)
+            .map { it.toDomain() }.first() ?: return
+
+        ////////////////////////////////////////////////////////////////////////////////////////////
+        // Fase 2: Crear la sesión de entrenamiento con el nombre de la rutina como título
 
         val sessionEntity = WorkoutSessionEntity(
             ID = sessionId,
@@ -105,16 +111,12 @@ class WorkoutRepositoryImpl @Inject constructor(
             date = session.date,
             durationMinutes = session.durationMinutes,
             notes = session.notes,
+            title = session.title?.takeIf { it.isNotBlank() } ?: routineWithEx.name,
             CREATED_AT = now,
             UPDATED_AT = now,
             DELETED_AT = null,
             SYNC_STATUS = SyncStatus.PENDING
         )
-        ////////////////////////////////////////////////////////////////////////////////////////////
-        // Fase 2: obtener exercicios de la rutina y creamos lista de ejercicios y sets a insertar
-
-        val routineWithEx = routineDao.getRoutineWithExercises(routineId)
-            .map { it.toDomain() }.first() ?: return
 
         val exercisesToInsert = mutableListOf<WorkoutExerciseEntity>()
         val setsToInsert = mutableListOf<ExerciseSetEntity>()
@@ -195,13 +197,15 @@ class WorkoutRepositoryImpl @Inject constructor(
         id: String,
         date: Long,
         duration: Int,
-        notes: String?
+        notes: String?,
+        title: String?
     ) {
         workDao.updateWorkoutDetails(
             id,
             date,
             duration,
             notes,
+            title,
             SyncStatus.PENDING,
             System.currentTimeMillis()
         )

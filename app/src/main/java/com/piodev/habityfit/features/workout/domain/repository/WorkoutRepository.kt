@@ -26,7 +26,7 @@ interface WorkoutRepository {
         session: WorkoutSession
     )
 
-    suspend fun updateWorkoutDetails(id: String, date: Long, duration: Int, notes: String?)
+    suspend fun updateWorkoutDetails(id: String, date: Long, duration: Int, notes: String?, title: String?)
     suspend fun  updateWorkoutDuration(sessionId: String, duration: Int)
 
     ////////////////////////////////////////////////////////////////////////////////////////////////

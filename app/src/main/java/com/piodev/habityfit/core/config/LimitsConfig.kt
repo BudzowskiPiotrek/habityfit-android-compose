@@ -35,7 +35,7 @@ object LimitsConfig {
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // ROUTINE LIMITS
-    const val MAX_ROUTINE_NAME = 20 // LENGTH
+    const val MAX_ROUTINE_NAME = 25 // LENGTH
     const val MAX_ROUTINE_DESC = 200 // LENGTH
     const val MAX_SETS = 500
     const val MAX_REPS = 500
@@ -45,6 +45,7 @@ object LimitsConfig {
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // WORKOUT LIMITS
     const val MAX_WORKOUT_DURATION = 300
+    const val MAX_WORKOUT_TITLE = 25 // LENGTH
     const val MAX_WORKOUT_NOTES = 200 // LENGTH
     const val MAX_SET_WEIGHT = 600.0
     const val MAX_SET_REPS = 500
