@@ -139,6 +139,7 @@ fun RoutineDetailCard(
                     Surface(
                         color = MaterialTheme.colorScheme.tertiary,
                         shape = MaterialTheme.shapes.medium,
+                        shadowElevation = 6.dp,
                         modifier = Modifier.padding(start = 8.dp)
                     ) {
                         Text(

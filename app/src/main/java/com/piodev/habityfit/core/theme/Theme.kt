@@ -33,7 +33,7 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = Color(0xFFD4E157),
     onTertiary = Color(0xFF000000),
     ///////////////////////////////////////////////////////////////////////////// BAR NAV
-    primaryContainer = Color(0xFF75A83C),
+    primaryContainer = Color(0xFF404A33),
     onPrimaryContainer = Color(0xFFA6FF00),
     outlineVariant = Color(0xFFFFFFFF),
     /////////////////////////////////////////////////////////////////////////// Bordes y Separadores
@@ -62,10 +62,10 @@ private val LightColorScheme = lightColorScheme(
     secondaryContainer = Color(0xFFDCE7C8),
     onSecondaryContainer = Color(0xFF151E0B),
     /////////////////////////////////////////////////////////////// Contraste de los card y su texto
-    tertiary = Color(0xFFFFEB3B),
+    tertiary = Color(0xFFDCE7C8),
     onTertiary = Color(0xFF000000),
     ///////////////////////////////////////////////////////////////////////////// BAR NAV
-    primaryContainer = Color(0xFFFFEB3B),
+    primaryContainer = Color(0xFFDCE7C8),
     onPrimaryContainer = Color(0xFF000000),
     outlineVariant = Color(0xFF606060),
     /////////////////////////////////////////////////////////////////////////// Bordes y Separadores

@@ -74,7 +74,8 @@ fun WorkoutDetailCard(
                 MaterialTheme.colorScheme.error
             else
                 MaterialTheme.colorScheme.tertiary,
-            shape = MaterialTheme.shapes.small
+            shape = MaterialTheme.shapes.small,
+            shadowElevation = 6.dp
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
