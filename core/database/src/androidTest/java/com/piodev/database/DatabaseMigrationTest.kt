@@ -5,7 +5,7 @@ import androidx.sqlite.db.SupportSQLiteOpenHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.piodev.database.di.MIGRATION_6_7
+import com.piodev.database.migrations.DatabaseMigrations
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -58,7 +58,7 @@ class DatabaseMigrationTest {
     fun migration6To7AddsNullableTitleColumn() {
         val db = helper.writableDatabase
 
-        MIGRATION_6_7.migrate(db)
+        DatabaseMigrations.MIGRATION_6_7.migrate(db)
 
         var hasTitle = false
         db.query("PRAGMA table_info(`WORKOUT_SESSIONS`)").use { cursor ->

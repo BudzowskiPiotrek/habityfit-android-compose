@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-06 — Migraciones de Room en archivo dedicado
+
+- **Fecha:** 2026-12-06
+- **Descripción:** Se movieron `MIGRATION_1_2`, `MIGRATION_2_3`, `MIGRATION_3_4`, `MIGRATION_4_5`, `MIGRATION_5_6` y `MIGRATION_6_7` desde `di/DatabaseModule.kt` al nuevo `object DatabaseMigrations` en `com.piodev.database.migrations`, conservando el SQL sin cambios y exponiendo `ALL`. `DatabaseModule` pasa a registrar todas con un único `.addMigrations(*DatabaseMigrations.ALL)`. Se actualizó el import de `DatabaseMigrationTest`.
+- **Motivo:** Centralizar el SQL de migraciones y dejar `DatabaseModule` solo con la provisión de dependencias.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt` (nuevo), `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt`, `core/database/src/androidTest/java/com/piodev/database/DatabaseMigrationTest.kt`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario.
+
 ## 2026-12-06 — Título en la sesión de entrenamiento
 
 - **Fecha:** 2026-12-06

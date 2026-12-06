@@ -83,7 +83,7 @@ UI Compose → ViewModel → Repository (feature) → Room (estado local, SYNC_S
 
 ## 6. Gestión del Estado
 
-- **Estado persistente principal:** Room, base de datos `setpoint_db`, versión 7, con migraciones 1→2, 2→3, 3→4, 4→5, 5→6 y 6→7 en `DatabaseModule`. `EXERCISE_SETS` incluye `COMPLETED` para el estado de serie completada; `WORKOUT_SESSIONS` incluye `TITLE` nullable, copiado del nombre de la rutina al crear la sesión y editable después. `AppDatabase` agrupa 14 entidades y 16 DAOs (incluido `InformeDao`).
+- **Estado persistente principal:** Room, base de datos `setpoint_db`, versión 7, con migraciones 1→2, 2→3, 3→4, 4→5, 5→6 y 6→7 centralizadas en `DatabaseMigrations.ALL` (`core/database/.../migrations/DatabaseMigrations.kt`). `EXERCISE_SETS` incluye `COMPLETED` para el estado de serie completada; `WORKOUT_SESSIONS` incluye `TITLE` nullable, copiado del nombre de la rutina al crear la sesión y editable después. `AppDatabase` agrupa 14 entidades y 16 DAOs (incluido `InformeDao`).
 - **Sesión:** `SessionManager` usa `EncryptedSharedPreferences` (`setpoint_auth_prefs_encrypted`) para JWT e ID de usuario, con migración desde las preferencias legacy y validación de expiración del JWT.
 - **Estado de UI:** `mutableStateOf` en `MainViewModel` y `StateFlow`/estados de presentación por feature; Compose consume el estado.
 - **Navegación:** `navigation-compose` dentro de `AppScreen`, con rutas `routines`, `exercises`, `workouts`, `feed`, `profile` y subrutas de detalle/edición.
@@ -99,7 +99,8 @@ UI Compose → ViewModel → Repository (feature) → Room (estado local, SYNC_S
 | `app/src/main/java/com/piodev/habityfit/features/app/AppScreen.kt` | Scaffold y navegación inferior. | Navigation Compose, `AppMenuScreen`, `NavOption`. |
 | `app/src/main/java/com/piodev/habityfit/core/di/RepositoryModule.kt` | Enlace de interfaces de repositorio a implementaciones. | Implementaciones de todas las features y `SyncRepositoryImpl`. |
 | `core/database/src/main/java/com/piodev/database/AppDatabase.kt` | Definición de Room y DAOs. | Entidades, DAOs, `Converters`. |
-| `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt` | Construcción de BD, migraciones y provisión de DAOs. | Room, `AppDatabase`. |
+| `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt` | Construcción de BD y provisión de DAOs. | Room, `AppDatabase`, `DatabaseMigrations.ALL`. |
+| `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt` | SQL de todas las migraciones de Room y array `ALL`. | Room `Migration`, `SupportSQLiteDatabase`. |
 | `core/network/src/main/java/com/piodev/network/dto/di/NetworkModule.kt` | Moshi, OkHttp, Retrofit y `FitnessApiService`. | `BuildConfig.BASE_URL`, `AuthInterceptor`, adaptadores Moshi. |
 | `core/network/src/main/java/com/piodev/network/dto/common/SessionManager.kt` | Persistencia cifrada y validación del JWT. | `EncryptedSharedPreferences`, `MasterKey`. |
 | `core/network/src/main/java/com/piodev/network/dto/api/FitnessApiService.kt` | Endpoints REST de sync, login e invitaciones. | Retrofit, DTOs. |
