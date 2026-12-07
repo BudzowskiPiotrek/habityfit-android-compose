@@ -65,6 +65,17 @@ class WorkoutFormViewModelTest {
     }
 
     @Test
+    fun `title is truncated to maximum length`() = runTest(mainDispatcherRule.testDispatcher) {
+        prepare()
+        val viewModel = WorkoutFormViewModel(workoutRepository, routineRepository, authRepository)
+        advanceUntilIdle()
+
+        viewModel.onTitleChange("a".repeat(30))
+
+        assertEquals(25, viewModel.state.title.length)
+    }
+
+    @Test
     fun `routine selection clears the search query`() = runTest(mainDispatcherRule.testDispatcher) {
         prepare()
         val viewModel = WorkoutFormViewModel(workoutRepository, routineRepository, authRepository)

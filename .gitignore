@@ -26,3 +26,4 @@ local.properties
 /app/release
 /opencode.jsonc
 .opencode/TASK.md
+/core/database/schemas/com.piodev.database.AppDatabase

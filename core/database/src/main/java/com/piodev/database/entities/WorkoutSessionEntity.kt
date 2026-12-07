@@ -38,7 +38,9 @@ data class WorkoutSessionEntity(
 
     @ColumnInfo(name = "DURATION") val durationMinutes: Int,
 
-    @ColumnInfo(name = "NOTES") val notes: String?
+    @ColumnInfo(name = "NOTES") val notes: String?,
+
+    @ColumnInfo(name = "TITLE") val title: String?
 ) : BaseEntity(
     ID = ID,
     CREATED_AT = CREATED_AT,

@@ -5,5 +5,6 @@ data class WorkoutSession(
     val date: Long,
     val durationMinutes: Int,
     val notes: String?,
+    val title: String? = null,
     val exercises: List<WorkoutExercise> = emptyList()
 )

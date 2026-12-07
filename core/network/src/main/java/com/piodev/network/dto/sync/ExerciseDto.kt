@@ -15,4 +15,5 @@ data class ExerciseDto(
     @Json(name = "DESCRIPTION") val description: String?,
     @Json(name = "IMAGE_URL") val imageUrl: String?,
     @Json(name = "EQUIPMENT_TYPE") val equipmentType: String?,
+    @Json(name = "POSITION") val position: String?,
 )

@@ -40,6 +40,8 @@ fun FeedEventCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp),
+        shape = MaterialTheme.shapes.medium,
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         val dateFormatter = remember {

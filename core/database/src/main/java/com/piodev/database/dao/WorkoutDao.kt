@@ -57,12 +57,13 @@ interface WorkoutDao : BaseDao<WorkoutSessionEntity> {
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // ESCRITURA
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    @Query("UPDATE WORKOUT_SESSIONS SET DATE = :date, DURATION= :duration, NOTES = :notes, UPDATED_AT = :update, SYNC_STATUS = :sync WHERE ID = :id")
+    @Query("UPDATE WORKOUT_SESSIONS SET DATE = :date, DURATION= :duration, NOTES = :notes, TITLE = :title, UPDATED_AT = :update, SYNC_STATUS = :sync WHERE ID = :id")
     suspend fun updateWorkoutDetails(
         id: String,
         date: Long,
         duration: Int,
         notes: String?,
+        title: String?,
         sync: SyncStatus,
         update: Long,
     )

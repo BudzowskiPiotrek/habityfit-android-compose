@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_DURATION
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_NOTES
+import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_TITLE
 import com.piodev.habityfit.core.util.limitTextLength
 import com.piodev.habityfit.core.util.normalizeInt
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
@@ -49,6 +50,10 @@ class WorkoutFormViewModel @Inject constructor(
             selectedRoutineName = routineName,
             searchQuery = ""
         )
+    }
+
+    fun onTitleChange(newTitle: String) {
+        state = state.copy(title = limitTextLength(newTitle, maxLength = MAX_WORKOUT_TITLE))
     }
 
     fun onNotesChange(newNotes: String) {
@@ -94,7 +99,8 @@ class WorkoutFormViewModel @Inject constructor(
                     id = currentId,
                     date = state.date,
                     durationMinutes = durationInt,
-                    notes = state.notes.ifBlank { null }
+                    notes = state.notes.ifBlank { null },
+                    title = state.title.ifBlank { null }
                 )
                 val userId = authRepository.getCurrentUser().first()?.id ?: ""
                 if (state.workoutId.isNullOrBlank()) {
@@ -108,7 +114,8 @@ class WorkoutFormViewModel @Inject constructor(
                         currentId,
                         state.date,
                         durationInt,
-                        state.notes.ifBlank { null }
+                        state.notes.ifBlank { null },
+                        state.title.ifBlank { null }
                     )
                 }
                 state = state.copy(isSaved = true)
@@ -122,6 +129,7 @@ class WorkoutFormViewModel @Inject constructor(
 
     fun updateFromMap(values: Map<String, String>) {
         values["duration"]?.let { onDurationChange(it) }
+        values["title"]?.let { onTitleChange(it) }
         values["notes"]?.let { onNotesChange(it) }
         saveWorkout()
     }
@@ -142,6 +150,7 @@ class WorkoutFormViewModel @Inject constructor(
                     state = state.copy(
                         date = workout.date,
                         durationMinutes = workout.durationMinutes.toString(),
+                        title = workout.title ?: "",
                         notes = workout.notes ?: "",
                         selectedRoutineId = "ID_RECUPERADO",
                         isDataLoaded = true

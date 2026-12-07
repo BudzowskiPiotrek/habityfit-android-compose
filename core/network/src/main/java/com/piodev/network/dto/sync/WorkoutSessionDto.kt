@@ -15,4 +15,5 @@ data class WorkoutSessionDto(
     @Json(name = "DATE") val date: Date,
     @Json(name = "DURATION") val durationMinutes: Int,
     @Json(name = "NOTES") val notes: String?,
+    @Json(name = "TITLE") val title: String? = null,
 )

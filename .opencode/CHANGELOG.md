@@ -1,5 +1,46 @@
 # Historial de Cambios
 
+## 2026-12-07 — `POSITION` en ejercicios y secciones de posición/movimiento
+
+- **Fecha:** 2026-12-07
+- **Descripción:** Se añadió `position` (`POSITION`) al DTO de red, entidad de Room, modelo de dominio y todos los mappers de ejercicio. Room sube a versión 8 con `MIGRATION_7_8` (`ALTER TABLE EXERCISE ADD COLUMN POSITION TEXT`) y test de migración `7→8`. En `ExerciseDetailOverlay` la descripción se sustituye por secciones ordenadas: «Posición inicial» y «Movimiento», cada una con círculo numerado de 40dp, ocultando las que estén vacías o nulas y numerando las visibles de forma consecutiva. El resto del detalle no cambia.
+- **Motivo:** Alinear el cliente con el nuevo campo del backend y mostrar la posición inicial del ejercicio junto al movimiento.
+- **Archivos afectados:** `core/network/src/main/java/com/piodev/network/dto/sync/ExerciseDto.kt`, `core/database/src/main/java/com/piodev/database/entities/ExerciseEntity.kt`, `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt`, `core/database/src/androidTest/java/com/piodev/database/MigrationTest.kt`, `core/data/src/main/java/com/piodev/data/model/Exercise.kt`, `core/data/src/main/java/com/piodev/data/mapper/ExerciseMappers.kt`, `core/data/src/test/java/com/piodev/data/mapper/ExerciseMappersTest.kt`, `core/data/src/test/java/com/piodev/data/mapper/WorkoutMappersTest.kt`, `core/data/src/test/java/com/piodev/data/mapper/RoutineMappersTest.kt`, `app/src/test/java/com/piodev/habityfit/features/routine/presentation/viewmodel/RoutineFormViewModelTest.kt`, `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExerciseDetailOverlay.kt`, `app/src/main/res/values/strings.xml`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores.
+
+## 2026-12-07 — Reloj de descanso dentro de la foto en edición de series
+
+- **Fecha:** 2026-12-07
+- **Descripción:** `RestTimerOverlay` deja de mostrarse a pantalla completa y pasa a ocupar el hueco de la foto/GIF de `SetEditScreen` mientras `timerValue > 0`. El reloj se muestra compacto (texto de 64sp, indicador de 44dp) dentro del mismo `aspectRatio(1.2f)` y con esquinas redondeadas. El icono de la barra superior se mantiene y reinicia el temporizador si se vuelve a pulsar. La cancelación pasa de un toque a doble toque. El texto de ayuda cambia a `workout_set_edit_timer_helper_text` («ⓘ Doble clic en el reloj para quitarlo») cuando el reloj está activo y vuelve al texto original al terminar o cancelarse. Sin animación de transición.
+- **Motivo:** Mantener la foto visible el máximo tiempo posible y evitar tapar toda la pantalla durante el descanso, además de dejar clara la acción de doble toque para quitar el reloj.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/RestTimerOverlay.kt`, `app/src/main/res/values/strings.xml`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores.
+
+## 2026-12-07 — Tests de migraciones de Room
+
+- **Fecha:** 2026-12-07
+- **Descripción:** Se añadió `MigrationTest` en `core/database/src/androidTest` con cobertura de los saltos `1→2`, `2→3`, `3→4`, `4→5`, `5→6` y `6→7`. Cada test crea la base antigua con SQL crudo, aplica la migración real desde `DatabaseMigrations` y verifica tablas, columnas, índices y conservación de datos. Se eliminó el antiguo `DatabaseMigrationTest` al quedar cubierto por el nuevo test. Se activó `exportSchema = true`, KSP `room.schemaLocation` en `core/database/schemas`, `room-testing` en el catálogo y el directorio de esquemas como assets de `androidTest`.
+- **Motivo:** Detectar pérdidas de datos o esquemas inconsistentes en futuras versiones de Room.
+- **Decisión:** No se fabrican los JSON históricos `1..6` porque nunca se exportaron; solo se generará `7.json` al compilar. Los saltos intermedios se validan por SQL/datos y no con `MigrationTestHelper`.
+- **Archivos afectados:** `core/database/src/androidTest/java/com/piodev/database/MigrationTest.kt` (nuevo), `core/database/src/androidTest/java/com/piodev/database/DatabaseMigrationTest.kt` (eliminado), `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/build.gradle.kts`, `gradle/libs.versions.toml`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validados y ejecutados por el usuario.
+
+## 2026-12-06 — Migraciones de Room en archivo dedicado
+
+- **Fecha:** 2026-12-06
+- **Descripción:** Se movieron `MIGRATION_1_2`, `MIGRATION_2_3`, `MIGRATION_3_4`, `MIGRATION_4_5`, `MIGRATION_5_6` y `MIGRATION_6_7` desde `di/DatabaseModule.kt` al nuevo `object DatabaseMigrations` en `com.piodev.database.migrations`, conservando el SQL sin cambios y exponiendo `ALL`. `DatabaseModule` pasa a registrar todas con un único `.addMigrations(*DatabaseMigrations.ALL)`. Se actualizó el import de `DatabaseMigrationTest`.
+- **Motivo:** Centralizar el SQL de migraciones y dejar `DatabaseModule` solo con la provisión de dependencias.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt` (nuevo), `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt`, `core/database/src/androidTest/java/com/piodev/database/DatabaseMigrationTest.kt`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario.
+
+## 2026-12-06 — Título en la sesión de entrenamiento
+
+- **Fecha:** 2026-12-06
+- **Descripción:** Se añadió `TITLE` nullable a `WORKOUT_SESSIONS` (Room versión 7 y `MIGRATION_6_7`), se propagó `title` por dominio, DTO y todos los mappers, y se guarda automáticamente el nombre de la rutina al crear la sesión. El título se puede editar en `WorkoutEditScreen` (máximo 25 caracteres) y se muestra en `WorkoutDetailCard` con `titleMedium`/`onSurface`, mientras las notas pasan a `bodySmall`/`onSurfaceVariant`. Si no hay título, no se pinta esa línea. Las sesiones antiguas quedan con `title = null`.
+- **Motivo:** Que el cliente recuerde qué rutina consumió cada sesión sin introducir el título manualmente, manteniéndolo como snapshot aunque la rutina se renombre o borre.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt`, `core/database/src/main/java/com/piodev/database/entities/WorkoutSessionEntity.kt`, `core/database/src/main/java/com/piodev/database/dao/WorkoutDao.kt`, `core/network/src/main/java/com/piodev/network/dto/sync/WorkoutSessionDto.kt`, `core/data/src/main/java/com/piodev/data/model/WorkoutSession.kt`, `core/data/src/main/java/com/piodev/data/mapper/WorkoutMappers.kt`, `core/data/src/test/java/com/piodev/data/mapper/WorkoutMappersTest.kt`, `app/src/main/java/com/piodev/habityfit/core/config/LimitsConfig.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/data/repository/WorkoutRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/domain/repository/WorkoutRepository.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/state/WorkoutFormState.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/WorkoutFormViewModel.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/WorkoutEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/WorkoutDetailCard.kt`, `app/src/main/res/values/strings.xml`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores.
+
 ## 2026-12-05 — Textos de ayuda, chips reutilizables
 
 - **Fecha:** 2026-12-05

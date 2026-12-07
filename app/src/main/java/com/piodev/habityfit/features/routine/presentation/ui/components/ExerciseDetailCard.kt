@@ -121,7 +121,8 @@ fun ExerciseDetailCard(
                     Surface(
                         color = MaterialTheme.colorScheme.tertiary,
                         shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.padding(start = 8.dp)
+                        modifier = Modifier.padding(start = 8.dp),
+                        shadowElevation = 6.dp
                     ) {
                         Text(
                             text = "${exercise.sets} x ${exercise.reps}",

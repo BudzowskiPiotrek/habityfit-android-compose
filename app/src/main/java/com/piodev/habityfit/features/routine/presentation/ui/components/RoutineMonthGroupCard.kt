@@ -35,7 +35,8 @@ fun RoutineMonthGroupCard(
         )
         Card(
             modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            shape = MaterialTheme.shapes.medium,
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface,
                 contentColor = MaterialTheme.colorScheme.onSurface
@@ -54,12 +55,6 @@ fun RoutineMonthGroupCard(
                             onSendClick = { onSendClick(routine.id) }
                         )
                     }
-//                    if (index < group.items.lastIndex) {
-//                        HorizontalDivider(
-//                            color = MaterialTheme.colorScheme.outlineVariant,
-//                            thickness = 1.dp
-//                        )
-//                    }
                 }
             }
         }

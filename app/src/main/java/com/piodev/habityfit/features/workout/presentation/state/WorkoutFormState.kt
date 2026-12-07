@@ -6,6 +6,7 @@ data class WorkoutFormState(
     val workoutId: String? = null,
     val date: Long = System.currentTimeMillis(),
     val durationMinutes: String = "0",
+    val title: String = "",
     val notes: String = "",
     val routines: List<Routine> = emptyList(),
     val selectedRoutineId: String? = null,

@@ -30,19 +30,22 @@ class WorkoutMappersTest {
             userId = "user-1",
             date = Date(2_000L),
             durationMinutes = 60,
-            notes = "Good session"
+            notes = "Good session",
+            title = "Push Day"
         )
 
         val entity = dto.toEntity(userId = "user-1")
         assertEquals("session-1", entity.ID)
         assertEquals("user-1", entity.userId)
         assertEquals(2_000L, entity.date)
+        assertEquals("Push Day", entity.title)
         assertEquals(SyncStatus.SYNCED, entity.SYNC_STATUS)
 
         val domain = entity.toDomain()
         assertEquals("session-1", domain.id)
         assertEquals(60, domain.durationMinutes)
         assertEquals("Good session", domain.notes)
+        assertEquals("Push Day", domain.title)
         assertEquals(2_000L, domain.date)
     }
 
@@ -57,18 +60,21 @@ class WorkoutMappersTest {
             userId = "user-1",
             date = 200L,
             durationMinutes = 30,
-            notes = null
+            notes = null,
+            title = null
         )
 
         val entity = WorkoutSession(
             id = "",
             date = 300L,
             durationMinutes = 45,
-            notes = "Legs"
+            notes = "Legs",
+            title = "Leg Day"
         ).toEntity(userId = "", existingEntity = existing)
 
         assertEquals("session-1", entity.ID)
         assertEquals("user-1", entity.userId)
+        assertEquals("Leg Day", entity.title)
         assertEquals(100L, entity.CREATED_AT)
         assertEquals(SyncStatus.PENDING, entity.SYNC_STATUS)
         assertTrue(entity.UPDATED_AT!! > 0L)
@@ -162,7 +168,8 @@ class WorkoutMappersTest {
             userId = "user-1",
             date = 2_000L,
             durationMinutes = 60,
-            notes = null
+            notes = null,
+            title = "Full Body"
         )
         val exercise = ExerciseEntity(
             ID = "ex-1",
@@ -173,7 +180,8 @@ class WorkoutMappersTest {
             name = "Bench Press",
             description = null,
             imageUrl = "bench.png",
-            equipmentType = null
+            equipmentType = null,
+            position = null
         )
         val exerciseConfig = WorkoutExerciseEntity(
             ID = "we-1",
@@ -212,6 +220,7 @@ class WorkoutMappersTest {
         ).toDomain()
 
         assertEquals("session-1", mapped.id)
+        assertEquals("Full Body", mapped.title)
         assertEquals(1, mapped.exercises.size)
         assertEquals("Bench Press", mapped.exercises.first().exerciseName)
         assertEquals("set-2", mapped.exercises.first().sets.first().id)

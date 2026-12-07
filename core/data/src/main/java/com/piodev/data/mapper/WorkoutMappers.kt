@@ -16,6 +16,7 @@ fun WorkoutSessionDto.toDomain(exercises: List<WorkoutExercise> = emptyList()) =
     date = this.date.time,
     durationMinutes = this.durationMinutes,
     notes = this.notes,
+    title = this.title,
     exercises = exercises
 )
 
@@ -24,6 +25,7 @@ fun WorkoutSessionEntity.toDomain(exercises: List<WorkoutExercise> = emptyList()
     date = this.date,
     durationMinutes = this.durationMinutes,
     notes = this.notes,
+    title = this.title,
     exercises = exercises
 )
 
@@ -33,6 +35,7 @@ fun WorkoutSessionWithExercises.toDomain(): WorkoutSession {
         date = this.session.date,
         durationMinutes = this.session.durationMinutes,
         notes = this.session.notes,
+        title = this.session.title,
         exercises = this.exerciseConfigs
             .sortedBy { it.config.order }
             .map { it.toDomain() }
@@ -63,6 +66,7 @@ fun WorkoutSession.toEntity(
         date = this.date,
         durationMinutes = this.durationMinutes,
         notes = this.notes,
+        title = this.title,
         ID = this.id.ifBlank { existingEntity?.ID ?: UUID.randomUUID().toString() },
         CREATED_AT = existingEntity?.CREATED_AT ?: now,
         UPDATED_AT = now,
@@ -79,7 +83,8 @@ fun WorkoutSessionEntity.toDto() = WorkoutSessionDto(
     userId = userId,
     date = Date(this.date),
     durationMinutes = this.durationMinutes,
-    notes = this.notes
+    notes = this.notes,
+    title = this.title
 )
 
 fun WorkoutSessionDto.toEntity(userId: String): WorkoutSessionEntity = WorkoutSessionEntity(
@@ -87,6 +92,7 @@ fun WorkoutSessionDto.toEntity(userId: String): WorkoutSessionEntity = WorkoutSe
     date = this.date.time,
     durationMinutes = this.durationMinutes,
     notes = this.notes,
+    title = this.title,
     ID = this.id,
     CREATED_AT = this.createdAt.time,
     UPDATED_AT = this.updatedAt?.time,

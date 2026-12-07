@@ -6,6 +6,7 @@ data class Exercise(
     val description: String?,
     val imageUrl: String?,
     val equipmentType: String?,
+    val position: String?,
 
     val muscleGroups: List<MuscleGroup> = emptyList()
 )

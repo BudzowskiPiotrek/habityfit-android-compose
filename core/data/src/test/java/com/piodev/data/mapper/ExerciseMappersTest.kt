@@ -80,7 +80,8 @@ class ExerciseMappersTest {
             name = "Bench Press",
             description = "Barbell bench press",
             imageUrl = "bench.png",
-            equipmentType = "BARBELL"
+            equipmentType = "BARBELL",
+            position = "Tumbado en el banco"
         )
 
         val entity = dto.toEntity()
@@ -88,6 +89,7 @@ class ExerciseMappersTest {
         assertEquals("ex-1", entity.ID)
         assertEquals("Bench Press", entity.name)
         assertEquals("bench.png", entity.imageUrl)
+        assertEquals("Tumbado en el banco", entity.position)
         assertEquals(SyncStatus.SYNCED, entity.SYNC_STATUS)
 
         val domain = entity.toDomain(
@@ -95,6 +97,7 @@ class ExerciseMappersTest {
         )
         assertEquals("ex-1", domain.id)
         assertEquals("Barbell bench press", domain.description)
+        assertEquals("Tumbado en el banco", domain.position)
         assertEquals(1, domain.muscleGroups.size)
         assertEquals("Chest", domain.muscleGroups.first().name)
     }
@@ -106,7 +109,8 @@ class ExerciseMappersTest {
             name = "Squat",
             description = null,
             imageUrl = null,
-            equipmentType = null
+            equipmentType = null,
+            position = null
         ).toEntity()
 
         assertTrue(entity.ID.isNotBlank())
@@ -145,12 +149,14 @@ class ExerciseMappersTest {
             name = "Row",
             description = null,
             imageUrl = null,
-            equipmentType = "CABLE"
+            equipmentType = "CABLE",
+            position = "Sentado"
         )
 
         val dto = entity.toDto()
 
         assertEquals("ex-1", dto.id)
+        assertEquals("Sentado", dto.position)
         assertEquals(Date(100L), dto.createdAt)
         assertEquals(Date(200L), dto.updatedAt)
         assertEquals(Date(300L), dto.deletedAt)
