@@ -15,7 +15,7 @@ Documentación basada en el código y la configuración verificados del reposito
 - **Seguridad local:** `androidx.security:security-crypto` 1.1.0 (`EncryptedSharedPreferences`).
 - **Imágenes/GIF:** Coil Compose y Coil GIF 2.7.0.
 - **Asincronía:** Coroutines y Flow.
-- **Testing:** JUnit 4.13.2, AndroidX JUnit 1.2.1, Espresso 3.6.1 (dependencias declaradas; no se identificaron tests en el árbol fuente).
+- **Testing:** JUnit 4.13.2, AndroidX JUnit 1.2.1, Espresso 3.6.1 y Room Testing. Tests unitarios JVM en `core/database/src/test` (`ConvertersTest`, `SexTest`) y tests instrumentados en `core/database/src/androidTest` (`MigrationTest`, migraciones 1→2 … 6→7).
 
 ## 2. Árbol de Directorios
 
@@ -83,7 +83,7 @@ UI Compose → ViewModel → Repository (feature) → Room (estado local, SYNC_S
 
 ## 6. Gestión del Estado
 
-- **Estado persistente principal:** Room, base de datos `setpoint_db`, versión 7, con migraciones 1→2, 2→3, 3→4, 4→5, 5→6 y 6→7 centralizadas en `DatabaseMigrations.ALL` (`core/database/.../migrations/DatabaseMigrations.kt`). `EXERCISE_SETS` incluye `COMPLETED` para el estado de serie completada; `WORKOUT_SESSIONS` incluye `TITLE` nullable, copiado del nombre de la rutina al crear la sesión y editable después. `AppDatabase` agrupa 14 entidades y 16 DAOs (incluido `InformeDao`).
+- **Estado persistente principal:** Room, base de datos `setpoint_db`, versión 7, con migraciones 1→2, 2→3, 3→4, 4→5, 5→6 y 6→7 centralizadas en `DatabaseMigrations.ALL` (`core/database/.../migrations/DatabaseMigrations.kt`). `exportSchema = true` y los esquemas se escriben en `core/database/schemas`. `EXERCISE_SETS` incluye `COMPLETED` para el estado de serie completada; `WORKOUT_SESSIONS` incluye `TITLE` nullable, copiado del nombre de la rutina al crear la sesión y editable después. `AppDatabase` agrupa 14 entidades y 16 DAOs (incluido `InformeDao`).
 - **Sesión:** `SessionManager` usa `EncryptedSharedPreferences` (`setpoint_auth_prefs_encrypted`) para JWT e ID de usuario, con migración desde las preferencias legacy y validación de expiración del JWT.
 - **Estado de UI:** `mutableStateOf` en `MainViewModel` y `StateFlow`/estados de presentación por feature; Compose consume el estado.
 - **Navegación:** `navigation-compose` dentro de `AppScreen`, con rutas `routines`, `exercises`, `workouts`, `feed`, `profile` y subrutas de detalle/edición.

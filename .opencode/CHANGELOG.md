@@ -1,5 +1,14 @@
 # Historial de Cambios
 
+## 2026-12-06 — Tests de migraciones de Room
+
+- **Fecha:** 2026-12-06
+- **Descripción:** Se añadió `MigrationTest` en `core/database/src/androidTest` con cobertura de los saltos `1→2`, `2→3`, `3→4`, `4→5`, `5→6` y `6→7`. Cada test crea la base antigua con SQL crudo, aplica la migración real desde `DatabaseMigrations` y verifica tablas, columnas, índices y conservación de datos. Se eliminó el antiguo `DatabaseMigrationTest` al quedar cubierto por el nuevo test. Se activó `exportSchema = true`, KSP `room.schemaLocation` en `core/database/schemas`, `room-testing` en el catálogo y el directorio de esquemas como assets de `androidTest`.
+- **Motivo:** Detectar pérdidas de datos o esquemas inconsistentes en futuras versiones de Room.
+- **Decisión:** No se fabrican los JSON históricos `1..6` porque nunca se exportaron; solo se generará `7.json` al compilar. Los saltos intermedios se validan por SQL/datos y no con `MigrationTestHelper`.
+- **Archivos afectados:** `core/database/src/androidTest/java/com/piodev/database/MigrationTest.kt` (nuevo), `core/database/src/androidTest/java/com/piodev/database/DatabaseMigrationTest.kt` (eliminado), `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/build.gradle.kts`, `gradle/libs.versions.toml`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validados y ejecutados por el usuario.
+
 ## 2026-12-06 — Migraciones de Room en archivo dedicado
 
 - **Fecha:** 2026-12-06

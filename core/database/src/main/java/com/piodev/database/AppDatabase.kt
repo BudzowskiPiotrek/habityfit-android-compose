@@ -26,7 +26,7 @@ import com.piodev.database.dao.*
         FeedEventEntity::class
     ],
     version = 7,
-    exportSchema = false
+    exportSchema = true
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
