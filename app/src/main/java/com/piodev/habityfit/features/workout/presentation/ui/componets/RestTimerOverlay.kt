@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
@@ -29,14 +28,14 @@ import com.piodev.habityfit.R
 @Composable
 fun RestTimerOverlay(
     timeLeft: Int,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Box(
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = modifier
             .background(if (timeLeft <= 5) Color.Red else Color.Green)
             .pointerInput(Unit) {
-                detectTapGestures { onDismiss() }
+                detectTapGestures(onDoubleTap = { onDismiss() })
             },
         contentAlignment = Alignment.Center
     ) {
@@ -51,28 +50,20 @@ fun RestTimerOverlay(
                 fontWeight = FontWeight.Bold
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = formatSeconds(timeLeft),
                 style = TextStyle(
-                    fontSize = 120.sp,
+                    fontSize = 100.sp,
                     fontWeight = FontWeight.Black,
                     color = if (timeLeft <= 5) Color.Yellow else Color.Black,
                     fontFamily = FontFamily.Monospace,
-                    letterSpacing = (-4).sp
+                    letterSpacing = (-2).sp
                 ),
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Visible
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            CircularProgressIndicator(
-                modifier = Modifier.size(60.dp),
-                color = Color.Black,
-                strokeWidth = 4.dp
             )
         }
     }

@@ -244,6 +244,7 @@
     <string name="workout_search_no_found_text">No se encontraron resultados</string>
     <string name="workout_card_duration_text_button">¡Finalizar sesión!</string>
     <string name="workout_set_edit_helper_text">ⓘ Pulsa en la foto para ver más detalles</string>
+    <string name="workout_set_edit_timer_helper_text">ⓘ Doble clic en el reloj para quitarlo</string>
     <string name="workout_help_text">ⓘ Consulta, edita o elimina tu historial de entrenamientos. ¿Listo para entrenar hoy? Pulsa + y elige tu rutina.</string>
     <string name="workout_list_help_text">ⓘ Pulsa un ejercicio para registrar los resultados de tus series o ver su información detallada.</string>
     <string name="workout_set_edit_rest_seconds_text">%1$dseg</string>

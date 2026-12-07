@@ -1,8 +1,16 @@
 # Historial de Cambios
 
-## 2026-12-06 — Tests de migraciones de Room
+## 2026-12-07 — Reloj de descanso dentro de la foto en edición de series
 
-- **Fecha:** 2026-12-06
+- **Fecha:** 2026-12-07
+- **Descripción:** `RestTimerOverlay` deja de mostrarse a pantalla completa y pasa a ocupar el hueco de la foto/GIF de `SetEditScreen` mientras `timerValue > 0`. El reloj se muestra compacto (texto de 64sp, indicador de 44dp) dentro del mismo `aspectRatio(1.2f)` y con esquinas redondeadas. El icono de la barra superior se mantiene y reinicia el temporizador si se vuelve a pulsar. La cancelación pasa de un toque a doble toque. El texto de ayuda cambia a `workout_set_edit_timer_helper_text` («ⓘ Doble clic en el reloj para quitarlo») cuando el reloj está activo y vuelve al texto original al terminar o cancelarse. Sin animación de transición.
+- **Motivo:** Mantener la foto visible el máximo tiempo posible y evitar tapar toda la pantalla durante el descanso, además de dejar clara la acción de doble toque para quitar el reloj.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/SetEditScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/presentation/ui/componets/RestTimerOverlay.kt`, `app/src/main/res/values/strings.xml`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores.
+
+## 2026-12-07 — Tests de migraciones de Room
+
+- **Fecha:** 2026-12-07
 - **Descripción:** Se añadió `MigrationTest` en `core/database/src/androidTest` con cobertura de los saltos `1→2`, `2→3`, `3→4`, `4→5`, `5→6` y `6→7`. Cada test crea la base antigua con SQL crudo, aplica la migración real desde `DatabaseMigrations` y verifica tablas, columnas, índices y conservación de datos. Se eliminó el antiguo `DatabaseMigrationTest` al quedar cubierto por el nuevo test. Se activó `exportSchema = true`, KSP `room.schemaLocation` en `core/database/schemas`, `room-testing` en el catálogo y el directorio de esquemas como assets de `androidTest`.
 - **Motivo:** Detectar pérdidas de datos o esquemas inconsistentes en futuras versiones de Room.
 - **Decisión:** No se fabrican los JSON históricos `1..6` porque nunca se exportaron; solo se generará `7.json` al compilar. Los saltos intermedios se validan por SQL/datos y no con `MigrationTestHelper`.

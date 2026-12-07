@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,6 +45,7 @@ import com.piodev.habityfit.features.workout.presentation.ui.componets.SetEditor
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -138,22 +140,39 @@ fun SetEditScreen(
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             item {
-                ExercisePatternViewer(
-                    imageUrl = exercise?.imageUrl,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1.2f)
-                        .alpha(0.9f),
-                    onClick = if (exercise != null) {
-                        { showExerciseDetail = true }
-                    } else {
-                        null
-                    }
-                )
+                if (timerValue > 0) {
+                    RestTimerOverlay(
+                        timeLeft = timerValue,
+                        onDismiss = { viewModel.cancelTimer() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(1.2f)
+                            .clip(RoundedCornerShape(16.dp))
+                    )
+                } else {
+                    ExercisePatternViewer(
+                        imageUrl = exercise?.imageUrl,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(1.2f)
+                            .alpha(0.9f),
+                        onClick = if (exercise != null) {
+                            { showExerciseDetail = true }
+                        } else {
+                            null
+                        }
+                    )
+                }
             }
             item {
                 TextHelp(
-                    text = stringResource(R.string.workout_set_edit_helper_text)
+                    text = stringResource(
+                        if (timerValue > 0) {
+                            R.string.workout_set_edit_timer_helper_text
+                        } else {
+                            R.string.workout_set_edit_helper_text
+                        }
+                    )
                 )
             }
             item {
@@ -202,12 +221,6 @@ fun SetEditScreen(
             exercise = exercise!!,
             series = exerciseSeries,
             onClose = { showExerciseDetail = false }
-        )
-    }
-    if (timerValue > 0) {
-        RestTimerOverlay(
-            timeLeft = timerValue,
-            onDismiss = { viewModel.cancelTimer() }
         )
     }
 }
