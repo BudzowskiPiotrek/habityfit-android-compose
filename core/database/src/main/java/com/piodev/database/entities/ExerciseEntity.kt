@@ -27,6 +27,8 @@ data class ExerciseEntity(
 
     @ColumnInfo(name = "EQUIPMENT_TYPE") val equipmentType: String?,
 
+    @ColumnInfo(name = "POSITION") val position: String?,
+
     ) : BaseEntity(
     ID = ID,
     CREATED_AT = CREATED_AT,

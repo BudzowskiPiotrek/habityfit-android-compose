@@ -95,7 +95,8 @@ class RoutineMappersTest {
             name = "Bench Press",
             description = null,
             imageUrl = "bench.png",
-            equipmentType = null
+            equipmentType = null,
+            position = null
         )
         val first = RoutineExerciseEntity(
             ID = "re-1",

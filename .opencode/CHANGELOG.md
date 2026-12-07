@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-07 — `POSITION` en ejercicios y secciones de posición/movimiento
+
+- **Fecha:** 2026-12-07
+- **Descripción:** Se añadió `position` (`POSITION`) al DTO de red, entidad de Room, modelo de dominio y todos los mappers de ejercicio. Room sube a versión 8 con `MIGRATION_7_8` (`ALTER TABLE EXERCISE ADD COLUMN POSITION TEXT`) y test de migración `7→8`. En `ExerciseDetailOverlay` la descripción se sustituye por secciones ordenadas: «Posición inicial» y «Movimiento», cada una con círculo numerado de 40dp, ocultando las que estén vacías o nulas y numerando las visibles de forma consecutiva. El resto del detalle no cambia.
+- **Motivo:** Alinear el cliente con el nuevo campo del backend y mostrar la posición inicial del ejercicio junto al movimiento.
+- **Archivos afectados:** `core/network/src/main/java/com/piodev/network/dto/sync/ExerciseDto.kt`, `core/database/src/main/java/com/piodev/database/entities/ExerciseEntity.kt`, `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt`, `core/database/src/androidTest/java/com/piodev/database/MigrationTest.kt`, `core/data/src/main/java/com/piodev/data/model/Exercise.kt`, `core/data/src/main/java/com/piodev/data/mapper/ExerciseMappers.kt`, `core/data/src/test/java/com/piodev/data/mapper/ExerciseMappersTest.kt`, `core/data/src/test/java/com/piodev/data/mapper/WorkoutMappersTest.kt`, `core/data/src/test/java/com/piodev/data/mapper/RoutineMappersTest.kt`, `app/src/test/java/com/piodev/habityfit/features/routine/presentation/viewmodel/RoutineFormViewModelTest.kt`, `app/src/main/java/com/piodev/habityfit/features/exercises/presentation/ui/componets/ExerciseDetailOverlay.kt`, `app/src/main/res/values/strings.xml`, `.opencode/ARCHITECTURE.md`.
+- **Verificación:** Validado por el usuario, el usuario optó por cambios menores.
+
 ## 2026-12-07 — Reloj de descanso dentro de la foto en edición de series
 
 - **Fecha:** 2026-12-07

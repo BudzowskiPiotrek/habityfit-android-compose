@@ -124,6 +124,8 @@
     <string name="exercises_detail_double_tap_hint">ⓘ Doble click para ir atrás</string>
     <string name="exercises_detail_muscle_groups_text">Grupos musculares</string>
     <string name="exercises_detail_equipment_text">Equipo necesario</string>
+    <string name="exercises_detail_position_text">Posición inicial</string>
+    <string name="exercises_detail_movement_text">Movimiento</string>
     <string name="exercises_card_muscle_text">"Músculos: "</string>
     <string name="exercises_card_equipment_text">"Equipo: "</string>
     <string name="exercises_pattern_gif_cd">Patrón de movimiento</string>

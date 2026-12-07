@@ -73,7 +73,8 @@ fun ExerciseDto.toDomain() = Exercise(
     name = this.name,
     description = this.description,
     imageUrl = this.imageUrl,
-    equipmentType = this.equipmentType
+    equipmentType = this.equipmentType,
+    position = this.position
 )
 
 fun ExerciseWithMuscleGroups.toDomain() = exercise.toDomain(
@@ -86,6 +87,7 @@ fun ExerciseEntity.toDomain(muscleGroups: List<MuscleGroup> = emptyList()) = Exe
     description = this.description,
     imageUrl = this.imageUrl,
     equipmentType = this.equipmentType,
+    position = this.position,
     muscleGroups = muscleGroups
 )
 
@@ -95,6 +97,7 @@ fun Exercise.toEntity(): ExerciseEntity = ExerciseEntity(
     description = this.description,
     imageUrl = this.imageUrl,
     equipmentType = this.equipmentType,
+    position = this.position,
     ID = this.id.ifBlank { UUID.randomUUID().toString() },
     CREATED_AT = System.currentTimeMillis(),
     UPDATED_AT = null,
@@ -111,6 +114,7 @@ fun ExerciseEntity.toDto() = ExerciseDto(
     description = this.description,
     imageUrl = this.imageUrl,
     equipmentType = this.equipmentType,
+    position = this.position,
 )
 
 fun ExerciseDto.toEntity(): ExerciseEntity = ExerciseEntity(
@@ -118,6 +122,7 @@ fun ExerciseDto.toEntity(): ExerciseEntity = ExerciseEntity(
     description = this.description,
     imageUrl = this.imageUrl,
     equipmentType = this.equipmentType,
+    position = this.position,
     ID = this.id,
     CREATED_AT = this.createdAt.time,
     UPDATED_AT = this.updatedAt?.time,

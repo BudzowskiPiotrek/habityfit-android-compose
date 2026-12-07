@@ -43,7 +43,8 @@ class RoutineFormViewModelTest {
         name = name,
         description = null,
         imageUrl = null,
-        equipmentType = null
+        equipmentType = null,
+        position = null
     )
 
     @Test

@@ -5,8 +5,10 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.componets.BorderedText
@@ -39,7 +40,26 @@ fun ExerciseDetailOverlay(
     onClose: () -> Unit
 ) {
     val description = exercise.description
+    val position = exercise.position
     val equipmentType = exercise.equipmentType
+    val sections = listOfNotNull(
+        position
+            ?.takeIf { it.isNotBlank() }
+            ?.let {
+                ExerciseDetailSection(
+                    title = stringResource(R.string.exercises_detail_position_text),
+                    body = it
+                )
+            },
+        description
+            ?.takeIf { it.isNotBlank() }
+            ?.let {
+                ExerciseDetailSection(
+                    title = stringResource(R.string.exercises_detail_movement_text),
+                    body = it
+                )
+            }
+    )
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -117,15 +137,23 @@ fun ExerciseDetailOverlay(
                 }
             }
 
-            if (!description.isNullOrBlank()) {
+            if (sections.isNotEmpty()) {
                 item {
-                    Text(
-                        text = description,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Justify,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                    ) {
+                        sections.forEachIndexed { index, section ->
+                            if (index > 0) {
+                                Spacer(modifier = Modifier.height(16.dp))
+                            }
+                            ExerciseDetailSectionContent(
+                                number = index + 1,
+                                section = section
+                            )
+                        }
+                    }
                 }
             }
 

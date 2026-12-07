@@ -173,12 +173,13 @@ class MigrationTest {
                     `BIRTH_DATE` INTEGER,
                     `HEIGHT` REAL,
                     `LAST_SYNC_DATE` INTEGER,
+                    `TERMS_ACCEPTED_AT` INTEGER,
                     PRIMARY KEY(`ID`)
                 )
                 """.trimIndent()
             )
             db.execSQL(
-                "INSERT INTO `USERS` VALUES ('u1', 1, 2, NULL, 'SYNCED', 'ana@test.com', 'Ana', 'F', 100, 170.5, 1720000000000)"
+                "INSERT INTO `USERS` VALUES ('u1', 1, 2, NULL, 'SYNCED', 'ana@test.com', 'Ana', 'F', 100, 170.5, 1720000000000, 1710000000000)"
             )
         }
 
@@ -191,7 +192,7 @@ class MigrationTest {
         assertEquals(1, count(db, "USERS"))
         assertEquals("ana@test.com", stringValue(db, "SELECT `EMAIL` FROM `USERS` WHERE `ID` = 'u1'"))
         assertEquals(1720000000000L, longValue(db, "SELECT `LAST_SYNC_DATE` FROM `USERS` WHERE `ID` = 'u1'") ?: -1L)
-        assertNull(longValue(db, "SELECT `TERMS_ACCEPTED_AT` FROM `USERS` WHERE `ID` = 'u1'"))
+        assertEquals(1710000000000L, longValue(db, "SELECT `TERMS_ACCEPTED_AT` FROM `USERS` WHERE `ID` = 'u1'") ?: -1L)
         assertTrue(foreignKeysValid(db))
     }
 
@@ -258,6 +259,39 @@ class MigrationTest {
         assertTrue(hasColumn(db, "WORKOUT_SESSIONS", "TITLE"))
         assertNull(stringValue(db, "SELECT `TITLE` FROM `WORKOUT_SESSIONS` WHERE `ID` = 'w1'"))
         assertEquals("Nota", stringValue(db, "SELECT `NOTES` FROM `WORKOUT_SESSIONS` WHERE `ID` = 'w1'"))
+    }
+
+    @Test
+    fun migration7To8AddsNullablePositionColumn() {
+        openAt("migration_7_8_test.db", 7) { db ->
+            db.execSQL(
+                """
+                CREATE TABLE `EXERCISE` (
+                    `ID` TEXT NOT NULL,
+                    `CREATED_AT` INTEGER NOT NULL,
+                    `UPDATED_AT` INTEGER,
+                    `DELETED_AT` INTEGER,
+                    `SYNC_STATUS` TEXT NOT NULL,
+                    `NAME` TEXT NOT NULL,
+                    `DESCRIPTION` TEXT,
+                    `IMAGE_URL` TEXT,
+                    `EQUIPMENT_TYPE` TEXT,
+                    PRIMARY KEY(`ID`)
+                )
+                """.trimIndent()
+            )
+            db.execSQL(
+                "INSERT INTO `EXERCISE` VALUES ('e1', 1, NULL, NULL, 'SYNCED', 'Press banca', 'Descripción', 'bench.gif', 'BARBELL')"
+            )
+        }
+
+        val db = helper!!.writableDatabase
+        DatabaseMigrations.MIGRATION_7_8.migrate(db)
+
+        assertTrue(hasColumn(db, "EXERCISE", "POSITION"))
+        assertNull(stringValue(db, "SELECT `POSITION` FROM `EXERCISE` WHERE `ID` = 'e1'"))
+        assertEquals("Press banca", stringValue(db, "SELECT `NAME` FROM `EXERCISE` WHERE `ID` = 'e1'"))
+        assertEquals("BARBELL", stringValue(db, "SELECT `EQUIPMENT_TYPE` FROM `EXERCISE` WHERE `ID` = 'e1'"))
     }
 
     private fun tableExists(db: SupportSQLiteDatabase, table: String): Boolean =

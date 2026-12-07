@@ -180,7 +180,8 @@ class WorkoutMappersTest {
             name = "Bench Press",
             description = null,
             imageUrl = "bench.png",
-            equipmentType = null
+            equipmentType = null,
+            position = null
         )
         val exerciseConfig = WorkoutExerciseEntity(
             ID = "we-1",
