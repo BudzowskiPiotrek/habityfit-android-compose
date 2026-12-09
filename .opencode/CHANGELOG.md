@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-09 — Feedback visual al sincronizar la cuenta
+
+- **Fecha:** 2026-12-09
+- **Descripción:** `AccountMenuViewModel` captura el `Result<Unit>` de `SyncRepository.syncAll()` y expone `syncStatus` (`SyncStatus.IDLE`, `SUCCESS`, `ERROR`). Tras sincronizar, el estado queda en `SUCCESS` o `ERROR` durante 3 segundos y vuelve a `IDLE`; un nuevo `sync()` cancela el job anterior. En `AccountScreen` el icono `Refresh` de la barra superior se tiñe de verde (`#4CAF50`) al tener éxito y de `MaterialTheme.colorScheme.error` al fallar, usando `LocalContentColor` cuando está inactivo.
+- **Motivo:** Dar feedback inmediato y no intrusivo del resultado de la sincronización sin añadir diálogos.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/account/viewmodel/AccountMenuViewModel.kt`, `app/src/main/java/com/piodev/habityfit/features/account/AccountScreen.kt`.
+- **Verificación:** Validado por el usuario.
+
 ## 2026-12-09 — Logout seguro con confirmación al perder datos
 
 - **Fecha:** 2026-12-09
