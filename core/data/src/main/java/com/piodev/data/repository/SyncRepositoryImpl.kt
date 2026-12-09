@@ -119,6 +119,22 @@ class SyncRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun hasPendingChanges(): Boolean =
+        userDao.getPendingSync().isNotEmpty() ||
+            bodyDao.getPendingSync().isNotEmpty() ||
+            muscleGroupDao.getPendingSync().isNotEmpty() ||
+            exerciseDao.getPendingSync().isNotEmpty() ||
+            exerciseMuscleGroupDao.getPendingSync().isNotEmpty() ||
+            routineDao.getPendingSync().isNotEmpty() ||
+            routineExerciseDao.getPendingSync().isNotEmpty() ||
+            workoutDao.getPendingSync().isNotEmpty() ||
+            workoutExerciseDao.getPendingSync().isNotEmpty() ||
+            exerciseSetDao.getPendingSync().isNotEmpty() ||
+            userRelationDao.getPendingSync().isNotEmpty() ||
+            routineRequestDao.getPendingSync().isNotEmpty() ||
+            userInvitationDto.getPendingSync().isNotEmpty() ||
+            feedDao.getPendingSync().isNotEmpty()
+
     override suspend fun pullRemoteChanges(): Result<Unit> = runCatching {
         ////////////////////////////////////////////////////////////////////////////////////////////
         // 1. Obtenemos la información necesaria para la consulta (userId, lastSyncDate)

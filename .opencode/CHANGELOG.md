@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-09 — Logout seguro con confirmación al perder datos
+
+- **Fecha:** 2026-12-09
+- **Descripción:** `AuthRepository.logout()` pasa a devolver `Result<Unit>`: intenta `pushLocalChanges()` y, si falla o quedan pendientes (`SyncRepository.hasPendingChanges()`), no borra la BD ni la sesión. `MainViewModel` expone `isLoggingOut` y `showLogoutConfirm`; en fallo se queda en `Home` y `MainActivity` muestra un diálogo para confirmar la pérdida de datos. Confirmar ejecuta `forceLogout()` (borra BD y sesión) y cancelar anula el logout. No se usa `NetworkHelper`.
+- **Motivo:** Evitar perder cambios locales sin sincronizar al cerrar sesión, pidiendo confirmación explícita en lugar de bloquear siempre el logout.
+- **Archivos afectados:** `core/data/src/main/java/com/piodev/data/repository/SyncRepository.kt`, `core/data/src/main/java/com/piodev/data/repository/SyncRepositoryImpl.kt`, `core/data/src/test/java/com/piodev/data/repository/SyncRepositoryImplTest.kt`, `app/src/main/java/com/piodev/habityfit/features/auth/domain/repository/AuthRepository.kt`, `app/src/main/java/com/piodev/habityfit/features/auth/data/repository/AuthRepositoryImpl.kt`, `app/src/test/java/com/piodev/habityfit/features/auth/data/repository/AuthRepositoryImplTest.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt`, `app/src/main/java/com/piodev/habityfit/presentation/MainActivity.kt`, `app/src/main/res/values/strings.xml`.
+- **Verificación:** Validado por el usuario.
+
 ## 2026-12-07 — `POSITION` en ejercicios y secciones de posición/movimiento
 
 - **Fecha:** 2026-12-07

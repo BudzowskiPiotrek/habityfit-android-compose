@@ -37,6 +37,13 @@
     <string name="account_nav_menu_settings">Ajustes</string>
     <string name="account_nav_menu_logout">Salir</string>
 
+    <!-- LOGOUT -->
+    <string name="logout_syncing">Sincronizando datos…</string>
+    <string name="logout_pending_title">Datos sin sincronizar</string>
+    <string name="logout_pending_message">Tienes datos sin subir. ¿Quieres salir y perderlos?</string>
+    <string name="logout_pending_confirm">Salir y perder datos</string>
+    <string name="logout_pending_cancel">Cancelar</string>
+
     <!-- EXPIRED -->
     <string name="expired_title_text">Tu versión de HabityFit ya no está actualizada.</string>
     <string name="expired_body_text">Hay una nueva versión disponible.\nPulsa en el enlace de abajo para descargarla y continuar tu aventura.</string>

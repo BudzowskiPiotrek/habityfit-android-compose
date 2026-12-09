@@ -7,11 +7,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.theme.SetpointTheme
 import com.piodev.habityfit.features.auth.presentation.ui.LoginScreen
 import com.piodev.habityfit.features.app.ExpiredScreen
@@ -84,6 +91,50 @@ class MainActivity : ComponentActivity() {
                         is MainViewModel.Screen.Expired -> {
                             ExpiredScreen()
                         }
+                    }
+
+                    if (mainViewModel.isLoggingOut) {
+                        AlertDialog(
+                            onDismissRequest = {},
+                            confirmButton = {},
+                            title = {
+                                Text(
+                                    text = stringResource(R.string.logout_syncing),
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            },
+                            text = {
+                                Box(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    CircularProgressIndicator()
+                                }
+                            }
+                        )
+                    }
+
+                    if (mainViewModel.showLogoutConfirm) {
+                        AlertDialog(
+                            onDismissRequest = { mainViewModel.cancelLogout() },
+                            title = {
+                                Text(
+                                    text = stringResource(R.string.logout_pending_title),
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            },
+                            confirmButton = {
+                                TextButton(onClick = { mainViewModel.confirmLogout() }) {
+                                    Text(stringResource(R.string.logout_pending_confirm))
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { mainViewModel.cancelLogout() }) {
+                                    Text(stringResource(R.string.logout_pending_cancel))
+                                }
+                            }
+                        )
                     }
                 }
             }

@@ -272,4 +272,19 @@ class SyncRepositoryImplTest {
         assertFalse(result.isFailure)
         assertEquals(Unit, result.getOrNull())
     }
+
+    @Test
+    fun `hasPendingChanges is false when every dao is empty`() = runTest {
+        stubEmptyPending()
+
+        assertFalse(repository.hasPendingChanges())
+    }
+
+    @Test
+    fun `hasPendingChanges is true when any dao has pending rows`() = runTest {
+        stubEmptyPending()
+        coEvery { exerciseSetDao.getPendingSync() } returns listOf(mockk(relaxed = true))
+
+        assertTrue(repository.hasPendingChanges())
+    }
 }

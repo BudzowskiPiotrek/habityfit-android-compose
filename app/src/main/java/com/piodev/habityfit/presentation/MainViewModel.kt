@@ -36,6 +36,10 @@ class MainViewModel @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     var currentScreen by mutableStateOf<Screen>(Screen.Loading)
         private set
+    var isLoggingOut by mutableStateOf(false)
+        private set
+    var showLogoutConfirm by mutableStateOf(false)
+        private set
     private var inviteToken: String? = null
 
     init {
@@ -54,11 +58,32 @@ class MainViewModel @Inject constructor(
     // LOGICA DE LOGOUT, LIMPIA SESION Y VUELVE A CHEQUEAR
     ////////////////////////////////////////////////////////////////////////////////////////////////
     fun logout() {
+        if (isLoggingOut) return
         viewModelScope.launch {
-            currentScreen = Screen.Loading
-            authRepository.logout()
+            isLoggingOut = true
+            val result = authRepository.logout()
+            isLoggingOut = false
+            if (result.isSuccess) {
+                checkSession()
+            } else {
+                showLogoutConfirm = true
+            }
+        }
+    }
+
+    fun confirmLogout() {
+        if (isLoggingOut) return
+        viewModelScope.launch {
+            isLoggingOut = true
+            showLogoutConfirm = false
+            authRepository.forceLogout()
+            isLoggingOut = false
             checkSession()
         }
+    }
+
+    fun cancelLogout() {
+        showLogoutConfirm = false
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
