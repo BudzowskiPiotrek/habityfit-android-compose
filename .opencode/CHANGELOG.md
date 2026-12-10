@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-10 — Tests de CI en cada push
+
+- **Fecha:** 2026-12-10
+- **Descripción:** El workflow `CI` deja de limitar `push` a `main`: los tests de unidad se ejecutan en cada push a cualquier rama. Los `pull_request` siguen ejecutándose solo contra `main`.
+- **Motivo:** Detectar regresiones antes de fusionar, no solo después de llegar a `main`.
+- **Archivos afectados:** `.github/workflows/ci.yml`.
+- **Verificación:** Validado por el usuario.
+
 ## 2026-12-09 — Feedback visual al sincronizar la cuenta
 
 - **Fecha:** 2026-12-09
