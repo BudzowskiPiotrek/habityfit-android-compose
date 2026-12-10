@@ -10,8 +10,15 @@ interface FeedEventDao : BaseDao<FeedEventEntity> {
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // LECTURA
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    @Query("SELECT * FROM FEED_EVENTS WHERE DELETED_AT IS NULL ORDER BY CREATED_AT DESC")
-    fun getAllFeedEvents(): Flow<List<FeedEventEntity>>
+    @Query(
+        """
+        SELECT * FROM FEED_EVENTS
+        WHERE DELETED_AT IS NULL
+          AND (:currentUserId IS NULL OR USER_ID != :currentUserId)
+        ORDER BY CREATED_AT DESC
+        """
+    )
+    fun getVisibleFeedEvents(currentUserId: String?): Flow<List<FeedEventEntity>>
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // BORRADO

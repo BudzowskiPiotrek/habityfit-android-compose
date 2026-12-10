@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-10 — Limpieza del feed tras la sincronización de entrada
+
+- **Fecha:** 2026-12-10
+- **Descripción:** `FeedEventDao` incorpora `getVisibleFeedEvents(currentUserId)`, que filtra en SQL los eventos no borrados y de otros usuarios; el filtro admite `currentUserId = null`. `FeedRepositoryImpl` usa esa consulta en lugar de cargar todo el feed y filtrarlo en memoria. La retención de 10 días deja de aplicarse en la lectura y vive únicamente en `LimitsConfig.FEED_RETENTION_DAYS`. `MainViewModel.checkSession()` ejecuta `cleanOldFeedEvents()` una sola vez al entrar en la app, después del intento de sincronización. La limpieza borra todos los eventos antiguos, incluidos `PENDING` y los del usuario actual, porque ya no serían visibles para otros usuarios.
+- **Motivo:** Evitar cargar y filtrar el feed completo en memoria y retirar de forma controlada los eventos fuera de retención.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/dao/FeedEventDao.kt`, `app/src/main/java/com/piodev/habityfit/core/config/LimitsConfig.kt`, `app/src/main/java/com/piodev/habityfit/features/feed/data/repository/FeedRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt`, `core/database/src/androidTest/java/com/piodev/database/FeedEventDaoTest.kt` (nuevo), `.opencode/TASK.md`.
+- **Verificación:** Validado por el usuario, que optó por eliminar la lógica doble de retención y dejar el filtro de 10 días únicamente en la limpieza.
+
 ## 2026-12-10 — Tests de CI en cada push
 
 - **Fecha:** 2026-12-10
