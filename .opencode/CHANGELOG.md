@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-11 — Rediseño de la calculadora de 1RM (RM)
+
+- **Fecha:** 2026-12-11
+- **Descripción:** Rediseño completo de la feature RM. `RMScreen` dejó de usar `LazyVerticalGrid` y pasó a ser un único `Column` con `verticalScroll`; muestra el 1RM destacado con `RMFirstResultItem`, el texto «Peso aproximado según las repeticiones» y el resto de resultados en filas manuales de tres mediante `chunked(3)`, con un `TextHelp` informativo arriba y otro de advertencia abajo. `RMResultItem` quedó como una card sencilla sin borde, con textos alineados a la izquierda y sombra de 6 dp. Se separó `RMFirstResultItem` como componente independiente (se eliminó la lógica `isPrimary` de `RMResultItem`), con «Tu 1RM estimado», el peso y el icono `FitnessCenter` dentro de `HfShapeCookie`, una nueva forma de galleta de 9 lóbulos creada en `core/theme`. En `RMInputSelector` los campos de peso y repeticiones se dividieron en dos cards independientes; los controles `-`/`+` pasaron a texto sin fondo y tamaño reducido, y el bloque `- número +` se envolvió en un `Surface` con fondo `surface` y sombra de 6 dp. Para estabilizar la edición, el número ocupa un slot de ancho flexible y alto fijo y la edición usa `BasicTextField`, evitando que el `OutlinedTextField` agrande el `Surface` y rompa las dimensiones. Se actualizaron los textos de ayuda para mencionar la fórmula de Brzycki y que la estimación es más fiable con 10 repeticiones o menos y cerca del fallo.
+- **Motivo:** Mejorar la legibilidad y jerarquía visual de la calculadora, separar responsabilidades entre componentes, evitar desbordamientos al editar los valores y explicar al usuario el origen y las limitaciones de la estimación.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/RMScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/components/RMResultItem.kt`, `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/components/RMFirstResultItem.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/components/RMInputSelector.kt`, `app/src/main/java/com/piodev/habityfit/core/theme/HfShapeCookie.kt` (nuevo), `app/src/main/res/values/strings.xml`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario, que optó por cambios menores.
+
 ## 2026-12-10 — Limpieza del feed tras la sincronización de entrada
 
 - **Fecha:** 2026-12-10

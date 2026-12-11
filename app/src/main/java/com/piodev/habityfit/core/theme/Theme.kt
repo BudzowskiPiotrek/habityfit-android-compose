@@ -22,8 +22,8 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = Color(0xFF363434),
     onSurfaceVariant = Color(0xFFBDBDBD),
     ////////////////////// Color de Iconos de Nav Bar y su texto (seleccionados), Botones navigacion
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
+    primary = Color(0xFF343131),
+    onPrimary = Color(0xFFFFFFFF),
     //////////////////////////////////////////////////////////////////////////// BOTONES SECUNDARIOS
     secondary = Color(0xFF03A9F4),
     onSecondary = Color(0xFFFFFFFF),

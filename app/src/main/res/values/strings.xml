@@ -187,9 +187,12 @@
 
     <!-- FEATURES_RM1 -->
     <string name="rm1_title_text">Calculadora de 1RM</string>
-    <string name="rm1_weight_lifted_label">Peso levantado (kg)</string>
-    <string name="rm1_repetitions_label">Repeticiones realizadas</string>
-    <string name="rm1_body_text">Una repetición máxima estimada</string>
+    <string name="rm1_weight_lifted_label">Peso (kg)</string>
+    <string name="rm1_repetitions_label">Repeticiones</string>
+    <string name="rm1_body_text">Peso aproximado según las repeticiones</string>
+    <string name="rm1_featured_title">Tu 1RM estimado</string>
+    <string name="rm1_input_help_text">ⓘ Introduce el peso y las repeticiones de una serie. Toca el número para escribirlo. Usamos la fórmula de Brzycki.</string>
+    <string name="rm1_results_help_text">ⓘ Es una estimación. Es más fiable con 10 repeticiones o menos y con series cerca del fallo.</string>
 
     <!-- FEATURES_ROUTINE -->
     <string name="routine_title_text">Mis Rutinas</string>

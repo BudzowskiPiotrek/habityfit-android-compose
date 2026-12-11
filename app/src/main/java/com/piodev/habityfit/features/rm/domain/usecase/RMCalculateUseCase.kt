@@ -12,7 +12,7 @@ class RMCalculateUseCase {
             return emptyList()
         }
         val oneRM = weight / (BRZYCKI_CONST_1 - (BRZYCKI_CONST_2 * reps))
-        val repSubsets = listOf(1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20)
+        val repSubsets = listOf(1, 2, 3, 5, 6, 8, 10, 12, 15, 20)
         return repSubsets.map { r ->
             val estimatedWeight = oneRM * (BRZYCKI_CONST_1 - (BRZYCKI_CONST_2 * r))
             RMResult(r, if (estimatedWeight > 0) estimatedWeight else 0.0)
