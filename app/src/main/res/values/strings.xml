@@ -37,6 +37,13 @@
     <string name="account_nav_menu_settings">Ajustes</string>
     <string name="account_nav_menu_logout">Salir</string>
 
+    <!-- LOGOUT -->
+    <string name="logout_syncing">Sincronizando datos…</string>
+    <string name="logout_pending_title">Datos sin sincronizar</string>
+    <string name="logout_pending_message">Tienes datos sin subir. ¿Quieres salir y perderlos?</string>
+    <string name="logout_pending_confirm">Salir y perder datos</string>
+    <string name="logout_pending_cancel">Cancelar</string>
+
     <!-- EXPIRED -->
     <string name="expired_title_text">Tu versión de HabityFit ya no está actualizada.</string>
     <string name="expired_body_text">Hay una nueva versión disponible.\nPulsa en el enlace de abajo para descargarla y continuar tu aventura.</string>
@@ -180,9 +187,12 @@
 
     <!-- FEATURES_RM1 -->
     <string name="rm1_title_text">Calculadora de 1RM</string>
-    <string name="rm1_weight_lifted_label">Peso levantado (kg)</string>
-    <string name="rm1_repetitions_label">Repeticiones realizadas</string>
-    <string name="rm1_body_text">Una repetición máxima estimada</string>
+    <string name="rm1_weight_lifted_label">Peso (kg)</string>
+    <string name="rm1_repetitions_label">Repeticiones</string>
+    <string name="rm1_body_text">Peso aproximado según las repeticiones</string>
+    <string name="rm1_featured_title">Tu 1RM estimado</string>
+    <string name="rm1_input_help_text">ⓘ Introduce el peso y las repeticiones de una serie. Toca el número para escribirlo. Usamos la fórmula de Brzycki.</string>
+    <string name="rm1_results_help_text">ⓘ Es una estimación. Es más fiable con 10 repeticiones o menos y con series cerca del fallo.</string>
 
     <!-- FEATURES_ROUTINE -->
     <string name="routine_title_text">Mis Rutinas</string>

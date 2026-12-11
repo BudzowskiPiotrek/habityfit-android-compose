@@ -20,7 +20,8 @@ class RMCalculateUseCaseTest {
     fun testCalculateValidInputs() {
         val results = useCase(100.0, 5)
         assertTrue(results.isNotEmpty())
-        assertEquals(14, results.size) // repSubsets has 14 items
+        assertEquals(10, results.size) // repSubsets has 10 items
         assertEquals(5, results.first { it.reps == 5 }.reps)
+        assertEquals(20, results.last().reps)
     }
 }

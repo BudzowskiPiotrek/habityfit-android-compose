@@ -5,6 +5,7 @@ import com.piodev.data.mapper.toEntity
 import com.piodev.data.model.FeedEvent
 import com.piodev.database.dao.FeedEventDao
 import com.piodev.database.model.FeedEventType
+import com.piodev.habityfit.core.config.LimitsConfig
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.habityfit.features.feed.domain.repository.FeedRepository
 import kotlinx.coroutines.flow.Flow
@@ -21,12 +22,8 @@ class FeedRepositoryImpl @Inject constructor(
 
     override fun getFeedEvents(): Flow<List<FeedEvent>> {
         return authRepository.getCurrentUser().flatMapLatest { user ->
-            val userId = user?.id
-            val threshold = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(10)
-            feedEventDao.getAllFeedEvents().map { entities ->
-                entities.map { it.toDomain() }
-                    .filter { it.createdAt >= threshold && it.userId != userId }
-            }
+            feedEventDao.getVisibleFeedEvents(user?.id)
+                .map { entities -> entities.map { it.toDomain() } }
         }
     }
 
@@ -52,7 +49,9 @@ class FeedRepositoryImpl @Inject constructor(
     }
 
     override suspend fun cleanOldFeedEvents() {
-        val threshold = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(10)
-        feedEventDao.deleteOlderThan(threshold)
+        feedEventDao.deleteOlderThan(threshold())
     }
+
+    private fun threshold(): Long =
+        System.currentTimeMillis() - TimeUnit.DAYS.toMillis(LimitsConfig.FEED_RETENTION_DAYS)
 }

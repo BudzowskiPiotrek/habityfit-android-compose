@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Store
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.getValue
@@ -39,8 +40,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.model.NavOption
+import com.piodev.habityfit.core.theme.SuccessColor
 import com.piodev.habityfit.features.account.components.ProfileGridItem
 import com.piodev.habityfit.features.account.viewmodel.AccountMenuViewModel
+import com.piodev.habityfit.features.account.viewmodel.SyncStatus
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,6 +54,8 @@ fun AccountScreen(
 ) {
     val hasPendingRoutineRequests by viewModel.hasPendingRoutineRequests.collectAsStateWithLifecycle()
     val hasPendingFriendRequests by viewModel.hasPendingFriendRequests.collectAsStateWithLifecycle()
+    val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
+    val isSyncing by viewModel.isSyncing.collectAsStateWithLifecycle()
 
     val menuOptions = listOf(
         NavOption(
@@ -123,11 +128,17 @@ fun AccountScreen(
                 actions = {
                     IconButton(
                         onClick = { viewModel.sync() },
+                        enabled = !isSyncing,
                         modifier = Modifier.fillMaxHeight()
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = stringResource(R.string.account_menu_synchronize_cd)
+                            contentDescription = stringResource(R.string.account_menu_synchronize_cd),
+                            tint = when (syncStatus) {
+                                SyncStatus.SUCCESS -> SuccessColor
+                                SyncStatus.ERROR -> MaterialTheme.colorScheme.error
+                                SyncStatus.IDLE -> LocalContentColor.current
+                            }
                         )
                     }
                 }

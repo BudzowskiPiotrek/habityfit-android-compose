@@ -66,14 +66,37 @@ class AuthRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun logout() {
-        withContext(Dispatchers.IO) {
-            try {
-                sync.pushLocalChanges()
-            } catch (_: Exception) {
-            }
-            db.clearAllTables()
+    override suspend fun logout(): Result<Unit> = withContext(Dispatchers.IO) {
+        val pushResult = sync.pushLocalChanges()
+        if (pushResult.isFailure) {
+            return@withContext Result.failure(
+                Exception("No se pudieron subir los cambios")
+            )
         }
+
+        val hasPending = try {
+            sync.hasPendingChanges()
+        } catch (_: Exception) {
+            true
+        }
+        if (hasPending) {
+            return@withContext Result.failure(
+                Exception("Quedan cambios sin sincronizar")
+            )
+        }
+
+        clearLocalData()
+        Result.success(Unit)
+    }
+
+    override suspend fun forceLogout() {
+        withContext(Dispatchers.IO) {
+            clearLocalData()
+        }
+    }
+
+    private suspend fun clearLocalData() {
+        db.clearAllTables()
         sessionManager.clear()
     }
 

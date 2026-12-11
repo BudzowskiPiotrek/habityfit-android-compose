@@ -10,6 +10,7 @@ import com.piodev.network.dto.common.NetworkHelper
 import com.piodev.network.dto.common.SessionManager
 import com.piodev.habityfit.core.config.LimitsConfig
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
+import com.piodev.habityfit.features.feed.domain.repository.FeedRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -20,7 +21,8 @@ class MainViewModel @Inject constructor(
     private val sessionManager: SessionManager,
     private val networkHelper: NetworkHelper,
     private val syncRepository: SyncRepository,
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    private val feedRepository: FeedRepository
 ) : ViewModel() {
     sealed class Screen {
         object Loading : Screen()
@@ -35,6 +37,10 @@ class MainViewModel @Inject constructor(
     // INIT, ESTADO, NAVEGACION
     ////////////////////////////////////////////////////////////////////////////////////////////////
     var currentScreen by mutableStateOf<Screen>(Screen.Loading)
+        private set
+    var isLoggingOut by mutableStateOf(false)
+        private set
+    var showLogoutConfirm by mutableStateOf(false)
         private set
     private var inviteToken: String? = null
 
@@ -54,11 +60,32 @@ class MainViewModel @Inject constructor(
     // LOGICA DE LOGOUT, LIMPIA SESION Y VUELVE A CHEQUEAR
     ////////////////////////////////////////////////////////////////////////////////////////////////
     fun logout() {
+        if (isLoggingOut) return
         viewModelScope.launch {
-            currentScreen = Screen.Loading
-            authRepository.logout()
+            isLoggingOut = true
+            val result = authRepository.logout()
+            isLoggingOut = false
+            if (result.isSuccess) {
+                checkSession()
+            } else {
+                showLogoutConfirm = true
+            }
+        }
+    }
+
+    fun confirmLogout() {
+        if (isLoggingOut) return
+        viewModelScope.launch {
+            isLoggingOut = true
+            showLogoutConfirm = false
+            authRepository.forceLogout()
+            isLoggingOut = false
             checkSession()
         }
+    }
+
+    fun cancelLogout() {
+        showLogoutConfirm = false
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -94,6 +121,11 @@ class MainViewModel @Inject constructor(
                     } catch (e: Exception) {
                         // Sync failure is non-critical here; session remains valid.
                     }
+                }
+                try {
+                    feedRepository.cleanOldFeedEvents()
+                } catch (e: Exception) {
+                    // Feed cleanup is non-critical; session remains valid.
                 }
             }
         }

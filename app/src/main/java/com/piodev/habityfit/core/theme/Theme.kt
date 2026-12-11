@@ -22,8 +22,8 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = Color(0xFF363434),
     onSurfaceVariant = Color(0xFFBDBDBD),
     ////////////////////// Color de Iconos de Nav Bar y su texto (seleccionados), Botones navigacion
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
+    primary = Color(0xFF343131),
+    onPrimary = Color(0xFFFFFFFF),
     //////////////////////////////////////////////////////////////////////////// BOTONES SECUNDARIOS
     secondary = Color(0xFF03A9F4),
     onSecondary = Color(0xFFFFFFFF),
@@ -74,6 +74,9 @@ private val LightColorScheme = lightColorScheme(
     error = Color(0xFFD32F2F),
     onError = Color(0xFFFFFFFF)
 )
+
+// Color de éxito compartido por los modos diurno y nocturno
+val SuccessColor = Color(0xFF4CAF50)
 
 // Tipografía para darle ese toque "Pro"
 private val AppTypography = Typography(

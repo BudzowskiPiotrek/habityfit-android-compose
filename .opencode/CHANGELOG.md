@@ -1,5 +1,45 @@
 # Historial de Cambios
 
+## 2026-12-11 — Rediseño de la calculadora de 1RM (RM)
+
+- **Fecha:** 2026-12-11
+- **Descripción:** Rediseño completo de la feature RM. `RMScreen` dejó de usar `LazyVerticalGrid` y pasó a ser un único `Column` con `verticalScroll`; muestra el 1RM destacado con `RMFirstResultItem`, el texto «Peso aproximado según las repeticiones» y el resto de resultados en filas manuales de tres mediante `chunked(3)`, con un `TextHelp` informativo arriba y otro de advertencia abajo. `RMResultItem` quedó como una card sencilla sin borde, con textos alineados a la izquierda y sombra de 6 dp. Se separó `RMFirstResultItem` como componente independiente (se eliminó la lógica `isPrimary` de `RMResultItem`), con «Tu 1RM estimado», el peso y el icono `FitnessCenter` dentro de `HfShapeCookie`, una nueva forma de galleta de 9 lóbulos creada en `core/theme`. En `RMInputSelector` los campos de peso y repeticiones se dividieron en dos cards independientes; los controles `-`/`+` pasaron a texto sin fondo y tamaño reducido, y el bloque `- número +` se envolvió en un `Surface` con fondo `surface` y sombra de 6 dp. Para estabilizar la edición, el número ocupa un slot de ancho flexible y alto fijo y la edición usa `BasicTextField`, evitando que el `OutlinedTextField` agrande el `Surface` y rompa las dimensiones. Se actualizaron los textos de ayuda para mencionar la fórmula de Brzycki y que la estimación es más fiable con 10 repeticiones o menos y cerca del fallo.
+- **Motivo:** Mejorar la legibilidad y jerarquía visual de la calculadora, separar responsabilidades entre componentes, evitar desbordamientos al editar los valores y explicar al usuario el origen y las limitaciones de la estimación.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/RMScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/components/RMResultItem.kt`, `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/components/RMFirstResultItem.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/features/rm/presentation/ui/components/RMInputSelector.kt`, `app/src/main/java/com/piodev/habityfit/core/theme/HfShapeCookie.kt` (nuevo), `app/src/main/res/values/strings.xml`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario, que optó por cambios menores.
+
+## 2026-12-10 — Limpieza del feed tras la sincronización de entrada
+
+- **Fecha:** 2026-12-10
+- **Descripción:** `FeedEventDao` incorpora `getVisibleFeedEvents(currentUserId)`, que filtra en SQL los eventos no borrados y de otros usuarios; el filtro admite `currentUserId = null`. `FeedRepositoryImpl` usa esa consulta en lugar de cargar todo el feed y filtrarlo en memoria. La retención de 10 días deja de aplicarse en la lectura y vive únicamente en `LimitsConfig.FEED_RETENTION_DAYS`. `MainViewModel.checkSession()` ejecuta `cleanOldFeedEvents()` una sola vez al entrar en la app, después del intento de sincronización. La limpieza borra todos los eventos antiguos, incluidos `PENDING` y los del usuario actual, porque ya no serían visibles para otros usuarios.
+- **Motivo:** Evitar cargar y filtrar el feed completo en memoria y retirar de forma controlada los eventos fuera de retención.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/dao/FeedEventDao.kt`, `app/src/main/java/com/piodev/habityfit/core/config/LimitsConfig.kt`, `app/src/main/java/com/piodev/habityfit/features/feed/data/repository/FeedRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt`, `core/database/src/androidTest/java/com/piodev/database/FeedEventDaoTest.kt` (nuevo), `.opencode/TASK.md`.
+- **Verificación:** Validado por el usuario, que optó por eliminar la lógica doble de retención y dejar el filtro de 10 días únicamente en la limpieza.
+
+## 2026-12-10 — Tests de CI en cada push
+
+- **Fecha:** 2026-12-10
+- **Descripción:** El workflow `CI` deja de limitar `push` a `main`: los tests de unidad se ejecutan en cada push a cualquier rama. Los `pull_request` siguen ejecutándose solo contra `main`.
+- **Motivo:** Detectar regresiones antes de fusionar, no solo después de llegar a `main`.
+- **Archivos afectados:** `.github/workflows/ci.yml`.
+- **Verificación:** Validado por el usuario.
+
+## 2026-12-09 — Feedback visual al sincronizar la cuenta
+
+- **Fecha:** 2026-12-09
+- **Descripción:** `AccountMenuViewModel` captura el `Result<Unit>` de `SyncRepository.syncAll()` y expone `syncStatus` (`SyncStatus.IDLE`, `SUCCESS`, `ERROR`). Tras sincronizar, el estado queda en `SUCCESS` o `ERROR` durante 3 segundos y vuelve a `IDLE`; un nuevo `sync()` cancela el job anterior. En `AccountScreen` el icono `Refresh` de la barra superior se tiñe de verde (`#4CAF50`) al tener éxito y de `MaterialTheme.colorScheme.error` al fallar, usando `LocalContentColor` cuando está inactivo.
+- **Motivo:** Dar feedback inmediato y no intrusivo del resultado de la sincronización sin añadir diálogos.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/account/viewmodel/AccountMenuViewModel.kt`, `app/src/main/java/com/piodev/habityfit/features/account/AccountScreen.kt`.
+- **Verificación:** Validado por el usuario.
+
+## 2026-12-09 — Logout seguro con confirmación al perder datos
+
+- **Fecha:** 2026-12-09
+- **Descripción:** `AuthRepository.logout()` pasa a devolver `Result<Unit>`: intenta `pushLocalChanges()` y, si falla o quedan pendientes (`SyncRepository.hasPendingChanges()`), no borra la BD ni la sesión. `MainViewModel` expone `isLoggingOut` y `showLogoutConfirm`; en fallo se queda en `Home` y `MainActivity` muestra un diálogo para confirmar la pérdida de datos. Confirmar ejecuta `forceLogout()` (borra BD y sesión) y cancelar anula el logout. No se usa `NetworkHelper`.
+- **Motivo:** Evitar perder cambios locales sin sincronizar al cerrar sesión, pidiendo confirmación explícita en lugar de bloquear siempre el logout.
+- **Archivos afectados:** `core/data/src/main/java/com/piodev/data/repository/SyncRepository.kt`, `core/data/src/main/java/com/piodev/data/repository/SyncRepositoryImpl.kt`, `core/data/src/test/java/com/piodev/data/repository/SyncRepositoryImplTest.kt`, `app/src/main/java/com/piodev/habityfit/features/auth/domain/repository/AuthRepository.kt`, `app/src/main/java/com/piodev/habityfit/features/auth/data/repository/AuthRepositoryImpl.kt`, `app/src/test/java/com/piodev/habityfit/features/auth/data/repository/AuthRepositoryImplTest.kt` (nuevo), `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt`, `app/src/main/java/com/piodev/habityfit/presentation/MainActivity.kt`, `app/src/main/res/values/strings.xml`.
+- **Verificación:** Validado por el usuario.
+
 ## 2026-12-07 — `POSITION` en ejercicios y secciones de posición/movimiento
 
 - **Fecha:** 2026-12-07

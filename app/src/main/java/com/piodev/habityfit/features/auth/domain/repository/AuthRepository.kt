@@ -9,7 +9,8 @@ interface AuthRepository {
     ////////////////////////////////////////////////////////////////////////////////////////////////
     suspend fun login(email: String, password: String): Result<User>
     suspend fun accept(token: String, fullName: String, password: String): Result<User>
-    suspend fun logout()
+    suspend fun logout(): Result<Unit>
+    suspend fun forceLogout()
     suspend fun acceptTerms(userId: String): Result<Unit>
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
