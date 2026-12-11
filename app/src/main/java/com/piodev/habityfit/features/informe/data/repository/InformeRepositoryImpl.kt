@@ -27,6 +27,7 @@ class InformeRepositoryImpl @Inject constructor(
                 totalDurationMinutes = sessionStats.totalDuration,
                 totalVolume = setStats.totalVolume,
                 totalSets = setStats.totalSets,
+                weeksInPeriod = calculateElapsedWeeks(startDate),
                 muscleGroupStats = muscleGroups.map {
                     MuscleGroupStat(
                         muscleGroupId = it.muscleGroupId,
@@ -41,6 +42,12 @@ class InformeRepositoryImpl @Inject constructor(
         }
     }
 
+    private fun calculateElapsedWeeks(startDate: Long): Double {
+        val millisPerWeek = 7L * 24 * 60 * 60 * 1000
+        val elapsedMillis = System.currentTimeMillis() - startDate
+        return (elapsedMillis.toDouble() / millisPerWeek).coerceAtLeast(1.0)
+    }
+
     private fun calculateStartDate(period: InformePeriod): Long {
         val calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, 0)
@@ -50,20 +57,15 @@ class InformeRepositoryImpl @Inject constructor(
 
         when (period) {
             InformePeriod.WEEK -> {
-//                calendar.firstDayOfWeek = Calendar.MONDAY
-//                val currentDay = calendar.get(Calendar.DAY_OF_WEEK)
-//                val daysFromMonday = (currentDay - Calendar.MONDAY + 7) % 7
-//                calendar.add(Calendar.DAY_OF_MONTH, -daysFromMonday)
                 calendar.add(Calendar.DAY_OF_MONTH, -6)
             }
 
             InformePeriod.MONTH -> {
-                calendar.set(Calendar.DAY_OF_MONTH, 1)
+                calendar.add(Calendar.DAY_OF_MONTH, -29)
             }
 
             InformePeriod.LAST_3_MONTHS -> {
-                calendar.add(Calendar.MONTH, -2)
-                calendar.set(Calendar.DAY_OF_MONTH, 1)
+                calendar.add(Calendar.DAY_OF_MONTH, -89)
             }
 
             InformePeriod.YEAR -> {

@@ -1,7 +1,5 @@
 package com.piodev.habityfit.features.informe.presentation.ui.components
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,16 +15,14 @@ import com.piodev.habityfit.R
 import com.piodev.habityfit.features.informe.domain.model.InformePeriod
 
 @Composable
-fun InformePeriodSelector(
+fun InformeSelectorSection(
     selected: InformePeriod,
     onSelected: (InformePeriod) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val row1 = listOf(
+    val options = listOf(
         InformePeriod.WEEK to stringResource(R.string.informe_period_week),
-        InformePeriod.MONTH to stringResource(R.string.informe_period_month)
-    )
-    val row2 = listOf(
+        InformePeriod.MONTH to stringResource(R.string.informe_period_month),
         InformePeriod.LAST_3_MONTHS to stringResource(R.string.informe_period_3_months),
         InformePeriod.YEAR to stringResource(R.string.informe_period_year)
     )
@@ -35,35 +31,21 @@ fun InformePeriodSelector(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
-        border = BorderStroke(
-            width = 1.dp,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
-        )
+        shadowElevation = 6.dp
     ) {
-        Column(
+        Row(
             modifier = Modifier
+                .fillMaxWidth()
                 .padding(4.dp)
                 .selectableGroup()
         ) {
-            Row(modifier = Modifier.fillMaxWidth()) {
-                row1.forEach { (period, label) ->
-                    PeriodOption(
-                        label = label,
-                        isSelected = selected == period,
-                        onClick = { onSelected(period) },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-            Row(modifier = Modifier.fillMaxWidth()) {
-                row2.forEach { (period, label) ->
-                    PeriodOption(
-                        label = label,
-                        isSelected = selected == period,
-                        onClick = { onSelected(period) },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+            options.forEach { (period, label) ->
+                InformeSelectorOption(
+                    label = label,
+                    isSelected = selected == period,
+                    onClick = { onSelected(period) },
+                    modifier = Modifier.weight(1f)
+                )
             }
         }
     }

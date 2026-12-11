@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.componets.BorderedText
 import com.piodev.habityfit.core.componets.TextHelp
+import com.piodev.habityfit.core.componets.TextSectionTitle
 import com.piodev.habityfit.features.exercises.presentation.ui.componets.ExerciseDetailOverlay
 import com.piodev.habityfit.features.exercises.presentation.ui.componets.ExercisePatternViewer
 import com.piodev.habityfit.features.workout.presentation.state.SetEvent
@@ -186,10 +187,8 @@ fun SetEditScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = stringResource(R.string.workout_edit_sets_section_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                    TextSectionTitle(
+                        text = stringResource(R.string.workout_edit_sets_section_title)
                     )
 
                     if (restSecond > 0) {

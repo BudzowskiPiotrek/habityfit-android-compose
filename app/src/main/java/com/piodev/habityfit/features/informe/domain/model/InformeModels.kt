@@ -21,5 +21,6 @@ data class InformeSummary(
     val totalDurationMinutes: Int,
     val totalVolume: Double,
     val totalSets: Int,
+    val weeksInPeriod: Double,
     val muscleGroupStats: List<MuscleGroupStat>
 )

@@ -75,8 +75,10 @@ private val LightColorScheme = lightColorScheme(
     onError = Color(0xFFFFFFFF)
 )
 
-// Color de éxito compartido por los modos diurno y nocturno
+// Colores de éxito y de progreso compartidos por los modos diurno y nocturno
 val SuccessColor = Color(0xFF4CAF50)
+val InGoalColor = SuccessColor
+val BelowGoalColor = Color(0xFF2196F3)
 
 // Tipografía para darle ese toque "Pro"
 private val AppTypography = Typography(
