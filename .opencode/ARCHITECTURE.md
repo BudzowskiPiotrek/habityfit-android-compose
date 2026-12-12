@@ -112,6 +112,7 @@ UI Compose → ViewModel → Repository (feature) → Room (estado local, SYNC_S
 ## Observaciones Verificadas
 
 - El `applicationId` es `com.example.setpoint`, mientras el namespace de código es `com.piodev.habityfit`.
-- `:core:network` declara Retrofit 2.11.0 vía catálogo y además `converter-moshi` 2.9.0 directamente; conviene tratarlo como deuda técnica.
+- Las dependencias de red usan exclusivamente el catálogo: Retrofit y `converter-moshi` comparten la versión 2.11.0.
+- `:app`, `:core:network` y `:core:data` no declaran dependencias versionadas literales; las versiones viven en `gradle/libs.versions.toml`.
 - `:app` usa `compileSdk = 35` y `:core:data` usa `compileSdk = 34` (literal), frente a `compileSdk = release(34)` en los otros módulos core.
 - Hay tests unitarios JVM en `core/database/src/test` y `core/data/src/test`, y tests instrumentados de migraciones en `core/database/src/androidTest`.

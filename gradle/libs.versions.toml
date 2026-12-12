@@ -11,7 +11,7 @@ activity = "1.9.3"
 constraintlayout = "2.2.0"
 # --- ROOM Y KSP ---
 room = "2.6.1"
-ksp = "2.0.20-1.0.24"
+ksp = "2.0.20-1.0.25"
 # --- HILT ---
 hilt = "2.51.1"
 # --- KOTLINX SERIALIZATION ---
@@ -20,8 +20,20 @@ okhttp = "4.12.0"                        # Estable y robusta
 moshi = "1.15.0"
 runtime = "1.10.6"
 lifecycleRuntimeCompose = "2.10.0"
-runtimeVersion = "1.11.2"
 securityCrypto = "1.1.0"
+# --- COMPOSE ---
+composeUi = "1.7.0"
+composeMaterial3 = "1.2.1"
+composeMaterialIcons = "1.7.0"
+navigationCompose = "2.8.0"
+hiltNavigationCompose = "1.2.0"
+# --- LIFECYCLE ---
+lifecycleViewmodel = "2.8.0"
+# --- COIL ---
+coil = "2.7.0"
+# --- TEST ---
+mockk = "1.13.13"
+coroutinesTest = "1.9.0"
 
 
 
@@ -52,15 +64,31 @@ okhttp-core = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "
 # --- MOSHI ---
 moshi-core = { group = "com.squareup.moshi", name = "moshi", version.ref = "moshi" }
 moshi-kotlin = { group = "com.squareup.moshi", name = "moshi-kotlin", version.ref = "moshi" }
+moshi-adapters = { group = "com.squareup.moshi", name = "moshi-adapters", version.ref = "moshi" }
 retrofit-moshi = { group = "com.squareup.retrofit2", name = "converter-moshi", version.ref = "retrofit" }
+# --- COMPOSE ---
 androidx-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "composeUi" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview", version.ref = "composeUi" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "composeMaterial3" }
+androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended", version.ref = "composeMaterialIcons" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+# --- LIFECYCLE ---
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose" }
-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtimeVersion" }
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodel" }
+# --- COIL ---
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+coil-gif = { group = "io.coil-kt", name = "coil-gif", version.ref = "coil" }
+# --- TEST ---
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 google-devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 # --- PLUGIN DE HILT ---
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

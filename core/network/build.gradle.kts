@@ -56,11 +56,6 @@ android {
 }
 
 dependencies {
-    implementation("com.squareup.moshi:moshi:1.15.0")
-    implementation("com.squareup.moshi:moshi-kotlin:1.15.0")
-    implementation("com.squareup.retrofit2:converter-moshi:2.9.0")
-    implementation("com.squareup.moshi:moshi-adapters:1.15.0")
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -76,6 +71,7 @@ dependencies {
     // Moshi en lugar de kotlinx serialization
     implementation(libs.moshi.core)
     implementation(libs.moshi.kotlin)
+    implementation(libs.moshi.adapters)
     implementation(libs.retrofit.moshi)
 
     // Hilt

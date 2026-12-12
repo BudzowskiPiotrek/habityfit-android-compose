@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-13 — Dependencias unificadas en el catálogo
+
+- **Fecha:** 2026-12-13
+- **Descripción:** Se eliminaron las declaraciones literales duplicadas de `:app`, `:core:network` y `:core:data`, y todas sus versiones pasaron a `gradle/libs.versions.toml`. `:core:network` dejó de declarar Moshi y `converter-moshi` a mano; ahora usa `libs.moshi.*` y `libs.retrofit.moshi` (Retrofit 2.11.0), y se añadió el alias `moshi-adapters`. En `:app` se retiró `lifecycle-runtime-compose:2.8.0` (queda el alias 2.10.0) y se movieron al catálogo Coil, Compose UI/Material3/iconos, Navigation Compose, Hilt Navigation Compose, lifecycle-viewmodel-ktx, MockK y `kotlinx-coroutines-test`. Se eliminó el alias duplicado de Compose Runtime `runtime` (1.11.2), conservando solo `androidx-runtime` (1.10.6). El plugin `org.jetbrains.kotlin.plugin.compose` pasó a `libs.plugins.kotlin.compose`.
+- **Motivo:** Dejar el catálogo como única fuente de verdad y evitar una librería declarada dos veces con versiones distintas.
+- **Archivos afectados:** `gradle/libs.versions.toml`, `app/build.gradle.kts`, `core/network/build.gradle.kts`, `core/data/build.gradle.kts`, `.opencode/ARCHITECTURE.md`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario.
+
 ## 2026-12-12 — Carga asíncrona del avatar en `HeaderSection`
 
 - **Fecha:** 2026-12-12
