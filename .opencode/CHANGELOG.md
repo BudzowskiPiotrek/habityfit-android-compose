@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-12 — Carga asíncrona del avatar en `HeaderSection`
+
+- **Fecha:** 2026-12-12
+- **Descripción:** `HeaderSection` dejó de abrir y decodificar `dev.jpg` con `BitmapFactory.decodeStream` en cada recomposición y en el hilo principal. Ahora usa `SubcomposeAsyncImage` de Coil con el modelo `file:///android_asset/dev.jpg`, aprovechando su caché y decodificación fuera del hilo principal. El avatar se envuelve en un `Box` circular con fondo `surfaceVariant`, que actúa como placeholder y como estado de error si el asset no existe, por lo que la pantalla ya no rompe. El tamaño, el recorte circular y el `contentDescription` se mantienen.
+- **Motivo:** Evitar trabajo de I/O y decodificación en cada recomposición y en el hilo principal, y tolerar la ausencia del asset (fuera de Git).
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/HeaderSection.kt`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario.
+
 ## 2026-12-11 — Informe de series por músculo y periodos móviles
 
 - **Fecha:** 2026-12-11
