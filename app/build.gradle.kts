@@ -11,7 +11,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.devtools.ksp)
     alias(libs.plugins.hilt.android)
-    id("org.jetbrains.kotlin.plugin.compose") version "2.0.20"
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -68,22 +68,19 @@ android {
 
 dependencies {
     // --- ICONOS DE MATERIAL DESIGN (Para usar Icons.Default.XXX) ---
-    implementation("androidx.compose.material:material-icons-extended")
+    implementation(libs.androidx.compose.material.icons.extended)
     // --- COIL: La librería para cargar imágenes ---
-    implementation("io.coil-kt:coil-compose:2.7.0")
-    implementation("io.coil-kt:coil-gif:2.7.0")
+    implementation(libs.coil.compose)
+    implementation(libs.coil.gif)
 
     // --- INTEGRACIÓN HILT Y COMPOSE (Indispensable para hiltViewModel()) ---
-    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    implementation(libs.androidx.hilt.navigation.compose)
 
     // --- COMPOSE MATERIAL3 Y UI (Para que reconozca Column, Button, Text, etc.) ---
-    implementation("androidx.compose.material3:material3:1.2.1")
-    implementation("androidx.compose.ui:ui:1.7.0")
-    implementation("androidx.compose.ui:ui-tooling-preview:1.7.0")
-    implementation("androidx.navigation:navigation-compose:2.8.0")
-
-    // --- LIFECYCLE RUNTIME COMPOSE (Para collectAsStateWithLifecycle) ---
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.0")
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.navigation.compose)
 
     // --- LA CONEXIÓN CLAVE ---
     implementation(project(":core:database"))
@@ -97,7 +94,7 @@ dependencies {
     implementation(libs.retrofit.core)
 
     // --- ViewModel KTX (Para usar viewModels en las actividades) ---
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.0")
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
 
     // --- RESTO DE TUS LIBRERÍAS ---
     implementation(libs.androidx.core.ktx)
@@ -106,8 +103,8 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     testImplementation(libs.junit)
-    testImplementation("io.mockk:mockk:1.13.13")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

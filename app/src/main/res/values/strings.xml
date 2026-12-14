@@ -157,17 +157,23 @@
     <string name="graphics_list_exercises_title">Ejercicios</string>
 
     <string name="informe_title_text">Informe</string>
-    <string name="informe_period_week">Últimos 7 días</string>
-    <string name="informe_period_month">Este mes</string>
-    <string name="informe_period_3_months">Últimos 3 meses</string>
-    <string name="informe_period_year">Año completo</string>
+    <string name="informe_help_text">ⓘ Elige un periodo y verás tu media de series por semana en cada músculo.</string>
+    <string name="informe_period_week">7 Días</string>
+    <string name="informe_period_month">30 Días</string>
+    <string name="informe_period_3_months">3 meses</string>
+    <string name="informe_period_year">Este año</string>
+    <string name="informe_muscle_series_title">Series por músculo</string>
+    <string name="informe_sets_count">%1$d series</string>
+    <string name="informe_sets_per_week_and_goal">%1$s /sem - Meta %2$d-%3$d</string>
+    <string name="informe_sets_per_week_no_goal">%1$s /sem - Sin meta</string>
+    <string name="informe_legend_in_goal">Dentro de la meta semanal</string>
+    <string name="informe_legend_below">Por debajo</string>
+    <string name="informe_legend_above">Por encima</string>
     <string name="informe_summary_title">Resumen</string>
     <string name="informe_summary_workouts">Entrenamientos</string>
     <string name="informe_summary_duration">Duración</string>
     <string name="informe_summary_volume">Volumen</string>
     <string name="informe_summary_sets">Series</string>
-    <string name="informe_muscle_column_text">Músculo</string>
-    <string name="informe_series_column_text">Series | Meta/Sem </string>
     <string name="informe_total_text">Total</string>
 
     <!-- FEATURES_MEASUREMENTS -->

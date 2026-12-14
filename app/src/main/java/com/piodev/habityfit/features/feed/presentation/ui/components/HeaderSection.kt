@@ -1,13 +1,14 @@
 package com.piodev.habityfit.features.feed.presentation.ui.components
 
 import android.content.Intent
-import android.graphics.BitmapFactory
 import android.net.Uri
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -20,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -28,6 +29,8 @@ import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import coil.compose.SubcomposeAsyncImage
+import coil.request.ImageRequest
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig.EMAIL_APP
 
@@ -35,8 +38,6 @@ import com.piodev.habityfit.core.config.LimitsConfig.EMAIL_APP
 fun HeaderSection() {
     val context = LocalContext.current
 
-    val inputStream = context.assets.open("dev.jpg")
-    val bitmap = BitmapFactory.decodeStream(inputStream)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -81,12 +82,23 @@ fun HeaderSection() {
 
         Spacer(modifier = Modifier.width(16.dp))
 
-        Image(
-            bitmap = bitmap.asImageBitmap(),
-            contentDescription = stringResource(R.string.feed_header_image_cd),
+        Box(
             modifier = Modifier
                 .size(90.dp)
                 .clip(CircleShape)
-        )
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+        ) {
+            SubcomposeAsyncImage(
+                model = ImageRequest.Builder(context)
+                    .data("file:///android_asset/dev.jpg")
+                    .crossfade(true)
+                    .build(),
+                contentDescription = stringResource(R.string.feed_header_image_cd),
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit,
+                loading = {},
+                error = {}
+            )
+        }
     }
 }

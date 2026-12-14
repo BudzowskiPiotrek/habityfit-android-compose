@@ -3,6 +3,7 @@ package com.piodev.habityfit.features.informe.presentation.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,9 +31,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.componets.ContentLoading
-import com.piodev.habityfit.features.informe.presentation.ui.components.InformePeriodSelector
-import com.piodev.habityfit.features.informe.presentation.ui.components.InformeSummaryGrid
-import com.piodev.habityfit.features.informe.presentation.ui.components.MuscleGroupSeriesList
+import com.piodev.habityfit.core.componets.TextHelp
+import com.piodev.habityfit.features.informe.presentation.ui.components.InformeSelectorSection
+import com.piodev.habityfit.features.informe.presentation.ui.components.InformeSummarySection
+import com.piodev.habityfit.features.informe.presentation.ui.components.MuscleGroupSection
 import com.piodev.habityfit.features.informe.presentation.viewmodel.InformeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -91,26 +93,32 @@ fun InformeScreen(
                     bottom = 10.dp)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+                .padding(8.dp)
         ) {
-            InformePeriodSelector(
+            TextHelp(
+                text = stringResource(R.string.informe_help_text),
+                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            InformeSelectorSection(
                 selected = state.period,
                 onSelected = { viewModel.onPeriodChange(it) }
             )
 
             val summary = state.summary
             if (summary != null) {
-                Text(
-                    text = stringResource(R.string.informe_summary_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
 
-                InformeSummaryGrid(summary = summary)
+                Spacer(modifier = Modifier.height(6.dp))
 
-                MuscleGroupSeriesList(
+                InformeSummarySection(summary = summary)
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                MuscleGroupSection(
                     stats = summary.muscleGroupStats,
+                    weeksInPeriod = summary.weeksInPeriod,
                     modifier = Modifier.fillMaxWidth()
                 )
             }

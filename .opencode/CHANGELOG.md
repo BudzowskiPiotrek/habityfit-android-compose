@@ -1,5 +1,29 @@
 # Historial de Cambios
 
+## 2026-12-13 — Dependencias unificadas en el catálogo
+
+- **Fecha:** 2026-12-13
+- **Descripción:** Se eliminaron las declaraciones literales duplicadas de `:app`, `:core:network` y `:core:data`, y todas sus versiones pasaron a `gradle/libs.versions.toml`. `:core:network` dejó de declarar Moshi y `converter-moshi` a mano; ahora usa `libs.moshi.*` y `libs.retrofit.moshi` (Retrofit 2.11.0), y se añadió el alias `moshi-adapters`. En `:app` se retiró `lifecycle-runtime-compose:2.8.0` (queda el alias 2.10.0) y se movieron al catálogo Coil, Compose UI/Material3/iconos, Navigation Compose, Hilt Navigation Compose, lifecycle-viewmodel-ktx, MockK y `kotlinx-coroutines-test`. Se eliminó el alias duplicado de Compose Runtime `runtime` (1.11.2), conservando solo `androidx-runtime` (1.10.6). El plugin `org.jetbrains.kotlin.plugin.compose` pasó a `libs.plugins.kotlin.compose`.
+- **Motivo:** Dejar el catálogo como única fuente de verdad y evitar una librería declarada dos veces con versiones distintas.
+- **Archivos afectados:** `gradle/libs.versions.toml`, `app/build.gradle.kts`, `core/network/build.gradle.kts`, `core/data/build.gradle.kts`, `.opencode/ARCHITECTURE.md`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario.
+
+## 2026-12-12 — Carga asíncrona del avatar en `HeaderSection`
+
+- **Fecha:** 2026-12-12
+- **Descripción:** `HeaderSection` dejó de abrir y decodificar `dev.jpg` con `BitmapFactory.decodeStream` en cada recomposición y en el hilo principal. Ahora usa `SubcomposeAsyncImage` de Coil con el modelo `file:///android_asset/dev.jpg`, aprovechando su caché y decodificación fuera del hilo principal. El avatar se envuelve en un `Box` circular con fondo `surfaceVariant`, que actúa como placeholder y como estado de error si el asset no existe, por lo que la pantalla ya no rompe. El tamaño, el recorte circular y el `contentDescription` se mantienen.
+- **Motivo:** Evitar trabajo de I/O y decodificación en cada recomposición y en el hilo principal, y tolerar la ausencia del asset (fuera de Git).
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/feed/presentation/ui/components/HeaderSection.kt`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario.
+
+## 2026-12-11 — Informe de series por músculo y periodos móviles
+
+- **Fecha:** 2026-12-11
+- **Descripción:** Se rediseñó la feature `informe`. `InformeSummaryCard` y el selector de periodo dejaron de mostrar borde. `InformePeriodSelector` pasó a una sola fila con cuatro opciones: «7 Días», «30 Días», «3 meses» y «Este año». El filtrado de `InformeRepositoryImpl` cambió a rangos móviles: últimos 7 días, últimos 30 días, últimos 90 días y desde el 1 de enero del año actual. `InformeSummary` expone `weeksInPeriod`, calculado con las semanas transcurridas del periodo (mínimo 1). Se extrajo el item del bucle a `MuscleGroupSeriesItem`, que muestra el grupo muscular, el total como «N series», la media semanal frente a la meta (`minSets-maxSets`) y una barra de progreso: verde dentro de la meta, azul por debajo y rojo por encima. `MuscleGroupSeriesList` agrupa todos los items en una única card con el título «Series por músculo» y una leyenda de colores con puntos distribuidos a todo el ancho. Los colores compartidos viven en `MuscleGroupSeriesColors.kt`. Se añadieron el texto de ayuda del informe y los recursos de los nuevos textos.
+- **Motivo:** Unificar el diseño de la pantalla de informe, mostrar la evolución semanal por grupo muscular y facilitar la comparación visual con la meta semanal.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/informe/domain/model/InformeModels.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/data/repository/InformeRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/InformeScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/components/InformeSelectorSection.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/components/InformeSelectorOption.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/components/InformeSummarySection.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/components/InformeSummaryCard.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/components/MuscleGroupSection.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/components/MuscleGroupItem.kt`, `app/src/main/java/com/piodev/habityfit/features/informe/presentation/ui/components/MuscleGroupLegend.kt`, `app/src/main/java/com/piodev/habityfit/core/theme/Theme.kt`, `app/src/main/java/com/piodev/habityfit/core/theme/LegendItem.kt`, `app/src/main/java/com/piodev/habityfit/core/componets/TextSectionTitle.kt`, `app/src/main/res/values/strings.xml`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario. El usuario optó por cambios de diseño, nombres de clases y ajustes propios.
+
 ## 2026-12-11 — Rediseño de la calculadora de 1RM (RM)
 
 - **Fecha:** 2026-12-11
