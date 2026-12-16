@@ -182,13 +182,11 @@ class WorkoutRepositoryImpl @Inject constructor(
             routineWithEx.exercises.map { it.exerciseId },
             now
         )
-        val firstExerciseId = routineWithEx.exercises.firstOrNull()?.exerciseId
-        if (firstExerciseId != null) {
+        if (routineWithEx.exercises.isNotEmpty()) {
             feedRepository.createFeedEvent(
                 userId = userId,
                 eventType = FeedEventType.START_SESSION,
                 customText = sessionFeedInfo.activity,
-                exerciseId = firstExerciseId,
                 metricValue = sessionFeedInfo.sessionNumber.toDouble()
             )
         }

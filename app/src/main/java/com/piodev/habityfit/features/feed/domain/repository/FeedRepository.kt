@@ -10,7 +10,6 @@ interface FeedRepository {
         userId: String,
         eventType: FeedEventType,
         customText: String?,
-        exerciseId: String,
         metricValue: Double? = null
     ): Result<Unit>
     suspend fun cleanOldFeedEvents()

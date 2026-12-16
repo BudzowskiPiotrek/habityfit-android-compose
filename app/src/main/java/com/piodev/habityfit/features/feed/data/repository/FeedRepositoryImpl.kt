@@ -39,7 +39,6 @@ class FeedRepositoryImpl @Inject constructor(
         userId: String,
         eventType: FeedEventType,
         customText: String?,
-        exerciseId: String,
         metricValue: Double?
     ): Result<Unit> {
         return try {
@@ -47,7 +46,7 @@ class FeedRepositoryImpl @Inject constructor(
                 id = UUID.randomUUID().toString(),
                 userId = userId,
                 eventType = eventType,
-                exerciseId = exerciseId,
+                exerciseId = null,
                 metricValue = metricValue,
                 customText = customText
             )

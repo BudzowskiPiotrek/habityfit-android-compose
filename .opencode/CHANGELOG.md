@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-16 — El feed deja de recibir el ejercicio al crear sesión
+
+- **Fecha:** 2026-12-16
+- **Descripción:** `FeedRepository.createFeedEvent` y `FeedRepositoryImpl` ya no reciben `exerciseId`; el evento se crea con `exerciseId = null`. En `WorkoutRepositoryImpl` se eliminó la obtención de `firstExerciseId`, manteniendo la creación del evento `START_SESSION` solo cuando `routineWithEx.exercises.isNotEmpty()`. El modelo `FeedEvent`, la entidad Room y el DTO conservan `exerciseId: String?` para compatibilidad con datos existentes.
+- **Motivo:** El feed no usa el id de ejercicio y el workout no debe pasar esa lógica.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/feed/domain/repository/FeedRepository.kt`, `app/src/main/java/com/piodev/habityfit/features/feed/data/repository/FeedRepositoryImpl.kt`, `app/src/main/java/com/piodev/habityfit/features/workout/data/repository/WorkoutRepositoryImpl.kt`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario.
+
 ## 2026-12-16 — Push silencioso al terminar una sesión
 
 - **Fecha:** 2026-12-16
