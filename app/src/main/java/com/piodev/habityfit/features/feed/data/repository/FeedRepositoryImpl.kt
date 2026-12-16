@@ -22,8 +22,16 @@ class FeedRepositoryImpl @Inject constructor(
 
     override fun getFeedEvents(): Flow<List<FeedEvent>> {
         return authRepository.getCurrentUser().flatMapLatest { user ->
-            feedEventDao.getVisibleFeedEvents(user?.id)
-                .map { entities -> entities.map { it.toDomain() } }
+            feedEventDao.getVisibleFeedEventsWithUser(user?.id)
+                .map { items ->
+                    items.map { item ->
+                        item.event.toDomain().copy(
+                            userName = item.user?.fullName
+                                ?.trim()
+                                ?.substringBefore(' ')
+                        )
+                    }
+                }
         }
     }
 
@@ -31,7 +39,8 @@ class FeedRepositoryImpl @Inject constructor(
         userId: String,
         eventType: FeedEventType,
         customText: String?,
-        exerciseId: String
+        exerciseId: String,
+        metricValue: Double?
     ): Result<Unit> {
         return try {
             val event = FeedEvent(
@@ -39,6 +48,7 @@ class FeedRepositoryImpl @Inject constructor(
                 userId = userId,
                 eventType = eventType,
                 exerciseId = exerciseId,
+                metricValue = metricValue,
                 customText = customText
             )
             feedEventDao.insert(event.toEntity())

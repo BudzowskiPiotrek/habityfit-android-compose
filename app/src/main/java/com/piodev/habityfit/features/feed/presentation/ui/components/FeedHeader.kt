@@ -35,7 +35,7 @@ import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig.EMAIL_APP
 
 @Composable
-fun HeaderSection() {
+fun FeedHeader() {
     val context = LocalContext.current
 
     Row(

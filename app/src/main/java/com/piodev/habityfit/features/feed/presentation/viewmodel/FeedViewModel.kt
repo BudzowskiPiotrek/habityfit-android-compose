@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.piodev.habityfit.features.exercises.domain.repository.ExerciseRepository
 import com.piodev.habityfit.features.feed.domain.repository.FeedRepository
 import com.piodev.habityfit.features.feed.presentation.state.FeedState
+import com.piodev.habityfit.features.feed.presentation.state.buildFeedSections
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -34,6 +35,7 @@ class FeedViewModel @Inject constructor(
             repository.getFeedEvents().collect { events ->
                 state = state.copy(
                     events = events,
+                    sections = buildFeedSections(events),
                     isLoading = false,
                     error = null
                 )

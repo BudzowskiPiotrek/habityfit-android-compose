@@ -12,9 +12,10 @@ import com.piodev.database.model.FeedEventType
 import com.piodev.habityfit.R
 
 @Composable
-fun FeedEventImage(
+fun FeedImage(
     eventType: FeedEventType,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    aspectRatio: Float? = 2f
 ) {
     val imageRes = when (eventType) {
         FeedEventType.GENERAL -> R.drawable.general
@@ -27,7 +28,7 @@ fun FeedEventImage(
         contentDescription = stringResource(R.string.feed_event_image_cd) + eventType,
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(2f),
+            .then(if (aspectRatio != null) Modifier.aspectRatio(aspectRatio) else Modifier),
         contentScale = ContentScale.Crop
     )
 }
