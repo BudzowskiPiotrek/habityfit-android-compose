@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-16 — Push silencioso al terminar una sesión
+
+- **Fecha:** 2026-12-16
+- **Descripción:** Al pulsar terminar sesión en la card de entrenamiento, `WorkoutViewModel.updateWorkoutDuration` guarda la duración y, si `NetworkHelper.hasInternet()` indica que hay red, llama en segundo plano a `SyncRepository.pushLocalChanges()` dentro de `try/catch`. Si no hay internet no se intenta subir; si la petición falla, la excepción se captura y los datos permanecen `PENDING` para el próximo `syncAll`. No se muestra ningún aviso ni cambia la UI. Se añadieron pruebas unitarias en `WorkoutViewModelTest` para los tres casos: con red, sin red y fallo del push.
+- **Motivo:** Subir el resultado del entreno al terminarlo sin que el usuario tenga que esperar ni recibir errores cuando está offline.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/workout/presentation/viewmodel/WorkoutViewModel.kt`, `app/src/test/java/com/piodev/habityfit/features/workout/presentation/viewmodel/WorkoutViewModelTest.kt`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario.
+
 ## 2026-12-16 — Rediseño completo de la feature feed
 
 - **Fecha:** 2026-12-16
