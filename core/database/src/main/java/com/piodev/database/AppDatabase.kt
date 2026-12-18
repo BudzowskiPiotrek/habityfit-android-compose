@@ -23,9 +23,11 @@ import com.piodev.database.dao.*
         WorkoutSessionEntity::class,
         WorkoutExerciseEntity::class,
         ExerciseSetEntity::class,
-        FeedEventEntity::class
+        FeedEventEntity::class,
+        RecordSlotEntity::class,
+        RecordGoalEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -57,4 +59,8 @@ abstract class AppDatabase : RoomDatabase() {
 
     // 6. INFORMES ***************************************
     abstract fun informeDao(): InformeDao
+
+    // 7. RÉCORDS *****************************************
+    abstract fun recordSlotDao(): RecordSlotDao
+    abstract fun recordGoalDao(): RecordGoalDao
 }

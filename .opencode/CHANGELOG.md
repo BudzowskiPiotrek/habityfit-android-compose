@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-18 — Tablas Room `RECORD_SLOTS` y `RECORD_GOALS` y migración 8→9
+
+- **Fecha:** 2026-12-18
+- **Descripción:** Se añadieron a Room las entidades `RecordSlotEntity` (`RECORD_SLOTS`, FK a `USERS`, índice único `USER_ID` + `SLOT_INDEX`) y `RecordGoalEntity` (`RECORD_GOALS`, FK a `USERS`, índices `USER_ID` + `EXERCISE_ID` y `USER_ID` + `COMPLETED_AT`, sin restricción de 5 metas). Se creó el enum `RecordGoalType` (`ONE_RM`, `REPS`) y su conversor en `Converters`. Se añadieron `RecordSlotDao` (consulta de huecos activos ordenados, búsqueda por id y por usuario/índice incluyendo borrados, soft delete con `PENDING`) y `RecordGoalDao` (metas activas, historial ordenado por `COMPLETED_AT DESC`, meta activa por ejercicio, `markCompleted` sin borrar la fila, soft delete). `MIGRATION_8_9` crea ambas tablas e índices y se registra en `DatabaseMigrations.ALL`; `AppDatabase` sube a versión 9 y registra entidades y DAOs; `DatabaseModule` provee ambos DAOs. Sin cambios en sync ni red.
+- **Motivo:** Persistir localmente los huecos actuales de récord y el historial de metas como base de las tareas 13–15.
+- **Archivos afectados:** `core/database/src/main/java/com/piodev/database/AppDatabase.kt`, `core/database/src/main/java/com/piodev/database/converters/Converters.kt`, `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt`, `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt`. Nuevos: `core/database/src/main/java/com/piodev/database/entities/RecordSlotEntity.kt`, `RecordGoalEntity.kt`, `core/database/src/main/java/com/piodev/database/model/RecordGoalType.kt`, `core/database/src/main/java/com/piodev/database/dao/RecordSlotDao.kt`, `RecordGoalDao.kt`. Documentación: `.opencode/ARCHITECTURE.md`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificado por el usuario.
+
 ## 2026-12-16 — El feed deja de recibir el ejercicio al crear sesión
 
 - **Fecha:** 2026-12-16
