@@ -53,7 +53,7 @@ Aplicación Android **offline-first** organizada en módulos por capas:
 
 Patrón **MVVM** con Hilt para inyección de dependencias. La UI observa estado de ViewModels/Flows y Room.
 
-Features identificadas en `app/src/main/java/com/piodev/habityfit/features/`: `account`, `app`, `auth`, `community`, `exercises`, `feed`, `graphics`, `informe`, `measurements`, `rm`, `routine`, `workout`.
+Features identificadas en `app/src/main/java/com/piodev/habityfit/features/`: `account`, `app`, `auth`, `community`, `exercises`, `feed`, `graphics`, `informe`, `measurements`, `record`, `rm`, `routine`, `workout`, `record`.
 
 ## 4. Punto de Entrada
 
@@ -91,23 +91,23 @@ UI Compose → ViewModel → Repository (feature) → Room (estado local, SYNC_S
 
 ## 7. Archivos Críticos
 
-| Archivo | Responsabilidad | Dependencias relevantes |
-|---|---|---|
-| `app/src/main/AndroidManifest.xml` | Declaración de app, activity, permisos y deep link. | `HabityFitApp`, `MainActivity`, recursos XML. |
-| `app/src/main/java/com/piodev/habityfit/presentation/MainActivity.kt` | Entrada Compose y enrutado raíz. | `MainViewModel`, pantallas de login/registro/app/términos/expirado. |
-| `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt` | Sesión, expiración, términos y sync inicial. | `SessionManager`, `NetworkHelper`, `SyncRepository`, `AuthRepository`, `LimitsConfig`. |
-| `app/src/main/java/com/piodev/habityfit/features/app/AppScreen.kt` | Scaffold y navegación inferior. | Navigation Compose, `AppMenuScreen`, `NavOption`. |
-| `app/src/main/java/com/piodev/habityfit/core/di/RepositoryModule.kt` | Enlace de interfaces de repositorio a implementaciones. | Implementaciones de todas las features y `SyncRepositoryImpl`. |
-| `core/database/src/main/java/com/piodev/database/AppDatabase.kt` | Definición de Room y DAOs. | Entidades, DAOs, `Converters`. |
-| `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt` | Construcción de BD y provisión de DAOs. | Room, `AppDatabase`, `DatabaseMigrations.ALL`. |
-| `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt` | SQL de todas las migraciones de Room y array `ALL`. | Room `Migration`, `SupportSQLiteDatabase`. |
-| `core/network/src/main/java/com/piodev/network/dto/di/NetworkModule.kt` | Moshi, OkHttp, Retrofit y `FitnessApiService`. | `BuildConfig.BASE_URL`, `AuthInterceptor`, adaptadores Moshi. |
-| `core/network/src/main/java/com/piodev/network/dto/common/SessionManager.kt` | Persistencia cifrada y validación del JWT. | `EncryptedSharedPreferences`, `MasterKey`. |
-| `core/network/src/main/java/com/piodev/network/dto/api/FitnessApiService.kt` | Endpoints REST de sync, login e invitaciones. | Retrofit, DTOs. |
-| `core/data/src/main/java/com/piodev/data/repository/SyncRepositoryImpl.kt` | Push/pull y mapeo de datos. | Todos los DAOs, `FitnessApiService`, `SessionManager`, mappers. |
-| `app/build.gradle.kts` | Configuración Android, BuildConfig y dependencias de app. | Version catalog, `local.properties`, Compose, Hilt, Coil, módulos core. |
-| `gradle/libs.versions.toml` | Catálogo de versiones y plugins. | Build Gradle completo. |
-| `settings.gradle.kts` | Módulos y repositorios. | `:app`, `:core:database`, `:core:network`, `:core:data`. |
+| Archivo                                                                            | Responsabilidad                                           | Dependencias relevantes                                                                |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `app/src/main/AndroidManifest.xml`                                                 | Declaración de app, activity, permisos y deep link.       | `HabityFitApp`, `MainActivity`, recursos XML.                                          |
+| `app/src/main/java/com/piodev/habityfit/presentation/MainActivity.kt`              | Entrada Compose y enrutado raíz.                          | `MainViewModel`, pantallas de login/registro/app/términos/expirado.                    |
+| `app/src/main/java/com/piodev/habityfit/presentation/MainViewModel.kt`             | Sesión, expiración, términos y sync inicial.              | `SessionManager`, `NetworkHelper`, `SyncRepository`, `AuthRepository`, `LimitsConfig`. |
+| `app/src/main/java/com/piodev/habityfit/features/app/AppScreen.kt`                 | Scaffold y navegación inferior.                           | Navigation Compose, `AppMenuScreen`, `NavOption`.                                      |
+| `app/src/main/java/com/piodev/habityfit/core/di/RepositoryModule.kt`               | Enlace de interfaces de repositorio a implementaciones.   | Implementaciones de todas las features y `SyncRepositoryImpl`.                         |
+| `core/database/src/main/java/com/piodev/database/AppDatabase.kt`                   | Definición de Room y DAOs.                                | Entidades, DAOs, `Converters`.                                                         |
+| `core/database/src/main/java/com/piodev/database/di/DatabaseModule.kt`             | Construcción de BD y provisión de DAOs.                   | Room, `AppDatabase`, `DatabaseMigrations.ALL`.                                         |
+| `core/database/src/main/java/com/piodev/database/migrations/DatabaseMigrations.kt` | SQL de todas las migraciones de Room y array `ALL`.       | Room `Migration`, `SupportSQLiteDatabase`.                                             |
+| `core/network/src/main/java/com/piodev/network/dto/di/NetworkModule.kt`            | Moshi, OkHttp, Retrofit y `FitnessApiService`.            | `BuildConfig.BASE_URL`, `AuthInterceptor`, adaptadores Moshi.                          |
+| `core/network/src/main/java/com/piodev/network/dto/common/SessionManager.kt`       | Persistencia cifrada y validación del JWT.                | `EncryptedSharedPreferences`, `MasterKey`.                                             |
+| `core/network/src/main/java/com/piodev/network/dto/api/FitnessApiService.kt`       | Endpoints REST de sync, login e invitaciones.             | Retrofit, DTOs.                                                                        |
+| `core/data/src/main/java/com/piodev/data/repository/SyncRepositoryImpl.kt`         | Push/pull y mapeo de datos.                               | Todos los DAOs, `FitnessApiService`, `SessionManager`, mappers.                        |
+| `app/build.gradle.kts`                                                             | Configuración Android, BuildConfig y dependencias de app. | Version catalog, `local.properties`, Compose, Hilt, Coil, módulos core.                |
+| `gradle/libs.versions.toml`                                                        | Catálogo de versiones y plugins.                          | Build Gradle completo.                                                                 |
+| `settings.gradle.kts`                                                              | Módulos y repositorios.                                   | `:app`, `:core:database`, `:core:network`, `:core:data`.                               |
 
 ## Observaciones Verificadas
 

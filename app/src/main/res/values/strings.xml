@@ -34,6 +34,7 @@
     <string name="account_nav_menu_community">Comunidad</string>
     <string name="account_nav_menu_market">Market</string>
     <string name="account_nav_menu_requests">Solicitudes</string>
+    <string name="account_nav_menu_records">Records</string>
     <string name="account_nav_menu_settings">Ajustes</string>
     <string name="account_nav_menu_logout">Salir</string>
 
@@ -135,6 +136,8 @@
     <string name="exercises_detail_movement_text">Movimiento</string>
     <string name="exercises_card_muscle_text">"Músculos: "</string>
     <string name="exercises_card_equipment_text">"Equipo: "</string>
+    <string name="records_title_text">Records</string>
+    <string name="records_add_exercise_cd">Añadir ejercicio</string>
     <string name="exercises_pattern_gif_cd">Patrón de movimiento</string>
     <string name="exercises_pattern_no_data_text">Sin imagen</string>
     <string name="exercises_pattern_close_icon">Cerrar</string>

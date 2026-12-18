@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-18 — Feature `record` fase 1: pantalla Records con 6 huecos
+
+- **Fecha:** 2026-12-18
+- **Descripción:** Se añadió la opción Records (icono `EmojiEvents`, ruta `records`) en el menú de Perfil y el composable correspondiente en `AccountMenuScreen`. `RecordsScreen` pinta `LimitsConfig.MAX_RECORD_SLOTS` (6) huecos en grid 2×3 con `RecordSlotCard`: hueco vacío con `+` y hueco ocupado con nombre y GIF del ejercicio mediante `ExercisePatternViewer`. Al pulsar un hueco se abre `RecordExercisePicker` (`ModalBottomSheet` con `ExerciseSearchContent` reutilizado) y al seleccionar un ejercicio se persiste en `RECORD_SLOTS` por usuario; `RecordsViewModel` combina usuario actual, huecos, catálogo y búsqueda, excluyendo ejercicios ya asignados en otros huecos. Se crearon `RecordSlot` (modelo) y `RecordSlotMappers` en `features/record/data`, `RecordRepository`/`RecordRepositoryImpl` (revive/actualiza la fila existente o inserta con UUID, `SYNC_STATUS = PENDING`) y el bind en `RepositoryModule`. Sin cambios en Room, sync ni red.
+- **Motivo:** Primera fase del feature Records: permitir asignar un ejercicio a cada hueco y mostrar su GIF.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/core/config/LimitsConfig.kt`, `app/src/main/java/com/piodev/habityfit/core/di/RepositoryModule.kt`, `app/src/main/java/com/piodev/habityfit/features/account/AccountScreen.kt`, `app/src/main/java/com/piodev/habityfit/features/account/AccountMenuScreen.kt`, `app/src/main/res/values/strings.xml`, `.opencode/ARCHITECTURE.md`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`. Nuevos: `features/record/domain/repository/RecordRepository.kt`, `features/record/data/model/RecordSlot.kt`, `features/record/data/mapper/RecordSlotMappers.kt`, `features/record/data/repository/RecordRepositoryImpl.kt`, `features/record/presentation/state/RecordsState.kt`, `features/record/presentation/viewmodel/RecordsViewModel.kt`, `features/record/presentation/ui/RecordsScreen.kt`, `features/record/presentation/ui/components/RecordSlotCard.kt`, `RecordExercisePicker.kt`.
+- **Verificación:** Verificada 1 fase por el usuario.
+
 ## 2026-12-18 — Tests de `RECORD_SLOTS`, `RECORD_GOALS` y migración 8→9
 
 - **Fecha:** 2026-12-18
