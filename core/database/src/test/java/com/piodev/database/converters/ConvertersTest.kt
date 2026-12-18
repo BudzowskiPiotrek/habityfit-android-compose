@@ -2,6 +2,7 @@ package com.piodev.database.converters
 
 import com.piodev.database.model.FeedEventType
 import com.piodev.database.model.InvitationStatus
+import com.piodev.database.model.RecordGoalType
 import com.piodev.database.model.RelationStatus
 import com.piodev.database.model.RequestStatus
 import com.piodev.database.model.Sex
@@ -67,6 +68,15 @@ class ConvertersTest {
         }
         assertNull(converters.fromInvitationStatus(null))
         assertNull(converters.toInvitationStatus(null))
+    }
+
+    @Test
+    fun `record goal type round trips`() {
+        RecordGoalType.values().forEach { value ->
+            assertEquals(value, converters.toRecordGoalType(converters.fromRecordGoalType(value)))
+        }
+        assertNull(converters.fromRecordGoalType(null))
+        assertNull(converters.toRecordGoalType(null))
     }
 
     @Test

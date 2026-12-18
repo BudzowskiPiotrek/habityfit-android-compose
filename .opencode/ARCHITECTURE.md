@@ -15,7 +15,7 @@ Documentación basada en el código y la configuración verificados del reposito
 - **Seguridad local:** `androidx.security:security-crypto` 1.1.0 (`EncryptedSharedPreferences`).
 - **Imágenes/GIF:** Coil Compose y Coil GIF 2.7.0.
 - **Asincronía:** Coroutines y Flow.
-- **Testing:** JUnit 4.13.2, AndroidX JUnit 1.2.1, Espresso 3.6.1 y Room Testing. Tests unitarios JVM en `core/database/src/test` (`ConvertersTest`, `SexTest`) y tests instrumentados en `core/database/src/androidTest` (`MigrationTest`, migraciones 1→2 … 7→8).
+- **Testing:** JUnit 4.13.2, AndroidX JUnit 1.2.1, Espresso 3.6.1 y Room Testing. Tests unitarios JVM en `core/database/src/test` (`ConvertersTest`, `SexTest`) y tests instrumentados en `core/database/src/androidTest` (`MigrationTest`, migraciones 1→2 … 8→9; `FeedEventDaoTest`, `RecordSlotDaoTest`, `RecordGoalDaoTest`).
 
 ## 2. Árbol de Directorios
 

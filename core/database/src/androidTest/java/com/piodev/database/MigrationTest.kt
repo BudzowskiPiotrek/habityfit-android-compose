@@ -294,6 +294,101 @@ class MigrationTest {
         assertEquals("BARBELL", stringValue(db, "SELECT `EQUIPMENT_TYPE` FROM `EXERCISE` WHERE `ID` = 'e1'"))
     }
 
+    @Test
+    fun migration8To9CreatesRecordTablesAndPreservesUsers() {
+        openAt("migration_8_9_test.db", 8) { db ->
+            db.execSQL(
+                """
+                CREATE TABLE `USERS` (
+                    `ID` TEXT NOT NULL,
+                    `CREATED_AT` INTEGER NOT NULL,
+                    `UPDATED_AT` INTEGER,
+                    `DELETED_AT` INTEGER,
+                    `SYNC_STATUS` TEXT NOT NULL,
+                    `EMAIL` TEXT NOT NULL,
+                    `NAME` TEXT NOT NULL,
+                    `SEX` TEXT,
+                    `BIRTH_DATE` INTEGER,
+                    `HEIGHT` REAL,
+                    `LAST_SYNC_DATE` INTEGER,
+                    `TERMS_ACCEPTED_AT` INTEGER,
+                    PRIMARY KEY(`ID`)
+                )
+                """.trimIndent()
+            )
+            db.execSQL(
+                "INSERT INTO `USERS` VALUES ('u1', 1, NULL, NULL, 'SYNCED', 'ana@test.com', 'Ana', NULL, NULL, NULL, NULL, NULL)"
+            )
+        }
+
+        val db = helper!!.writableDatabase
+        DatabaseMigrations.MIGRATION_8_9.migrate(db)
+
+        assertTrue(tableExists(db, "RECORD_SLOTS"))
+        assertTrue(tableExists(db, "RECORD_GOALS"))
+        listOf(
+            "ID", "CREATED_AT", "UPDATED_AT", "DELETED_AT", "SYNC_STATUS",
+            "USER_ID", "SLOT_INDEX", "EXERCISE_ID"
+        ).forEach { column ->
+            assertTrue("RECORD_SLOTS.$column", hasColumn(db, "RECORD_SLOTS", column))
+        }
+        listOf(
+            "ID", "CREATED_AT", "UPDATED_AT", "DELETED_AT", "SYNC_STATUS",
+            "USER_ID", "EXERCISE_ID", "GOAL_TYPE", "TARGET_VALUE",
+            "TARGET_WEIGHT", "DEADLINE", "COMPLETED_AT"
+        ).forEach { column ->
+            assertTrue("RECORD_GOALS.$column", hasColumn(db, "RECORD_GOALS", column))
+        }
+        assertTrue(indexExists(db, "RECORD_SLOTS", "index_RECORD_SLOTS_USER_ID_SLOT_INDEX"))
+        assertTrue(indexExists(db, "RECORD_GOALS", "index_RECORD_GOALS_USER_ID_EXERCISE_ID"))
+        assertTrue(indexExists(db, "RECORD_GOALS", "index_RECORD_GOALS_USER_ID_COMPLETED_AT"))
+
+        assertEquals(1, count(db, "USERS"))
+        assertEquals("ana@test.com", stringValue(db, "SELECT `EMAIL` FROM `USERS` WHERE `ID` = 'u1'"))
+
+        db.execSQL(
+            """
+            INSERT INTO `RECORD_SLOTS` (
+                `ID`, `CREATED_AT`, `UPDATED_AT`, `DELETED_AT`, `SYNC_STATUS`,
+                `USER_ID`, `SLOT_INDEX`, `EXERCISE_ID`
+            ) VALUES ('s1', 1, NULL, NULL, 'PENDING', 'u1', 0, 'e1')
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+            INSERT INTO `RECORD_GOALS` (
+                `ID`, `CREATED_AT`, `UPDATED_AT`, `DELETED_AT`, `SYNC_STATUS`,
+                `USER_ID`, `EXERCISE_ID`, `GOAL_TYPE`, `TARGET_VALUE`,
+                `TARGET_WEIGHT`, `DEADLINE`, `COMPLETED_AT`
+            ) VALUES ('g1', 1, NULL, NULL, 'PENDING', 'u1', 'e1', 'ONE_RM', 100.0, NULL, NULL, NULL)
+            """.trimIndent()
+        )
+
+        assertEquals(1, count(db, "RECORD_SLOTS"))
+        assertEquals(1, count(db, "RECORD_GOALS"))
+        assertEquals(
+            "ONE_RM",
+            stringValue(db, "SELECT `GOAL_TYPE` FROM `RECORD_GOALS` WHERE `ID` = 'g1'")
+        )
+        assertNull(longValue(db, "SELECT `COMPLETED_AT` FROM `RECORD_GOALS` WHERE `ID` = 'g1'"))
+
+        var duplicateRejected = false
+        try {
+            db.execSQL(
+                """
+                INSERT INTO `RECORD_SLOTS` (
+                    `ID`, `CREATED_AT`, `UPDATED_AT`, `DELETED_AT`, `SYNC_STATUS`,
+                    `USER_ID`, `SLOT_INDEX`, `EXERCISE_ID`
+                ) VALUES ('s2', 1, NULL, NULL, 'PENDING', 'u1', 0, 'e2')
+                """.trimIndent()
+            )
+        } catch (e: android.database.sqlite.SQLiteConstraintException) {
+            duplicateRejected = true
+        }
+        assertTrue(duplicateRejected)
+        assertTrue(foreignKeysValid(db))
+    }
+
     private fun tableExists(db: SupportSQLiteDatabase, table: String): Boolean =
         db.query(
             "SELECT name FROM sqlite_master WHERE type='table' AND name=?",

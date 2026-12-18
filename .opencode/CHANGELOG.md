@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-18 — Tests de `RECORD_SLOTS`, `RECORD_GOALS` y migración 8→9
+
+- **Fecha:** 2026-12-18
+- **Descripción:** Se amplió `MigrationTest` con `migration8To9CreatesRecordTablesAndPreservesUsers` (parte de una BD v8 con `USERS`, ejecuta `MIGRATION_8_9`, comprueba tablas, columnas, índices, conservación de usuarios, inserción de hueco y meta `ONE_RM` con `COMPLETED_AT` nulo y rechazo de huecos duplicados por `USER_ID` + `SLOT_INDEX`). Se añadieron `RecordSlotDaoTest` y `RecordGoalDaoTest` con Room en memoria cubriendo filtrado por activos/borrados, orden, soft delete con `SYNC_STATUS = PENDING`, recuperación de huecos borrados, más de 5 metas por ejercicio, separación activas/historial con orden por `COMPLETED_AT DESC`, `markCompleted` sin sobrescribir la fila y aislamiento por usuario. Se añadió el round-trip de `RecordGoalType` (incluido `null`) en `ConvertersTest`.
+- **Motivo:** Cubrir la migración 8→9, el comportamiento de ambos DAOs y los conversores introducidos en la tarea 12.
+- **Archivos afectados:** `core/database/src/androidTest/java/com/piodev/database/MigrationTest.kt`, `core/database/src/test/java/com/piodev/database/converters/ConvertersTest.kt`, `.opencode/ARCHITECTURE.md`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`. Nuevos: `core/database/src/androidTest/java/com/piodev/database/dao/RecordSlotDaoTest.kt`, `core/database/src/androidTest/java/com/piodev/database/dao/RecordGoalDaoTest.kt`.
+- **Verificación:** Verificado por el usuario.
+
 ## 2026-12-18 — Tablas Room `RECORD_SLOTS` y `RECORD_GOALS` y migración 8→9
 
 - **Fecha:** 2026-12-18
