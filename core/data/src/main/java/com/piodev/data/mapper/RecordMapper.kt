@@ -1,8 +1,8 @@
-package com.piodev.habityfit.features.record.data.mapper
+package com.piodev.data.mapper
 
+import com.piodev.data.model.RecordSlot
 import com.piodev.database.entities.RecordSlotEntity
 import com.piodev.database.model.SyncStatus
-import com.piodev.habityfit.features.record.data.model.RecordSlot
 import java.util.UUID
 
 fun RecordSlotEntity.toDomain(): RecordSlot = RecordSlot(

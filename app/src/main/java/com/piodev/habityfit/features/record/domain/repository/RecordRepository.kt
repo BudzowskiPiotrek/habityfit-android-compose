@@ -1,6 +1,6 @@
 package com.piodev.habityfit.features.record.domain.repository
 
-import com.piodev.habityfit.features.record.data.model.RecordSlot
+import com.piodev.data.model.RecordSlot
 import kotlinx.coroutines.flow.Flow
 
 interface RecordRepository {

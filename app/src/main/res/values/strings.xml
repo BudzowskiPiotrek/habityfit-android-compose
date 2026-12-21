@@ -136,11 +136,21 @@
     <string name="exercises_detail_movement_text">Movimiento</string>
     <string name="exercises_card_muscle_text">"Músculos: "</string>
     <string name="exercises_card_equipment_text">"Equipo: "</string>
-    <string name="records_title_text">Records</string>
-    <string name="records_add_exercise_cd">Añadir ejercicio</string>
     <string name="exercises_pattern_gif_cd">Patrón de movimiento</string>
     <string name="exercises_pattern_no_data_text">Sin imagen</string>
     <string name="exercises_pattern_close_icon">Cerrar</string>
+
+    <!-- FEATURES_RECORDS -->
+    <string name="records_title_text">Records</string>
+    <string name="records_add_exercise_cd">Añadir ejercicio</string>
+    <string name="records_slot_no_history_text">Sin historial</string>
+    <string name="records_slot_one_rm_value">%1$s kg</string>
+    <string name="records_slot_kg_suffix"> kg</string>
+    <string name="records_slot_one_rm_label">1RM Est.</string>
+    <string name="records_slot_max_real_text">Max real: %1$s (%2$d reps) · %3$dº ejercicio</string>
+    <string name="records_trend_up">▲</string>
+    <string name="records_trend_down">▼</string>
+    <string name="records_slot_trend_value">%1$s 1RM %2$s kg</string>
 
     <!-- FEATURES_FEED -->
     <string name="feed_no_data_text">No hay actividad reciente.</string>

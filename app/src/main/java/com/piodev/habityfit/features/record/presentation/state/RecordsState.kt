@@ -2,10 +2,12 @@ package com.piodev.habityfit.features.record.presentation.state
 
 import com.piodev.data.model.Exercise
 import com.piodev.habityfit.core.config.LimitsConfig
+import com.piodev.habityfit.features.record.data.model.RecordExerciseStats
 
 data class RecordSlotUi(
     val slotIndex: Int,
-    val exercise: Exercise? = null
+    val exercise: Exercise? = null,
+    val stats: RecordExerciseStats? = null
 )
 
 data class RecordsState(

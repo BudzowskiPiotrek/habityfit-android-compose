@@ -1,4 +1,4 @@
-package com.piodev.habityfit.features.record.data.model
+package com.piodev.data.model
 
 data class RecordSlot(
     val id: String,

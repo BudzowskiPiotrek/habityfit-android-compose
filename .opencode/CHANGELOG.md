@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-21 — Records: rediseño de card, estadísticas históricas y pulido visual
+
+- **Fecha:** 2026-12-21
+- **Descripción:** La grid de Records pasa a una columna y usa padding de `8.dp` alrededor y entre cards, ignorando el inset inferior duplicado del `Scaffold` para que la lista ocupe todo el alto hasta el menú. La card se rediseña con formato 16:9: GIF estático (primer frame, sin `GifDecoder`) como fondo anclado arriba, degradado de legibilidad y tres bloques con `SpaceBetween`: (1) nombre del ejercicio en una línea con `…` y badge de tendencia (`▲ 1RM X kg` verde neón sobre fondo verde oscuro o `▼ 1RM X kg` naranja neón sobre fondo naranja oscuro); (2) 1RM estimado histórico en grande (número blanco con resplandor y ` kg` verde neón más pequeño con resplandor); (3) `Max real: peso (reps) · Nº ejercicio`. Se añaden `RecordExerciseStats` y `RecordStatsMappers`, que calculan desde las sesiones del usuario el máximo 1RM estimado por ejercicio, la serie real que lo logró, su peso, reps, orden en la sesión y el 1RM de la última sesión para la tendencia. `RecordSlot` y su mapper se mueven a `:core:data` (`RecordMapper`, extensible a futuros challenges), actualizando repositorio y ViewModel. `RecordsViewModel` combina también `WorkoutRepository.getSessions`.
+- **Motivo:** Mostrar en cada hueco el récord histórico real del ejercicio y su evolución reciente con una card legible y coherente con el diseño de la app.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/record/data/repository/RecordRepositoryImpl.kt`, `features/record/domain/repository/RecordRepository.kt`, `features/record/presentation/state/RecordsState.kt`, `features/record/presentation/viewmodel/RecordsViewModel.kt`, `features/record/presentation/ui/RecordsScreen.kt`, `features/record/presentation/ui/components/RecordSlotCard.kt`, `app/src/main/res/values/strings.xml`, `.opencode/CHANGELOG.md`. Nuevos: `features/record/data/model/RecordExerciseStats.kt`, `features/record/data/mapper/RecordStatsMappers.kt`, `features/record/presentation/ui/components/RecordExerciseBackground.kt`, `core/data/src/main/java/com/piodev/data/model/RecordSlot.kt`, `core/data/src/main/java/com/piodev/data/mapper/RecordMapper.kt`. Eliminados: `features/record/data/model/RecordSlot.kt`, `features/record/data/mapper/RecordSlotMappers.kt`.
+- **Verificación:** Verificada por el usuario.
+
 ## 2026-12-18 — Feature `record` fase 1: pantalla Records con 6 huecos
 
 - **Fecha:** 2026-12-18

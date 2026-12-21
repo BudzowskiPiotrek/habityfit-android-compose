@@ -1,11 +1,11 @@
 package com.piodev.habityfit.features.record.data.repository
 
+import com.piodev.data.mapper.newRecordSlot
+import com.piodev.data.mapper.toDomain
+import com.piodev.data.mapper.toEntity
+import com.piodev.data.model.RecordSlot
 import com.piodev.database.dao.RecordSlotDao
 import com.piodev.database.model.SyncStatus
-import com.piodev.habityfit.features.record.data.mapper.newRecordSlot
-import com.piodev.habityfit.features.record.data.mapper.toDomain
-import com.piodev.habityfit.features.record.data.mapper.toEntity
-import com.piodev.habityfit.features.record.data.model.RecordSlot
 import com.piodev.habityfit.features.record.domain.repository.RecordRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
