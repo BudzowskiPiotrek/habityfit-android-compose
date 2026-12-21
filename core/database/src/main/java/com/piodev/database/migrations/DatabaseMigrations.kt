@@ -103,6 +103,51 @@ object DatabaseMigrations {
         }
     }
 
+    val MIGRATION_8_9 = object : Migration(8, 9) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `RECORD_SLOTS` (
+                    `ID` TEXT NOT NULL,
+                    `CREATED_AT` INTEGER NOT NULL,
+                    `UPDATED_AT` INTEGER,
+                    `DELETED_AT` INTEGER,
+                    `SYNC_STATUS` TEXT NOT NULL,
+                    `USER_ID` TEXT NOT NULL,
+                    `SLOT_INDEX` INTEGER NOT NULL,
+                    `EXERCISE_ID` TEXT NOT NULL,
+                    PRIMARY KEY(`ID`),
+                    FOREIGN KEY(`USER_ID`) REFERENCES `USERS`(`ID`) ON UPDATE NO ACTION ON DELETE NO ACTION
+                )
+                """.trimIndent()
+            )
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_RECORD_SLOTS_USER_ID_SLOT_INDEX` ON `RECORD_SLOTS` (`USER_ID`, `SLOT_INDEX`)")
+
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `RECORD_GOALS` (
+                    `ID` TEXT NOT NULL,
+                    `CREATED_AT` INTEGER NOT NULL,
+                    `UPDATED_AT` INTEGER,
+                    `DELETED_AT` INTEGER,
+                    `SYNC_STATUS` TEXT NOT NULL,
+                    `USER_ID` TEXT NOT NULL,
+                    `EXERCISE_ID` TEXT NOT NULL,
+                    `GOAL_TYPE` TEXT NOT NULL,
+                    `TARGET_VALUE` REAL NOT NULL,
+                    `TARGET_WEIGHT` REAL,
+                    `DEADLINE` INTEGER,
+                    `COMPLETED_AT` INTEGER,
+                    PRIMARY KEY(`ID`),
+                    FOREIGN KEY(`USER_ID`) REFERENCES `USERS`(`ID`) ON UPDATE NO ACTION ON DELETE NO ACTION
+                )
+                """.trimIndent()
+            )
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_RECORD_GOALS_USER_ID_EXERCISE_ID` ON `RECORD_GOALS` (`USER_ID`, `EXERCISE_ID`)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_RECORD_GOALS_USER_ID_COMPLETED_AT` ON `RECORD_GOALS` (`USER_ID`, `COMPLETED_AT`)")
+        }
+    }
+
     val ALL = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -110,6 +155,7 @@ object DatabaseMigrations {
         MIGRATION_4_5,
         MIGRATION_5_6,
         MIGRATION_6_7,
-        MIGRATION_7_8
+        MIGRATION_7_8,
+        MIGRATION_8_9
     )
 }

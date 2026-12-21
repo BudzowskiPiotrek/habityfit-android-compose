@@ -74,4 +74,10 @@ object DatabaseModule {
 
     @Provides
     fun provideInformeDao(db: AppDatabase): InformeDao = db.informeDao()
+
+    @Provides
+    fun provideRecordSlotDao(db: AppDatabase): RecordSlotDao = db.recordSlotDao()
+
+    @Provides
+    fun provideRecordGoalDao(db: AppDatabase): RecordGoalDao = db.recordGoalDao()
 }

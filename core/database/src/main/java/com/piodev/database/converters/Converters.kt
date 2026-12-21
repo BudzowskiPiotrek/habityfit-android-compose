@@ -3,6 +3,7 @@ package com.piodev.database.converters
 import androidx.room.TypeConverter
 import com.piodev.database.model.FeedEventType
 import com.piodev.database.model.InvitationStatus
+import com.piodev.database.model.RecordGoalType
 import com.piodev.database.model.RelationStatus
 import com.piodev.database.model.RequestStatus
 import com.piodev.database.model.Sex
@@ -50,4 +51,12 @@ class Converters {
     @TypeConverter
     fun toInvitationStatus(value: String?): InvitationStatus? =
         value?.let { InvitationStatus.valueOf(it) }
+
+    // RecordGoalType
+    @TypeConverter
+    fun fromRecordGoalType(value: RecordGoalType?): String? = value?.name
+
+    @TypeConverter
+    fun toRecordGoalType(value: String?): RecordGoalType? =
+        value?.let { RecordGoalType.valueOf(it) }
 }

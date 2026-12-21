@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Diversity3
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Refresh
@@ -92,6 +93,12 @@ fun AccountScreen(
             title = stringResource(R.string.account_nav_menu_requests),
             Icons.Default.FitnessCenter,
             route = "routine_requests",
+            enabled = true
+        ),
+        NavOption(
+            title = stringResource(R.string.account_nav_menu_records),
+            Icons.Default.EmojiEvents,
+            route = "records",
             enabled = true
         ),
         NavOption(

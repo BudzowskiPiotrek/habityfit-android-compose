@@ -20,6 +20,8 @@ import com.piodev.habityfit.features.graphics.data.repository.GraphicsRepository
 import com.piodev.habityfit.features.informe.data.repository.InformeRepositoryImpl
 import com.piodev.habityfit.features.graphics.domain.repository.GraphicsRepository
 import com.piodev.habityfit.features.informe.domain.repository.InformeRepository
+import com.piodev.habityfit.features.record.data.repository.RecordRepositoryImpl
+import com.piodev.habityfit.features.record.domain.repository.RecordRepository
 import com.piodev.habityfit.features.routine.data.repository.RoutineRepositoryImpl
 import com.piodev.habityfit.features.routine.domain.repository.RoutineRepository
 import com.piodev.habityfit.features.workout.data.repository.WorkoutRepositoryImpl
@@ -113,4 +115,10 @@ abstract class RepositoryModule {
     abstract fun bindInformeRepository(
         informeRepositoryImpl: InformeRepositoryImpl
     ): InformeRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindRecordRepository(
+        recordRepositoryImpl: RecordRepositoryImpl
+    ): RecordRepository
 }

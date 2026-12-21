@@ -17,6 +17,7 @@ import com.piodev.habityfit.features.informe.presentation.ui.InformeScreen
 import com.piodev.habityfit.features.measurements.presentation.ui.MeasurementsEditScreen
 import com.piodev.habityfit.features.measurements.presentation.ui.MeasurementsFormScreen
 import com.piodev.habityfit.features.measurements.presentation.ui.MeasurementsScreen
+import com.piodev.habityfit.features.record.presentation.ui.RecordsScreen
 import com.piodev.habityfit.features.rm.presentation.ui.RMScreen
 
 @Composable
@@ -116,6 +117,14 @@ fun AccountMenuScreen(
         }
         composable(route = "sent_requests") {
             SentRequestsScreen(
+                onBack = { profileNavController.popBackStack() }
+            )
+        }
+        ////////////////////////////////////////////////////////////////////////////////////////////
+        // Records: Huecos de ejercicios destacados
+        ////////////////////////////////////////////////////////////////////////////////////////////
+        composable(route = "records") {
+            RecordsScreen(
                 onBack = { profileNavController.popBackStack() }
             )
         }

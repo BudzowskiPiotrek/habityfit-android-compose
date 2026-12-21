@@ -6,6 +6,11 @@ import kotlinx.coroutines.flow.Flow
 
 interface FeedRepository {
     fun getFeedEvents(): Flow<List<FeedEvent>>
-    suspend fun createFeedEvent(userId: String, eventType: FeedEventType, customText: String?, exerciseId: String): Result<Unit>
+    suspend fun createFeedEvent(
+        userId: String,
+        eventType: FeedEventType,
+        customText: String?,
+        metricValue: Double? = null
+    ): Result<Unit>
     suspend fun cleanOldFeedEvents()
 }

@@ -34,6 +34,7 @@
     <string name="account_nav_menu_community">Comunidad</string>
     <string name="account_nav_menu_market">Market</string>
     <string name="account_nav_menu_requests">Solicitudes</string>
+    <string name="account_nav_menu_records">Records</string>
     <string name="account_nav_menu_settings">Ajustes</string>
     <string name="account_nav_menu_logout">Salir</string>
 
@@ -139,10 +140,38 @@
     <string name="exercises_pattern_no_data_text">Sin imagen</string>
     <string name="exercises_pattern_close_icon">Cerrar</string>
 
+    <!-- FEATURES_RECORDS -->
+    <string name="records_title_text">Records</string>
+    <string name="records_add_exercise_cd">Añadir ejercicio</string>
+    <string name="records_slot_no_history_text">Sin historial</string>
+    <string name="records_slot_one_rm_value">%1$s kg</string>
+    <string name="records_slot_kg_suffix"> kg</string>
+    <string name="records_slot_one_rm_label">1RM Est.</string>
+    <string name="records_slot_max_real_text">Max real: %1$s (%2$d reps) · %3$dº ejercicio</string>
+    <string name="records_trend_up">▲</string>
+    <string name="records_trend_down">▼</string>
+    <string name="records_slot_trend_value">%1$s 1RM %2$s kg</string>
+
     <!-- FEATURES_FEED -->
     <string name="feed_no_data_text">No hay actividad reciente.</string>
     <string name="feed_card_link_text">Pulsa Aquí</string>
     <string name="feed_event_image_cd">"Imagen de evento "</string>
+    <string name="feed_event_type_general">General</string>
+    <string name="feed_event_type_start_session">Start Session</string>
+    <string name="feed_event_type_challenge_win">Challenge Win</string>
+    <string name="feed_event_type_new_record">New Record</string>
+    <string name="feed_block_today">Hoy</string>
+    <string name="feed_block_yesterday">Ayer</string>
+    <string name="feed_block_earlier">Anteriores</string>
+    <string name="feed_group_title_today">🏋️ Han entrenado hoy · %1$d</string>
+    <string name="feed_group_title_yesterday">🏋️ Han entrenado ayer · %1$d</string>
+    <string name="feed_group_title_earlier">🏋️ Han entrenado · %1$d</string>
+    <string name="feed_group_title_other">%1$s · %2$d</string>
+    <string name="feed_group_row_text">%1$s completó %2$s</string>
+    <string name="feed_group_session">Sesión %1$d de la semana</string>
+    <string name="feed_group_show_more">Ver %1$d más ▾</string>
+    <string name="feed_group_show_less">Ver menos ▴</string>
+    <string name="feed_group_unknown_user">Usuario</string>
     <string name="feed_header_title_text">¡Hola! Soy Cristóbal</string>
     <string name="feed_header_body_text">El desarrollador de HabityFit, estoy construyendo esta app en mi tiempo libre con el objetivo de crear la mejor herramienta de entrenamiento posible. Si encuentras un error o tienes una idea para mejorarla, me encantará leerla.</string>
     <string name="feed_header_image_cd">Foto de perfil del desarrollador</string>

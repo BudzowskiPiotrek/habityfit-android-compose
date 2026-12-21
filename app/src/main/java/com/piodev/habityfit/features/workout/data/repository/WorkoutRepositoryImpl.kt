@@ -4,7 +4,6 @@ import com.piodev.database.dao.ExerciseMuscleGroupDao
 import com.piodev.database.dao.ExerciseSetDao
 import com.piodev.database.dao.MuscleGroupDao
 import com.piodev.database.dao.RoutineDao
-import com.piodev.database.dao.UserDao
 import com.piodev.database.dao.WorkoutDao
 import com.piodev.database.dao.WorkoutExerciseDao
 import com.piodev.database.entities.ExerciseSetEntity
@@ -18,6 +17,8 @@ import com.piodev.data.model.Exercise
 import com.piodev.data.model.ExerciseSet
 import com.piodev.data.model.WorkoutSession
 import com.piodev.habityfit.features.workout.domain.repository.WorkoutRepository
+import com.piodev.habityfit.features.workout.domain.usecase.SessionFocus
+import com.piodev.habityfit.features.workout.domain.usecase.SessionMuscleFocusClassifier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -31,10 +32,11 @@ class WorkoutRepositoryImpl @Inject constructor(
     private val exerciseDao: WorkoutExerciseDao,
     private val setDao: ExerciseSetDao,
     private val feedRepository: FeedRepository,
-    private val userDao: UserDao,
     private val exerciseMuscleGroupDao: ExerciseMuscleGroupDao,
     private val muscleGroupDao: MuscleGroupDao
 ) : WorkoutRepository {
+
+    private val muscleFocusClassifier = SessionMuscleFocusClassifier()
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // LECTURA
     ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -175,20 +177,17 @@ class WorkoutRepositoryImpl @Inject constructor(
         if (setsToInsert.isNotEmpty())
             setDao.insertSets(setsToInsert)
 
-        val fullName = userDao.getUserById(userId)?.fullName ?: ""
-        val customText = buildSessionFeedText(
-            fullName,
+        val sessionFeedInfo = buildSessionFeedInfo(
             userId,
             routineWithEx.exercises.map { it.exerciseId },
             now
         )
-        val firstExerciseId = routineWithEx.exercises.firstOrNull()?.exerciseId
-        if (firstExerciseId != null) {
+        if (routineWithEx.exercises.isNotEmpty()) {
             feedRepository.createFeedEvent(
                 userId = userId,
                 eventType = FeedEventType.START_SESSION,
-                customText = customText,
-                exerciseId = firstExerciseId
+                customText = sessionFeedInfo.activity,
+                metricValue = sessionFeedInfo.sessionNumber.toDouble()
             )
         }
     }
@@ -232,41 +231,31 @@ class WorkoutRepositoryImpl @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // FUNCIONES PRIVADAS
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    private suspend fun buildSessionFeedText(
-        fullName: String,
+    private data class SessionFeedInfo(
+        val activity: String,
+        val sessionNumber: Int
+    )
+
+    private suspend fun buildSessionFeedInfo(
         userId: String,
         exerciseIds: List<String>,
         now: Long
-    ): String {
-        val LEG_GROUPS = setOf(
-            "Glúteo", "Aductores", "Cuádriceps", "Isquiotibiales", "Gastrocnemios"
-        )
-        val UPPER_GROUPS = setOf(
-            "Músculos del Cuello", "Lumbar", "Deltoides Posterior", "Trapecio",
-            "Antebrazos", "Pectorales", "Dorsal Ancho", "Bíceps Braquial",
-            "Tríceps Braquial", "Abdominales", "Deltoides Anterolateral"
-        )
-
-        var hasLeg = false
-        var hasUpper = false
+    ): SessionFeedInfo {
+        val muscleNames = mutableListOf<String>()
 
         exerciseIds.forEach { exerciseId ->
             val muscleIds = exerciseMuscleGroupDao.getMuscleGroupsByExercise(exerciseId)
             muscleIds.forEach { muscleId ->
-                val muscle = muscleGroupDao.getMuscleGroupById(muscleId)
-                val name = muscle?.name
-                if (name != null) {
-                    if (LEG_GROUPS.contains(name)) hasLeg = true
-                    if (UPPER_GROUPS.contains(name)) hasUpper = true
-                }
+                muscleGroupDao.getMuscleGroupById(muscleId)?.name?.let(muscleNames::add)
             }
         }
 
-        val grupo = when {
-            hasLeg && hasUpper -> "Full Body"
-            hasLeg -> "Tren Inferior"
-            hasUpper -> "Tren Superior"
-            else -> "Cardio"
+        val grupo = when (muscleFocusClassifier.classify(muscleNames)) {
+            SessionFocus.FULL_BODY -> "Full Body"
+            SessionFocus.LOWER_BODY -> "Tren Inferior"
+            SessionFocus.UPPER_BODY -> "Tren Superior"
+            SessionFocus.CORE -> "Core"
+            SessionFocus.CARDIO -> "Cardio"
         }
 
         val cal = Calendar.getInstance().apply { timeInMillis = now }
@@ -285,6 +274,6 @@ class WorkoutRepositoryImpl @Inject constructor(
 
         val sessionCount = workDao.countSessionsBetween(userId, monday, sunday)
 
-        return "$fullName completó $grupo.\n¡Sesión $sessionCount de la semana adentro!"
+        return SessionFeedInfo(activity = grupo, sessionNumber = sessionCount)
     }
 }

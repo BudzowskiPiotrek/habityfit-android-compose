@@ -9,5 +9,6 @@ data class FeedEvent(
     val exerciseId: String? = null,
     val metricValue: Double? = null,
     val customText: String? = null,
-    val createdAt: Long = 0L
+    val createdAt: Long = 0L,
+    val userName: String? = null
 )

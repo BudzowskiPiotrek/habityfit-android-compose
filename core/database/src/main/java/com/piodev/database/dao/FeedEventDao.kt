@@ -2,7 +2,9 @@ package com.piodev.database.dao
 
 import androidx.room.Dao
 import androidx.room.Query
+import androidx.room.Transaction
 import com.piodev.database.entities.FeedEventEntity
+import com.piodev.database.model.FeedEventWithUser
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -19,6 +21,17 @@ interface FeedEventDao : BaseDao<FeedEventEntity> {
         """
     )
     fun getVisibleFeedEvents(currentUserId: String?): Flow<List<FeedEventEntity>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM FEED_EVENTS
+        WHERE DELETED_AT IS NULL
+          AND (:currentUserId IS NULL OR USER_ID != :currentUserId)
+        ORDER BY CREATED_AT DESC
+        """
+    )
+    fun getVisibleFeedEventsWithUser(currentUserId: String?): Flow<List<FeedEventWithUser>>
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
     // BORRADO
