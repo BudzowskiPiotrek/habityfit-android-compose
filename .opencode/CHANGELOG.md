@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-12-28 — Records: nº de ejercicio de la última sesión en la esquina de la card
+
+- **Fecha:** 2026-12-28
+- **Descripción:** En la parte superior de `RecordSlotCard`, la esquina derecha pasa de contener solo el badge de tendencia a una columna centrada horizontalmente con el badge (`▲/▼ 1RM X kg`, sin cambios) y, debajo, el texto blanco `Nº ejercicio` en estilo `bodySmall` (el mismo tamaño que el texto de la parte inferior de la card). Ese número corresponde al orden con el que el ejercicio se entrenó por última vez: se añadió `lastExerciseOrder` a `RecordExerciseStats` (por defecto `exerciseOrder`) y `toRecordStatsByExercise()` guarda el `workoutExercise.order` de la sesión más reciente en `LatestSessionBest` para asignarlo al estadístico. Las partes central e inferior de la card no cambian y la línea `Max real: … · Nº ejercicio` sigue usando `exerciseOrder` (el de la sesión del mejor 1RM). Nueva cadena `records_slot_last_exercise_order` (`%1$dº ejercicio`).
+- **Motivo:** Mostrar de un vistazo en qué posición de la rutina se entrena actualmente el ejercicio, sin tocar el 1RM ni el máximo real ya existentes.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/record/data/model/RecordExerciseStats.kt`, `app/src/main/java/com/piodev/habityfit/features/record/data/mapper/RecordStatsMappers.kt`, `app/src/main/java/com/piodev/habityfit/features/record/presentation/ui/components/RecordSlotCard.kt`, `app/src/main/res/values/strings.xml`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificada por el usuario (tamaño de texto y centrado ajustados tras revisión).
+
 ## 2026-12-21 — Records: rediseño de card, estadísticas históricas y pulido visual
 
 - **Fecha:** 2026-12-21

@@ -5,6 +5,7 @@ data class RecordExerciseStats(
     val weight: Double,
     val reps: Int,
     val exerciseOrder: Int,
+    val lastExerciseOrder: Int = exerciseOrder,
     val isIncreasing: Boolean = true,
     val latestOneRm: Double = estimatedOneRm
 )

@@ -151,6 +151,7 @@
     <string name="records_trend_up">▲</string>
     <string name="records_trend_down">▼</string>
     <string name="records_slot_trend_value">%1$s 1RM %2$s kg</string>
+    <string name="records_slot_last_exercise_order">%1$dº ejercicio</string>
 
     <!-- FEATURES_FEED -->
     <string name="feed_no_data_text">No hay actividad reciente.</string>
