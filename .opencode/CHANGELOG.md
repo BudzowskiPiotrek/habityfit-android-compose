@@ -1,5 +1,12 @@
 # Historial de Cambios
 
+## 2026-12-31 — i18n fase 1: inglés por defecto y español según el idioma del sistema
+
+- **Fecha:** 2026-12-31
+- **Descripción:** `app/src/main/res/values-es/strings.xml` conserva los textos en español existentes y `app/src/main/res/values/strings.xml` pasa a ser la traducción inglesa con las mismas 257 claves y placeholders. El inglés queda como recurso por defecto y Android elige el idioma según el sistema, sin selector manual ni `setApplicationLocales`. Se añade `app/src/main/res/xml/locales_config.xml` (en, es) y `android:localeConfig` en el manifiesto para que el sistema conozca los idiomas soportados.
+- **Archivos afectados:** `app/src/main/res/values/strings.xml`, `app/src/main/res/values-es/strings.xml`, `app/src/main/res/xml/locales_config.xml`, `app/src/main/AndroidManifest.xml`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Claves y placeholders coinciden entre `values/` y `values-es/`. Verificada por el usuario.
+
 ## 2026-12-28 — Records: nº de ejercicio de la última sesión en la esquina de la card
 
 - **Fecha:** 2026-12-28
