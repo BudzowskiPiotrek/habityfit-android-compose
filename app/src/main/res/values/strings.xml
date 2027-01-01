@@ -296,4 +296,47 @@
     <string name="workout_help_text">ⓘ Check, edit or delete your workout history. Ready to train today? Tap + and choose your routine.</string>
     <string name="workout_list_help_text">ⓘ Tap an exercise to log your set results or see its detailed information.</string>
     <string name="workout_set_edit_rest_seconds_text">%1$dsec</string>
+
+    <!-- ERRORS -->
+    <string name="error_unknown">Unknown error</string>
+    <string name="error_email_invalid">Invalid email format</string>
+    <string name="error_passwords_mismatch">Passwords do not match</string>
+    <string name="error_name_empty">Name cannot be empty</string>
+    <string name="error_email_password_required">Email and password are required</string>
+    <string name="error_password_min">Minimum %1$d characters</string>
+    <string name="error_password_max">Maximum %1$d characters</string>
+    <string name="error_password_uppercase">Must contain at least one uppercase letter</string>
+    <string name="error_password_digit">Must contain at least one number</string>
+    <string name="error_password_quotes">Quotation marks are not allowed</string>
+    <string name="error_friend_code_invalid">Invalid code format</string>
+    <string name="error_add_self">You cannot add yourself</string>
+    <string name="error_report_load">Could not load the report</string>
+    <string name="error_routine_not_found">Routine does not exist in the database</string>
+    <string name="error_session_not_found">Session does not exist in the database</string>
+    <string name="error_exercise_not_found">Exercise does not exist in the database</string>
+    <string name="error_measurement_not_found">Measurement does not exist in the database</string>
+    <string name="error_server_invite_expired">Server unavailable, or invitation token has expired</string>
+    <string name="error_service_unavailable">Service unavailable, try again later</string>
+    <string name="error_server_unavailable">Server unavailable, try again later</string>
+    <string name="error_upload_failed">Could not upload changes</string>
+    <string name="error_pending_changes">There are unsynced changes</string>
+    <string name="error_user_not_found">User not found</string>
+    <string name="error_email_taken">This email already has an account</string>
+    <string name="error_bad_credentials">Invalid credentials</string>
+    <string name="error_friend_retry_wait">Wait %1$dh %2$dm before trying again</string>
+    <string name="error_relation_exists">A relationship or pending request already exists.</string>
+
+    <!-- UI VALUES -->
+    <string name="content_error_format">Error: %1$s</string>
+    <string name="weight_kg_value">%1$s kg</string>
+    <string name="reps_value">%1$d reps</string>
+    <string name="settings_height_value">%1$d cm</string>
+    <string name="workout_duration_minutes">%1$d min</string>
+    <string name="routine_day_short">D%1$d</string>
+    <string name="exercise_detail_target_weight">Target weight: %1$s kg</string>
+    <string name="exercise_detail_rest">Rest: %1$ds</string>
+    <string name="set_editor_column_index">#</string>
+    <string name="set_editor_column_kg">KG</string>
+    <string name="set_editor_column_reps">Reps/Sec</string>
+    <string name="set_editor_column_rpe">RPE</string>
 </resources>

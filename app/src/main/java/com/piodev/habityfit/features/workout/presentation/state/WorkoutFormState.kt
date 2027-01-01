@@ -1,6 +1,7 @@
 package com.piodev.habityfit.features.workout.presentation.state
 
 import com.piodev.data.model.Routine
+import com.piodev.habityfit.core.util.UiText
 
 data class WorkoutFormState(
     val workoutId: String? = null,
@@ -16,7 +17,7 @@ data class WorkoutFormState(
 
     val isSearching: Boolean = false,
     val isLoading: Boolean = false,
-    val error: String? = null,
+    val error: UiText? = null,
     val isSaved: Boolean = false,
     val isDataLoaded: Boolean? = null
 )

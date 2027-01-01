@@ -2,7 +2,10 @@ package com.piodev.habityfit.features.auth.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig.EMAIL_REGEX
+import com.piodev.habityfit.core.util.UiText
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.habityfit.features.auth.presentation.state.RegisterUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,7 +25,9 @@ class RegisterViewModel @Inject constructor(
 
     fun onEmailChange(email: String) {
         val error =
-            if (email.isNotBlank() && !EMAIL_REGEX.matches(email)) "Formato de email incorrecto" else null
+            if (email.isNotBlank() && !EMAIL_REGEX.matches(email)) {
+                UiText.StringResource(R.string.error_email_invalid)
+            } else null
         _uiState.update {
             it.copy(
                 email = email,
@@ -36,7 +41,7 @@ class RegisterViewModel @Inject constructor(
         val currentState = _uiState.value
         if (currentState.email.isBlank() || !EMAIL_REGEX.matches(currentState.email)) {
             _uiState.update {
-                it.copy(emailError = "Formato de email incorrecto")
+                it.copy(emailError = UiText.StringResource(R.string.error_email_invalid))
             }
             return
         }
@@ -62,7 +67,7 @@ class RegisterViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            error = e.message ?: "Error desconocido"
+                            error = e.toUiText()
                         )
                     }
                 }

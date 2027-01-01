@@ -13,7 +13,10 @@ import com.piodev.network.dto.request.EmailDto
 import com.piodev.network.dto.request.LoginRequestDto
 import com.piodev.network.dto.response.ApiResponse
 import com.piodev.network.dto.response.LoginResponseDto
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig
+import com.piodev.habityfit.core.util.AppException
+import com.piodev.habityfit.core.util.UiText
 import com.piodev.data.model.User
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import kotlinx.coroutines.Dispatchers
@@ -39,7 +42,9 @@ class AuthRepositoryImpl @Inject constructor(
             val response = authApiService.accept(AcceptInvitationDto(token, fullName, password))
             handleAuthResponse(response)
         } catch (e: Exception) {
-            Result.failure(Exception("Servidor no disponible, o token de invitación ha expirado"))
+            Result.failure(
+                AppException(UiText.StringResource(R.string.error_server_invite_expired))
+            )
         }
     }
 
@@ -50,10 +55,10 @@ class AuthRepositoryImpl @Inject constructor(
             if (response.isSuccessful) {
                 Result.success(Unit)
             } else {
-                Result.failure(Exception(mapRegisterError(response.code())))
+                Result.failure(AppException(mapRegisterError(response.code())))
             }
         } catch (e: Exception) {
-            Result.failure(Exception("Servicio no disponible, prueba más tarde"))
+            Result.failure(AppException(UiText.StringResource(R.string.error_service_unavailable)))
         }
     }
 
@@ -62,7 +67,7 @@ class AuthRepositoryImpl @Inject constructor(
             val response = authApiService.login(LoginRequestDto(email, password))
             handleAuthResponse(response)
         } catch (e: Exception) {
-            Result.failure(Exception("Servidor no disponible, prueba más tarde"))
+            Result.failure(AppException(UiText.StringResource(R.string.error_server_unavailable)))
         }
     }
 
@@ -70,7 +75,7 @@ class AuthRepositoryImpl @Inject constructor(
         val pushResult = sync.pushLocalChanges()
         if (pushResult.isFailure) {
             return@withContext Result.failure(
-                Exception("No se pudieron subir los cambios")
+                AppException(UiText.StringResource(R.string.error_upload_failed))
             )
         }
 
@@ -81,7 +86,7 @@ class AuthRepositoryImpl @Inject constructor(
         }
         if (hasPending) {
             return@withContext Result.failure(
-                Exception("Quedan cambios sin sincronizar")
+                AppException(UiText.StringResource(R.string.error_pending_changes))
             )
         }
 
@@ -104,7 +109,9 @@ class AuthRepositoryImpl @Inject constructor(
         return try {
             val timestamp = System.currentTimeMillis()
             val existing = userDao.getUserById(userId)
-                ?: return Result.failure(Exception("Usuario no encontrado"))
+                ?: return Result.failure(
+                    AppException(UiText.StringResource(R.string.error_user_not_found))
+                )
             val updated = existing.copy(
                 termsAcceptedAt = timestamp,
                 UPDATED_AT = timestamp,
@@ -135,13 +142,17 @@ class AuthRepositoryImpl @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     private suspend fun handleAuthResponse(response: Response<ApiResponse<LoginResponseDto>>): Result<User> {
         if (!response.isSuccessful)
-            return Result.failure(Exception(mapAuthError(response.code())))
+            return Result.failure(AppException(mapAuthError(response.code())))
 
         val apiResponse = response.body()
-            ?: return Result.failure(Exception("Servicio no disponible, prueba más tarde"))
+            ?: return Result.failure(
+                AppException(UiText.StringResource(R.string.error_service_unavailable))
+            )
 
         val loginData = apiResponse.result
-            ?: return Result.failure(Exception("Servicio no disponible, prueba más tarde"))
+            ?: return Result.failure(
+                AppException(UiText.StringResource(R.string.error_service_unavailable))
+            )
 
         sessionManager.saveSession(loginData.token, loginData.user.id)
 
@@ -152,14 +163,14 @@ class AuthRepositoryImpl @Inject constructor(
         return Result.success(loginData.user.toDomain())
     }
 
-    private fun mapRegisterError(code: Int): String = when (code) {
-        400 -> "Formato de email incorrecto"
-        409 -> "Este correo ya tiene cuenta"
-        else -> "Servicio no disponible, prueba más tarde"
+    private fun mapRegisterError(code: Int): UiText = when (code) {
+        400 -> UiText.StringResource(R.string.error_email_invalid)
+        409 -> UiText.StringResource(R.string.error_email_taken)
+        else -> UiText.StringResource(R.string.error_service_unavailable)
     }
 
-    private fun mapAuthError(code: Int): String = when (code) {
-        500 -> "Fallo de credenciales"
-        else -> "Servidor no disponible, prueba más tarde"
+    private fun mapAuthError(code: Int): UiText = when (code) {
+        500 -> UiText.StringResource(R.string.error_bad_credentials)
+        else -> UiText.StringResource(R.string.error_server_unavailable)
     }
 }

@@ -2,6 +2,7 @@ package com.piodev.habityfit.features.routine.presentation.state
 
 import com.piodev.data.model.Exercise
 import com.piodev.data.model.RoutineExercise
+import com.piodev.habityfit.core.util.UiText
 
 data class RoutineEditorState(
     val routineId: String? = null,
@@ -16,7 +17,7 @@ data class RoutineEditorState(
 
     val isSearching: Boolean = false,
     val isLoading: Boolean = false,
-    val error: String? = null,
+    val error: UiText? = null,
     val isSaved: Boolean = false,
     val isDataLoaded: Boolean? = null
 )

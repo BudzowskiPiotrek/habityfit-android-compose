@@ -5,7 +5,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_EXERCISE_WEIGHT
+import com.piodev.habityfit.core.util.UiText
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_REPS
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_REST_SECONDS
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_SETS
@@ -70,7 +73,7 @@ class ExerciseEditViewModel @Inject constructor(
                 )
                 state = state.copy(isSaved = true)
             } catch (e: Exception) {
-                state = state.copy(error = e.message)
+                state = state.copy(error = e.toUiText())
             } finally {
                 state = state.copy(isLoading = false)
             }
@@ -94,10 +97,12 @@ class ExerciseEditViewModel @Inject constructor(
                         targetWeight = exercise.targetWeight?.toString() ?: ""
                     )
                 } else {
-                    state = state.copy(error = "El ejercicio no existe en la base de datos")
+                    state = state.copy(
+                        error = UiText.StringResource(R.string.error_exercise_not_found)
+                    )
                 }
             } catch (e: Exception) {
-                state = state.copy(error = e.message)
+                state = state.copy(error = e.toUiText())
             } finally {
                 state = state.copy(isLoading = false)
             }

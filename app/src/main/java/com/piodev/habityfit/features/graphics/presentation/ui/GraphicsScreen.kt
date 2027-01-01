@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.piodev.habityfit.R
 import com.piodev.habityfit.core.componets.ContentEmpty
+import com.piodev.habityfit.core.util.asString
 import com.piodev.habityfit.core.componets.ContentError
 import com.piodev.habityfit.core.componets.ContentLoading
 import com.piodev.habityfit.features.graphics.presentation.state.GraphicsLoadState
@@ -81,7 +82,7 @@ fun GraphicsScreen(
                 innerPadding
             )
 
-            is GraphicsLoadState.Error -> ContentError(loadState.message, innerPadding)
+            is GraphicsLoadState.Error -> ContentError(loadState.message.asString(), innerPadding)
             is GraphicsLoadState.Success -> GraphicsSuccess(
                 items = loadState.items,
                 onToggle = { viewModel.toggleExerciseVisibility(it) },

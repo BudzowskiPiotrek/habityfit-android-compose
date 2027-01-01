@@ -5,6 +5,9 @@ import com.piodev.database.dao.UserDao
 import com.piodev.database.dao.UserInvitationDao
 import com.piodev.database.dao.UserRelationDao
 import com.piodev.database.model.RelationStatus
+import com.piodev.habityfit.R
+import com.piodev.habityfit.core.util.AppException
+import com.piodev.habityfit.core.util.UiText
 import com.piodev.habityfit.features.community.data.mapper.createInvitationEntity
 import com.piodev.habityfit.features.community.data.mapper.toDomainList
 import com.piodev.habityfit.features.community.data.mapper.toEntity
@@ -55,7 +58,14 @@ data class FriendsRepositoryImpl @Inject constructor(
                     val remaining = cooldownMs - elapsed
                     val hoursLeft = remaining / (60 * 60 * 1000)
                     val minutesLeft = (remaining % (60 * 60 * 1000)) / (60 * 1000)
-                    return Result.failure(Exception("Espera ${hoursLeft}h ${minutesLeft}m antes de reintentar"))
+                    return Result.failure(
+                        AppException(
+                            UiText.StringResource(
+                                R.string.error_friend_retry_wait,
+                                listOf(hoursLeft, minutesLeft)
+                            )
+                        )
+                    )
                 }
                 userRelationDao.reactivateRelation(
                     rejected.ID,
@@ -66,7 +76,9 @@ data class FriendsRepositoryImpl @Inject constructor(
             }
 
             if (userRelationDao.existsRelation(userId, friendCode)) {
-                return Result.failure(Exception("Ya existe una relación o solicitud pendiente."))
+                return Result.failure(
+                    AppException(UiText.StringResource(R.string.error_relation_exists))
+                )
             }
 
             val now = System.currentTimeMillis()

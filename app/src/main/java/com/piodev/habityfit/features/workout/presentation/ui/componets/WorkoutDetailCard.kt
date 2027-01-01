@@ -111,7 +111,10 @@ fun WorkoutDetailCard(
                     )
                 } else {
                     Text(
-                        text = "${session.durationMinutes} min",
+                        text = stringResource(
+                            R.string.workout_duration_minutes,
+                            session.durationMinutes
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onTertiary
                     )

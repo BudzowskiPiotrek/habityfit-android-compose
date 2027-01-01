@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.piodev.habityfit.core.componets.SetpointFormScaffold
+import com.piodev.habityfit.core.util.asString
 import com.piodev.habityfit.features.community.presentation.viewmodel.FriendsViewModel
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Tab
@@ -177,10 +178,10 @@ fun FriendFormScreen(
                         )
                     },
                     isError = state.friendCodeError != null,
-                    supportingText = state.friendCodeError?.let {
+                    supportingText = state.friendCodeError?.let { error ->
                         {
                             Text(
-                                it,
+                                error.asString(),
                                 color = MaterialTheme.colorScheme.error
                             )
                         }
@@ -192,9 +193,9 @@ fun FriendFormScreen(
                     )
                 )
 
-                if (state.error != null) {
+                state.error?.let { error ->
                     Text(
-                        text = state.error,
+                        text = error.asString(),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(top = 8.dp)

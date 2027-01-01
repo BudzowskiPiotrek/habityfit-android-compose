@@ -60,7 +60,7 @@ fun RoutineSelectionItem(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "D$dayNumber",
+                text = stringResource(R.string.routine_day_short, dayNumber),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSecondaryContainer

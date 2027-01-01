@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.R
+import com.piodev.habityfit.core.util.UiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.habityfit.features.informe.domain.model.InformePeriod
 import com.piodev.habityfit.features.informe.domain.repository.InformeRepository
@@ -55,7 +57,7 @@ class InformeViewModel @Inject constructor(
                     summary = summary,
                     isLoading = false,
                     error = if (summary == null)
-                        "No se pudo cargar el informe"
+                        UiText.StringResource(R.string.error_report_load)
                     else
                         null
                 )

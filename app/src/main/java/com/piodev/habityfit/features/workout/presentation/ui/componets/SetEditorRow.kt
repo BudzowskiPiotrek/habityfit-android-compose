@@ -48,19 +48,19 @@ fun SetEditorHeader() {
         verticalAlignment = Alignment.CenterVertically
     ) {
         HeaderText(
-            text = "#",
+            text = stringResource(R.string.set_editor_column_index),
             modifier = Modifier.width(32.dp)
         )
         HeaderText(
-            text = "KG",
+            text = stringResource(R.string.set_editor_column_kg),
             modifier = Modifier.weight(1.2f)
         )
         HeaderText(
-            text = "Reps/Seg",
+            text = stringResource(R.string.set_editor_column_reps),
             modifier = Modifier.weight(1f)
         )
         HeaderText(
-            text = "RPE",
+            text = stringResource(R.string.set_editor_column_rpe),
             modifier = Modifier.weight(1f)
         )
         Spacer(modifier = Modifier.width(48.dp))

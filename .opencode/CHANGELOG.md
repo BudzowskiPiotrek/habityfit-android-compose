@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-01-01 — i18n: extracción de strings y errores localizables (tarea 7)
+
+- **Fecha:** 2026-01-01
+- **Descripción:** Se añade `UiText` (`StringResource`/`DynamicString`) con `asString()` composable, `AppException` y `toUiText()` en `core/util/UiText.kt`. Los mensajes de error de ViewModels y repositorios (`Login`, `Register`, `Friends`, `Settings`, `Measurements`, `Routine`, `Workout`, `ExerciseEdit`, `Informe`, `Graphics`, `RoutineRequest`, `AuthRepositoryImpl`, `FriendsRepositoryImpl`) pasan de literales en español a recursos `error_*` en `values/` (inglés) y `values-es/` (español); los estados de error usan `UiText?` y las pantallas lo resuelven con `asString()`. Se extraen los literales de UI restantes (`ContentError`, `SetEditorRow`, `WorkoutDetailCard`, `SettingsPickerHeight`, `MeasurementsMedicionItem`, `RMResultItem`, `RMFirstResultItem`, `RoutineSelectionItem`, `ExerciseDetailCard`) a recursos en ambos idiomas. Tests de `LoginViewModel` y `RegisterViewModel` actualizados.
+- **Motivo:** Completar la localización de textos hardcodeados antes de seguir con las fases 2+.
+- **Archivos afectados:** múltiples estados, ViewModels, repositorios, pantallas y componentes de `app`; `app/src/main/res/values/strings.xml`, `app/src/main/res/values-es/strings.xml`, `app/src/test/.../LoginViewModelTest.kt`, `RegisterViewModelTest.kt`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`. Nuevo: `app/src/main/java/com/piodev/habityfit/core/util/UiText.kt`.
+- **Verificación:** Verificada por el usuario.
+
 ## 2026-12-31 — i18n fase 1: inglés por defecto y español según el idioma del sistema
 
 - **Fecha:** 2026-12-31

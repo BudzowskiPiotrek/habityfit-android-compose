@@ -55,7 +55,7 @@ fun RMFirstResultItem(
                 )
 
                 Text(
-                    text = "${weight.toInt()} kg",
+                    text = stringResource(R.string.weight_kg_value, weight.toInt()),
                     style = MaterialTheme.typography.displaySmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer

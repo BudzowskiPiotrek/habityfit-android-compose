@@ -1,7 +1,9 @@
 package com.piodev.habityfit.features.auth.presentation.viewmodel
 
 import com.piodev.data.model.User
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.testing.MainDispatcherRule
+import com.piodev.habityfit.core.util.UiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import io.mockk.coEvery
 import io.mockk.mockk
@@ -26,7 +28,10 @@ class LoginViewModelTest {
         val viewModel = LoginViewModel(authRepository)
 
         viewModel.onEmailChange("invalid-email")
-        assertEquals("Formato de email incorrecto", viewModel.uiState.value.emailError)
+        assertEquals(
+            UiText.StringResource(R.string.error_email_invalid),
+            viewModel.uiState.value.emailError
+        )
 
         viewModel.onEmailChange("user@example.com")
         assertEquals("user@example.com", viewModel.uiState.value.email)
@@ -38,16 +43,28 @@ class LoginViewModelTest {
         val viewModel = LoginViewModel(authRepository)
 
         viewModel.onPasswordChange("short1A")
-        assertEquals("Mínimo 12 caracteres", viewModel.uiState.value.passwordError)
+        assertEquals(
+            UiText.StringResource(R.string.error_password_min, listOf(12)),
+            viewModel.uiState.value.passwordError
+        )
 
         viewModel.onPasswordChange("alllowercasepassword1")
-        assertEquals("Debe contener al menos una mayúscula", viewModel.uiState.value.passwordError)
+        assertEquals(
+            UiText.StringResource(R.string.error_password_uppercase),
+            viewModel.uiState.value.passwordError
+        )
 
         viewModel.onPasswordChange("NoDigitsPassword")
-        assertEquals("Debe contener al menos un número", viewModel.uiState.value.passwordError)
+        assertEquals(
+            UiText.StringResource(R.string.error_password_digit),
+            viewModel.uiState.value.passwordError
+        )
 
         viewModel.onPasswordChange("ValidPassword1'")
-        assertEquals("No se permiten comillas", viewModel.uiState.value.passwordError)
+        assertEquals(
+            UiText.StringResource(R.string.error_password_quotes),
+            viewModel.uiState.value.passwordError
+        )
 
         viewModel.onPasswordChange("ValidPassword123")
         assertNull(viewModel.uiState.value.passwordError)
@@ -61,7 +78,7 @@ class LoginViewModelTest {
         viewModel.onPasswordRepeatChange("DifferentPassword1")
 
         assertEquals(
-            "Las contraseñas no coinciden",
+            UiText.StringResource(R.string.error_passwords_mismatch),
             viewModel.uiState.value.passwordRepeatError
         )
 
@@ -75,7 +92,10 @@ class LoginViewModelTest {
 
         viewModel.login()
 
-        assertEquals("Email y contraseña requeridos", viewModel.uiState.value.error)
+        assertEquals(
+            UiText.StringResource(R.string.error_email_password_required),
+            viewModel.uiState.value.error
+        )
         assertFalse(viewModel.uiState.value.isLoading)
     }
 
@@ -114,6 +134,9 @@ class LoginViewModelTest {
 
         assertFalse(viewModel.uiState.value.isLoading)
         assertFalse(viewModel.uiState.value.isLoginSuccess)
-        assertEquals("Credenciales inválidas", viewModel.uiState.value.error)
+        assertEquals(
+            UiText.DynamicString("Credenciales inválidas"),
+            viewModel.uiState.value.error
+        )
     }
 }

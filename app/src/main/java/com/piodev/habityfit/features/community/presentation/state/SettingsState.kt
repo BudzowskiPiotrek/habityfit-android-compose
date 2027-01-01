@@ -1,6 +1,7 @@
 package com.piodev.habityfit.features.community.presentation.state
 
 import com.piodev.database.model.Sex
+import com.piodev.habityfit.core.util.UiText
 
 data class SettingsState(
     val id: String = "",
@@ -10,5 +11,5 @@ data class SettingsState(
     val birthDate: Long? = null,
     val height: Double? = null,
     val isLoading: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: UiText? = null
 )

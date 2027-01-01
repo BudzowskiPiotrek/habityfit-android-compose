@@ -296,4 +296,47 @@
     <string name="workout_help_text">ⓘ Consulta, edita o elimina tu historial de entrenamientos. ¿Listo para entrenar hoy? Pulsa + y elige tu rutina.</string>
     <string name="workout_list_help_text">ⓘ Pulsa un ejercicio para registrar los resultados de tus series o ver su información detallada.</string>
     <string name="workout_set_edit_rest_seconds_text">%1$dseg</string>
+
+    <!-- ERRORS -->
+    <string name="error_unknown">Error desconocido</string>
+    <string name="error_email_invalid">Formato de email incorrecto</string>
+    <string name="error_passwords_mismatch">Las contraseñas no coinciden</string>
+    <string name="error_name_empty">El nombre no puede estar vacío</string>
+    <string name="error_email_password_required">Email y contraseña requeridos</string>
+    <string name="error_password_min">Mínimo %1$d caracteres</string>
+    <string name="error_password_max">Máximo %1$d caracteres</string>
+    <string name="error_password_uppercase">Debe contener al menos una mayúscula</string>
+    <string name="error_password_digit">Debe contener al menos un número</string>
+    <string name="error_password_quotes">No se permiten comillas</string>
+    <string name="error_friend_code_invalid">Formato de código incorrecto</string>
+    <string name="error_add_self">No puedes añadirte a ti mismo</string>
+    <string name="error_report_load">No se pudo cargar el informe</string>
+    <string name="error_routine_not_found">La rutina no existe en la base de datos</string>
+    <string name="error_session_not_found">La sesion no existe en la base de datos</string>
+    <string name="error_exercise_not_found">El ejercicio no existe en la base de datos</string>
+    <string name="error_measurement_not_found">La medición no existe en la base de datos</string>
+    <string name="error_server_invite_expired">Servidor no disponible, o token de invitación ha expirado</string>
+    <string name="error_service_unavailable">Servicio no disponible, prueba más tarde</string>
+    <string name="error_server_unavailable">Servidor no disponible, prueba más tarde</string>
+    <string name="error_upload_failed">No se pudieron subir los cambios</string>
+    <string name="error_pending_changes">Quedan cambios sin sincronizar</string>
+    <string name="error_user_not_found">Usuario no encontrado</string>
+    <string name="error_email_taken">Este correo ya tiene cuenta</string>
+    <string name="error_bad_credentials">Fallo de credenciales</string>
+    <string name="error_friend_retry_wait">Espera %1$dh %2$dm antes de reintentar</string>
+    <string name="error_relation_exists">Ya existe una relación o solicitud pendiente.</string>
+
+    <!-- UI VALUES -->
+    <string name="content_error_format">Error: %1$s</string>
+    <string name="weight_kg_value">%1$s kg</string>
+    <string name="reps_value">%1$d reps</string>
+    <string name="settings_height_value">%1$d cm</string>
+    <string name="workout_duration_minutes">%1$d min</string>
+    <string name="routine_day_short">D%1$d</string>
+    <string name="exercise_detail_target_weight">Peso objetivo: %1$s kg</string>
+    <string name="exercise_detail_rest">Descanso: %1$ds</string>
+    <string name="set_editor_column_index">#</string>
+    <string name="set_editor_column_kg">KG</string>
+    <string name="set_editor_column_reps">Reps/Seg</string>
+    <string name="set_editor_column_rpe">RPE</string>
 </resources>

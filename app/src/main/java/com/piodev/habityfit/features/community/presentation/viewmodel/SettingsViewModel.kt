@@ -3,6 +3,7 @@ package com.piodev.habityfit.features.community.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.piodev.database.model.Sex
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.data.model.User
 import com.piodev.habityfit.features.community.domain.repository.SettingsRepository
@@ -114,7 +115,7 @@ class SettingsViewModel @Inject constructor(
                     _state.update { it.copy(isLoading = false) }
                 }
                 .onFailure { error ->
-                    _state.update { it.copy(isLoading = false, errorMessage = error.message) }
+                    _state.update { it.copy(isLoading = false, errorMessage = error.toUiText()) }
                 }
         }
     }
@@ -129,7 +130,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             settings.deactivateAccount(userId)
                 .onFailure { error ->
-                    _state.update { it.copy(errorMessage = error.message) }
+                    _state.update { it.copy(errorMessage = error.toUiText()) }
                 }
         }
     }

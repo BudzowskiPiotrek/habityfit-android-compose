@@ -2,7 +2,10 @@ package com.piodev.habityfit.features.auth.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig.EMAIL_REGEX
+import com.piodev.habityfit.core.util.UiText
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_PASSWORD_LENGTH
 import com.piodev.habityfit.core.config.LimitsConfig.MIN_PASSWORD_LENGTH
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
@@ -35,18 +38,22 @@ class LoginViewModel @Inject constructor(
     }
 
     fun onPasswordRepeatChange(v: String) {
-        val error = if (v != _uiState.value.password) "Las contraseñas no coinciden" else null
+        val error = if (v != _uiState.value.password) {
+            UiText.StringResource(R.string.error_passwords_mismatch)
+        } else null
         _uiState.update { it.copy(passwordRepeat = v, error = null, passwordRepeatError = error) }
     }
 
     fun onFullNameChange(v: String) {
-        val error = if (v.isBlank()) "El nombre no puede estar vacío" else null
+        val error = if (v.isBlank()) UiText.StringResource(R.string.error_name_empty) else null
         _uiState.update { it.copy(fullName = v, error = null, fullNameError = error) }
     }
 
     fun onEmailChange(email: String) {
         val error =
-            if (email.isNotBlank() && !EMAIL_REGEX.matches(email)) "Formato de email incorrecto" else null
+            if (email.isNotBlank() && !EMAIL_REGEX.matches(email)) {
+                UiText.StringResource(R.string.error_email_invalid)
+            } else null
         _uiState.update { it.copy(email = email, error = null, emailError = error) }
     }
 
@@ -58,7 +65,7 @@ class LoginViewModel @Inject constructor(
         val currentState = _uiState.value
         if (currentState.email.isBlank() || currentState.password.isBlank()) {
             _uiState.update {
-                it.copy(error = "Email y contraseña requeridos")
+                it.copy(error = UiText.StringResource(R.string.error_email_password_required))
             }
             return
         }
@@ -83,7 +90,7 @@ class LoginViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            error = e.message ?: "Error desconocido"
+                            error = e.toUiText()
                         )
                     }
                 }
@@ -96,10 +103,13 @@ class LoginViewModel @Inject constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////
     fun acceptInvite() {
         val s = _uiState.value
-        val nameError = if (s.fullName.isBlank()) "El nombre no puede estar vacío" else null
+        val nameError = if (s.fullName.isBlank()) {
+            UiText.StringResource(R.string.error_name_empty)
+        } else null
         val passError = validatePassword(s.password)
-        val repeatError =
-            if (s.password != s.passwordRepeat) "Las contraseñas no coinciden" else null
+        val repeatError = if (s.password != s.passwordRepeat) {
+            UiText.StringResource(R.string.error_passwords_mismatch)
+        } else null
 
         if (nameError != null || passError != null || repeatError != null) {
             _uiState.update {
@@ -128,7 +138,7 @@ class LoginViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            error = e.message ?: "Error desconocido"
+                            error = e.toUiText()
                         )
                     }
                 }
@@ -136,16 +146,25 @@ class LoginViewModel @Inject constructor(
         }
     }
 
-    private fun validatePassword(password: String): String? {
+    private fun validatePassword(password: String): UiText? {
         return when {
-            password.length < MIN_PASSWORD_LENGTH -> "Mínimo $MIN_PASSWORD_LENGTH caracteres"
-            password.length > MAX_PASSWORD_LENGTH -> "Máximo $MAX_PASSWORD_LENGTH caracteres"
+            password.length < MIN_PASSWORD_LENGTH -> UiText.StringResource(
+                R.string.error_password_min,
+                listOf(MIN_PASSWORD_LENGTH)
+            )
+            password.length > MAX_PASSWORD_LENGTH -> UiText.StringResource(
+                R.string.error_password_max,
+                listOf(MAX_PASSWORD_LENGTH)
+            )
 
-            !password.any { it.isUpperCase() } -> "Debe contener al menos una mayúscula"
+            !password.any { it.isUpperCase() } ->
+                UiText.StringResource(R.string.error_password_uppercase)
 
-            !password.any { it.isDigit() } -> "Debe contener al menos un número"
+            !password.any { it.isDigit() } ->
+                UiText.StringResource(R.string.error_password_digit)
 
-            password.contains("'") || password.contains("\"") -> "No se permiten comillas"
+            password.contains("'") || password.contains("\"") ->
+                UiText.StringResource(R.string.error_password_quotes)
             else -> null
         }
     }
