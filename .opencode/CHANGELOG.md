@@ -1,5 +1,13 @@
 # Historial de Cambios
 
+## 2026-01-01 — Graphics: líneas suavizadas, degradado, tooltip y geometría del gráfico en core/util
+
+- **Fecha:** 2026-01-01
+- **Descripción:** `ExerciseProgressChart` rediseña solo la capa visual sin tocar escalas, métricas, colores, datos ni ViewModel. Las líneas pasan de polilínea con puntos fijos en cada muestra a curvas Bézier mediante interpolación cúbica monotónica (Fritsch–Carlson): pasa por todas las muestras, es C1 y no sobrepasa los datos reales. Bajo cada curva se dibuja un degradado vertical del color de la serie que se desvanece hasta la línea base (alpha 0.22 con una serie, 0.13 con varias). Se eliminan los puntos fijos por muestra (solo queda halo + punto si la serie tiene una sola muestra). Al tocar o arrastrar horizontalmente aparece una guía vertical discontinua, un marcador con halo en el punto más cercano y un tooltip (nombre y color de ejercicio, valor con unidad según métrica y fecha)
+- **Motivo:** Sustituir la gráfica actual por una más limpia e interactiva sin cambiar la lógica de negocio.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/graphics/presentation/ui/components/ExerciseProgressChart.kt`, `.opencode/CHANGELOG.md`. Nuevos: `app/src/main/java/com/piodev/habityfit/core/util/ChartPath.kt`, `app/src/test/java/com/piodev/habityfit/core/util/ChartPathTest.kt`.
+- **Verificación:** Verificada por el usuario.
+
 ## 2026-01-01 — i18n: extracción de strings y errores localizables (tarea 7)
 
 - **Fecha:** 2026-01-01
