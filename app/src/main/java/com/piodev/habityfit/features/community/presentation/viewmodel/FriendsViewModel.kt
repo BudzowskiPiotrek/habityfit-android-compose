@@ -6,8 +6,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.piodev.data.repository.SyncRepository
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig.EMAIL_REGEX
 import com.piodev.habityfit.core.config.LimitsConfig.GUID_REGEX
+import com.piodev.habityfit.core.util.UiText
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.habityfit.features.community.domain.repository.FriendsRepository
 import com.piodev.habityfit.features.community.presentation.state.FriendsState
@@ -31,8 +34,10 @@ class FriendsViewModel @Inject constructor(
     fun onFriendCodeChange(newValue: String, isEmailMode: Boolean = false) {
         val error = when {
             newValue.isBlank() -> null
-            isEmailMode && !EMAIL_REGEX.matches(newValue) -> "Formato de email incorrecto"
-            !isEmailMode && !GUID_REGEX.matches(newValue) -> "Formato de código incorrecto"
+            isEmailMode && !EMAIL_REGEX.matches(newValue) ->
+                UiText.StringResource(R.string.error_email_invalid)
+            !isEmailMode && !GUID_REGEX.matches(newValue) ->
+                UiText.StringResource(R.string.error_friend_code_invalid)
             else -> null
         }
         state = state.copy(friendCodeInput = newValue, error = null, friendCodeError = error)
@@ -78,10 +83,12 @@ class FriendsViewModel @Inject constructor(
         val userId = state.currentUserId
         if (friendCode.isEmpty()) return
         if (friendCode == userId) {
-            state = state.copy(error = "No puedes añadirte a ti mismo"); return
+            state = state.copy(error = UiText.StringResource(R.string.error_add_self)); return
         }
         if (!GUID_REGEX.matches(friendCode)) {
-            state = state.copy(friendCodeError = "Formato de código incorrecto"); return
+            state = state.copy(
+                friendCodeError = UiText.StringResource(R.string.error_friend_code_invalid)
+            ); return
         }
         viewModelScope.launch {
             state = state.copy(isLoading = true)
@@ -98,7 +105,7 @@ class FriendsViewModel @Inject constructor(
                 .onFailure { exception ->
                     state = state.copy(
                         isLoading = false,
-                        error = exception.message ?: "Error desconocido"
+                        error = exception.toUiText()
                     )
                 }
         }
@@ -114,7 +121,7 @@ class FriendsViewModel @Inject constructor(
                 .onFailure { exception ->
                     state = state.copy(
                         isLoading = false,
-                        error = exception.message ?: "Error desconocido"
+                        error = exception.toUiText()
                     )
                 }
         }
@@ -125,7 +132,9 @@ class FriendsViewModel @Inject constructor(
         val userId = state.currentUserId
         if (email.isEmpty()) return
         if (!EMAIL_REGEX.matches(email)) {
-            state = state.copy(friendCodeError = "Formato de email incorrecto"); return
+            state = state.copy(
+                friendCodeError = UiText.StringResource(R.string.error_email_invalid)
+            ); return
         }
         viewModelScope.launch {
             state = state.copy(isLoading = true)
@@ -142,7 +151,7 @@ class FriendsViewModel @Inject constructor(
                 .onFailure { exception ->
                     state = state.copy(
                         isLoading = false,
-                        error = exception.message ?: "Error desconocido"
+                        error = exception.toUiText()
                     )
                 }
         }

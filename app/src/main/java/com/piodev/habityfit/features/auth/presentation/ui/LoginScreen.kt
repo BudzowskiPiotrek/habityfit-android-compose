@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.piodev.habityfit.R
+import com.piodev.habityfit.core.util.asString
 import com.piodev.habityfit.features.auth.presentation.viewmodel.LoginViewModel
 
 @Composable
@@ -98,7 +99,7 @@ fun LoginScreen(
                     isError = uiState.fullNameError != null,
                     supportingText = {
                         if (uiState.fullNameError != null)
-                            Text(uiState.fullNameError!!, color = MaterialTheme.colorScheme.error)
+                            Text(uiState.fullNameError!!.asString(), color = MaterialTheme.colorScheme.error)
                         else
                             Text(
                                 stringResource(R.string.auth_fullname_st),
@@ -118,7 +119,7 @@ fun LoginScreen(
                     isError = uiState.passwordError != null,
                     supportingText = {
                         if (uiState.passwordError != null)
-                            Text(uiState.passwordError!!, color = MaterialTheme.colorScheme.error)
+                            Text(uiState.passwordError!!.asString(), color = MaterialTheme.colorScheme.error)
                         else
                             Text(
                                 stringResource(R.string.auth_password_st),
@@ -139,7 +140,7 @@ fun LoginScreen(
                     supportingText = {
                         if (uiState.passwordRepeatError != null)
                             Text(
-                                uiState.passwordRepeatError!!,
+                                uiState.passwordRepeatError!!.asString(),
                                 color = MaterialTheme.colorScheme.error
                             )
                         else
@@ -161,7 +162,7 @@ fun LoginScreen(
                     isError = uiState.emailError != null,
                     supportingText = {
                         if (uiState.emailError != null)
-                            Text(uiState.emailError!!, color = MaterialTheme.colorScheme.error)
+                            Text(uiState.emailError!!.asString(), color = MaterialTheme.colorScheme.error)
                     }
                 )
                 Spacer(Modifier.height(4.dp))
@@ -179,7 +180,7 @@ fun LoginScreen(
             uiState.error?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = it,
+                    text = it.asString(),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall
                 )

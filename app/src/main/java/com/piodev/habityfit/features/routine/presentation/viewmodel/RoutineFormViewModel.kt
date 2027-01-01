@@ -3,6 +3,9 @@ package com.piodev.habityfit.features.routine.presentation.viewmodel
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.R
+import com.piodev.habityfit.core.util.UiText
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.features.exercises.domain.repository.ExerciseRepository
 import com.piodev.data.model.Routine
 import com.piodev.data.model.RoutineExercise
@@ -164,7 +167,7 @@ class RoutineFormViewModel @Inject constructor(
                 }
                 state = state.copy(isSaved = true)
             } catch (e: Exception) {
-                state = state.copy(error = e.message)
+                state = state.copy(error = e.toUiText())
             } finally {
                 state = state.copy(isLoading = false)
             }
@@ -206,10 +209,12 @@ class RoutineFormViewModel @Inject constructor(
                         isDataLoaded = true
                     )
                 } else {
-                    state = state.copy(error = "La rutina no existe en la base de datos")
+                    state = state.copy(
+                        error = UiText.StringResource(R.string.error_routine_not_found)
+                    )
                 }
             } catch (e: Exception) {
-                state = state.copy(error = e.message)
+                state = state.copy(error = e.toUiText())
             } finally {
                 state = state.copy(isLoading = false)
             }

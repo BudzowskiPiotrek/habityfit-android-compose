@@ -33,7 +33,7 @@ fun SettingsPickerHeight(
         style = MaterialTheme.typography.titleMedium)
 
     Text(
-        text = "$sliderValue cm",
+        text = stringResource(R.string.settings_height_value, sliderValue),
         style = MaterialTheme.typography.displayMedium,
         fontWeight = FontWeight.ExtraBold,
         color = MaterialTheme.colorScheme.primary

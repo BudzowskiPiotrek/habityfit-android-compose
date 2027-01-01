@@ -26,10 +26,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.piodev.habityfit.R
 import com.piodev.habityfit.features.exercises.presentation.ui.componets.ExercisePatternViewer
 import com.piodev.data.model.RoutineExercise
 
@@ -106,13 +108,19 @@ fun ExerciseDetailCard(
                     ) {
                         if (targetWeight != null) {
                             Text(
-                                text = "Peso objetivo: ${targetWeight} kg",
+                                text = stringResource(
+                                    R.string.exercise_detail_target_weight,
+                                    targetWeight
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Text(
-                            text = "Descanso: ${exercise.restSecond}s",
+                            text = stringResource(
+                                R.string.exercise_detail_rest,
+                                exercise.restSecond
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

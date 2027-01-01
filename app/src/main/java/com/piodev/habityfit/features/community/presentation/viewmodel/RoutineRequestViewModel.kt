@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.habityfit.features.community.domain.repository.RoutineRequestRepository
 import com.piodev.habityfit.features.community.presentation.state.RoutineRequestState
@@ -45,14 +46,14 @@ class RoutineRequestViewModel @Inject constructor(
     fun acceptRequest(requestId: String) {
         viewModelScope.launch {
             repository.acceptRequest(requestId)
-                .onFailure { state = state.copy(error = it.message) }
+                .onFailure { state = state.copy(error = it.toUiText()) }
         }
     }
 
     fun declineRequest(requestId: String) {
         viewModelScope.launch {
             repository.declineRequest(requestId)
-                .onFailure { state = state.copy(error = it.message) }
+                .onFailure { state = state.copy(error = it.toUiText()) }
         }
     }
 }

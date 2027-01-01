@@ -5,8 +5,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig
+import com.piodev.habityfit.core.util.UiText
 import com.piodev.habityfit.core.util.normalizeDouble
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import com.piodev.data.model.BodyMeasurement
 import com.piodev.habityfit.features.measurements.domain.repository.MeasurementsRepository
@@ -109,10 +112,12 @@ class MeasurementsFormViewModel @Inject constructor(
                         isDataLoaded = true
                     )
                 } else {
-                    state = state.copy(error = "La medición no existe en la base de datos")
+                    state = state.copy(
+                        error = UiText.StringResource(R.string.error_measurement_not_found)
+                    )
                 }
             } catch (e: Exception) {
-                state = state.copy(error = e.message)
+                state = state.copy(error = e.toUiText())
             } finally {
                 state = state.copy(isLoading = false)
             }

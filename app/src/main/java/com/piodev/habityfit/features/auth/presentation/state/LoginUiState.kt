@@ -1,5 +1,7 @@
 package com.piodev.habityfit.features.auth.presentation.state
 
+import com.piodev.habityfit.core.util.UiText
+
 data class LoginUiState(
     val email: String = "",
     val password: String = "",
@@ -7,14 +9,14 @@ data class LoginUiState(
     val fullName: String = "",
 
     val isLoading: Boolean = false,
-    val error: String? = null,
+    val error: UiText? = null,
     val isLoginSuccess: Boolean = false,
 
     val isInviteMode: Boolean = false,
     val inviteToken: String? = null,
 
-    val passwordError: String? = null,
-    val passwordRepeatError: String? = null,
-    val fullNameError: String? = null,
-    val emailError: String? = null
+    val passwordError: UiText? = null,
+    val passwordRepeatError: UiText? = null,
+    val fullNameError: UiText? = null,
+    val emailError: UiText? = null
 )

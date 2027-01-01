@@ -1,6 +1,8 @@
 package com.piodev.habityfit.features.auth.presentation.viewmodel
 
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.testing.MainDispatcherRule
+import com.piodev.habityfit.core.util.UiText
 import com.piodev.habityfit.features.auth.domain.repository.AuthRepository
 import io.mockk.coEvery
 import io.mockk.mockk
@@ -25,7 +27,10 @@ class RegisterViewModelTest {
         val viewModel = RegisterViewModel(authRepository)
 
         viewModel.onEmailChange("invalid")
-        assertEquals("Formato de email incorrecto", viewModel.uiState.value.emailError)
+        assertEquals(
+            UiText.StringResource(R.string.error_email_invalid),
+            viewModel.uiState.value.emailError
+        )
 
         viewModel.onEmailChange("user@example.com")
         assertEquals("user@example.com", viewModel.uiState.value.email)
@@ -39,7 +44,10 @@ class RegisterViewModelTest {
 
         viewModel.register()
 
-        assertEquals("Formato de email incorrecto", viewModel.uiState.value.emailError)
+        assertEquals(
+            UiText.StringResource(R.string.error_email_invalid),
+            viewModel.uiState.value.emailError
+        )
         assertFalse(viewModel.uiState.value.isLoading)
     }
 
@@ -68,6 +76,9 @@ class RegisterViewModelTest {
 
         assertFalse(viewModel.uiState.value.isLoading)
         assertFalse(viewModel.uiState.value.isRegisterSuccess)
-        assertEquals("Email ya registrado", viewModel.uiState.value.error)
+        assertEquals(
+            UiText.DynamicString("Email ya registrado"),
+            viewModel.uiState.value.error
+        )
     }
 }

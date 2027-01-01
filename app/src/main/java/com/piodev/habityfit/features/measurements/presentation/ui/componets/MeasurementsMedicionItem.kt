@@ -72,7 +72,7 @@ fun MeasurementsMedicionItem(
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
-                        text = "${medicion.weight} kg",
+                        text = stringResource(R.string.weight_kg_value, medicion.weight),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Black
                     )

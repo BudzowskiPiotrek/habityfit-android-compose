@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.features.graphics.domain.repository.GraphicsRepository
 import com.piodev.habityfit.features.graphics.presentation.state.ExerciseSeriesUiItem
 import com.piodev.habityfit.features.graphics.presentation.state.GraphicsLoadState
@@ -51,9 +52,7 @@ class GraphicsViewModel @Inject constructor(
                     }
             } catch (e: Exception) {
                 state = state.copy(
-                    loadState = GraphicsLoadState.Error(
-                        e.message ?: "Error desconocido"
-                    )
+                    loadState = GraphicsLoadState.Error(e.toUiText())
                 )
             }
         }

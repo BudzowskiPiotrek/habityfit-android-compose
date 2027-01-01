@@ -98,26 +98,39 @@ fun RecordSlotCard(
                             } else {
                                 Color(0xFF5A2D00)
                             }
-                            Box(
-                                modifier = Modifier
-                                    .background(
-                                        color = trendBackground,
-                                        shape = RoundedCornerShape(50)
-                                    )
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
+                                Box(
+                                    modifier = Modifier
+                                        .background(
+                                            color = trendBackground,
+                                            shape = RoundedCornerShape(50)
+                                        )
+                                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(
+                                            R.string.records_slot_trend_value,
+                                            stringResource(
+                                                if (stats.isIncreasing) R.string.records_trend_up
+                                                else R.string.records_trend_down
+                                            ),
+                                            formatWeight(stats.latestOneRm)
+                                        ),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = trendTextColor
+                                    )
+                                }
                                 Text(
                                     text = stringResource(
-                                        R.string.records_slot_trend_value,
-                                        stringResource(
-                                            if (stats.isIncreasing) R.string.records_trend_up
-                                            else R.string.records_trend_down
-                                        ),
-                                        formatWeight(stats.latestOneRm)
+                                        R.string.records_slot_last_exercise_order,
+                                        stats.lastExerciseOrder + 1
                                     ),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = trendTextColor
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.White
                                 )
                             }
                         }

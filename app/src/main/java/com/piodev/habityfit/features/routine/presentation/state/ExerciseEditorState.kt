@@ -1,5 +1,7 @@
 package com.piodev.habityfit.features.routine.presentation.state
 
+import com.piodev.habityfit.core.util.UiText
+
 data class ExerciseEditorState(
     val exerciseId: String = "",
     val sets: String = "",
@@ -9,6 +11,6 @@ data class ExerciseEditorState(
     val targetWeight: String = "",
 
     val isLoading: Boolean = false,
-    val error: String? = null,
+    val error: UiText? = null,
     val isSaved: Boolean = false,
 )

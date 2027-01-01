@@ -5,7 +5,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.piodev.habityfit.R
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_DURATION
+import com.piodev.habityfit.core.util.UiText
+import com.piodev.habityfit.core.util.toUiText
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_NOTES
 import com.piodev.habityfit.core.config.LimitsConfig.MAX_WORKOUT_TITLE
 import com.piodev.habityfit.core.util.limitTextLength
@@ -120,7 +123,7 @@ class WorkoutFormViewModel @Inject constructor(
                 }
                 state = state.copy(isSaved = true)
             } catch (e: Exception) {
-                state = state.copy(error = e.message)
+                state = state.copy(error = e.toUiText())
             } finally {
                 state = state.copy(isLoading = false)
             }
@@ -156,10 +159,12 @@ class WorkoutFormViewModel @Inject constructor(
                         isDataLoaded = true
                     )
                 } else {
-                    state = state.copy(error = "La sesion no existe en la base de datos")
+                    state = state.copy(
+                        error = UiText.StringResource(R.string.error_session_not_found)
+                    )
                 }
             } catch (e: Exception) {
-                state = state.copy(error = e.message)
+                state = state.copy(error = e.toUiText())
             } finally {
                 state = state.copy(isLoading = false)
             }

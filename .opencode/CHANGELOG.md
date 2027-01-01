@@ -1,5 +1,36 @@
 # Historial de Cambios
 
+## 2026-01-01 — Graphics: líneas suavizadas, degradado, tooltip y geometría del gráfico en core/util
+
+- **Fecha:** 2026-01-01
+- **Descripción:** `ExerciseProgressChart` rediseña solo la capa visual sin tocar escalas, métricas, colores, datos ni ViewModel. Las líneas pasan de polilínea con puntos fijos en cada muestra a curvas Bézier mediante interpolación cúbica monotónica (Fritsch–Carlson): pasa por todas las muestras, es C1 y no sobrepasa los datos reales. Bajo cada curva se dibuja un degradado vertical del color de la serie que se desvanece hasta la línea base (alpha 0.22 con una serie, 0.13 con varias). Se eliminan los puntos fijos por muestra (solo queda halo + punto si la serie tiene una sola muestra). Al tocar o arrastrar horizontalmente aparece una guía vertical discontinua, un marcador con halo en el punto más cercano y un tooltip (nombre y color de ejercicio, valor con unidad según métrica y fecha)
+- **Motivo:** Sustituir la gráfica actual por una más limpia e interactiva sin cambiar la lógica de negocio.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/graphics/presentation/ui/components/ExerciseProgressChart.kt`, `.opencode/CHANGELOG.md`. Nuevos: `app/src/main/java/com/piodev/habityfit/core/util/ChartPath.kt`, `app/src/test/java/com/piodev/habityfit/core/util/ChartPathTest.kt`.
+- **Verificación:** Verificada por el usuario.
+
+## 2026-01-01 — i18n: extracción de strings y errores localizables (tarea 7)
+
+- **Fecha:** 2026-01-01
+- **Descripción:** Se añade `UiText` (`StringResource`/`DynamicString`) con `asString()` composable, `AppException` y `toUiText()` en `core/util/UiText.kt`. Los mensajes de error de ViewModels y repositorios (`Login`, `Register`, `Friends`, `Settings`, `Measurements`, `Routine`, `Workout`, `ExerciseEdit`, `Informe`, `Graphics`, `RoutineRequest`, `AuthRepositoryImpl`, `FriendsRepositoryImpl`) pasan de literales en español a recursos `error_*` en `values/` (inglés) y `values-es/` (español); los estados de error usan `UiText?` y las pantallas lo resuelven con `asString()`. Se extraen los literales de UI restantes (`ContentError`, `SetEditorRow`, `WorkoutDetailCard`, `SettingsPickerHeight`, `MeasurementsMedicionItem`, `RMResultItem`, `RMFirstResultItem`, `RoutineSelectionItem`, `ExerciseDetailCard`) a recursos en ambos idiomas. Tests de `LoginViewModel` y `RegisterViewModel` actualizados.
+- **Motivo:** Completar la localización de textos hardcodeados antes de seguir con las fases 2+.
+- **Archivos afectados:** múltiples estados, ViewModels, repositorios, pantallas y componentes de `app`; `app/src/main/res/values/strings.xml`, `app/src/main/res/values-es/strings.xml`, `app/src/test/.../LoginViewModelTest.kt`, `RegisterViewModelTest.kt`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`. Nuevo: `app/src/main/java/com/piodev/habityfit/core/util/UiText.kt`.
+- **Verificación:** Verificada por el usuario.
+
+## 2026-12-31 — i18n fase 1: inglés por defecto y español según el idioma del sistema
+
+- **Fecha:** 2026-12-31
+- **Descripción:** `app/src/main/res/values-es/strings.xml` conserva los textos en español existentes y `app/src/main/res/values/strings.xml` pasa a ser la traducción inglesa con las mismas 257 claves y placeholders. El inglés queda como recurso por defecto y Android elige el idioma según el sistema, sin selector manual ni `setApplicationLocales`. Se añade `app/src/main/res/xml/locales_config.xml` (en, es) y `android:localeConfig` en el manifiesto para que el sistema conozca los idiomas soportados.
+- **Archivos afectados:** `app/src/main/res/values/strings.xml`, `app/src/main/res/values-es/strings.xml`, `app/src/main/res/xml/locales_config.xml`, `app/src/main/AndroidManifest.xml`, `.opencode/TASK.md`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Claves y placeholders coinciden entre `values/` y `values-es/`. Verificada por el usuario.
+
+## 2026-12-28 — Records: nº de ejercicio de la última sesión en la esquina de la card
+
+- **Fecha:** 2026-12-28
+- **Descripción:** En la parte superior de `RecordSlotCard`, la esquina derecha pasa de contener solo el badge de tendencia a una columna centrada horizontalmente con el badge (`▲/▼ 1RM X kg`, sin cambios) y, debajo, el texto blanco `Nº ejercicio` en estilo `bodySmall` (el mismo tamaño que el texto de la parte inferior de la card). Ese número corresponde al orden con el que el ejercicio se entrenó por última vez: se añadió `lastExerciseOrder` a `RecordExerciseStats` (por defecto `exerciseOrder`) y `toRecordStatsByExercise()` guarda el `workoutExercise.order` de la sesión más reciente en `LatestSessionBest` para asignarlo al estadístico. Las partes central e inferior de la card no cambian y la línea `Max real: … · Nº ejercicio` sigue usando `exerciseOrder` (el de la sesión del mejor 1RM). Nueva cadena `records_slot_last_exercise_order` (`%1$dº ejercicio`).
+- **Motivo:** Mostrar de un vistazo en qué posición de la rutina se entrena actualmente el ejercicio, sin tocar el 1RM ni el máximo real ya existentes.
+- **Archivos afectados:** `app/src/main/java/com/piodev/habityfit/features/record/data/model/RecordExerciseStats.kt`, `app/src/main/java/com/piodev/habityfit/features/record/data/mapper/RecordStatsMappers.kt`, `app/src/main/java/com/piodev/habityfit/features/record/presentation/ui/components/RecordSlotCard.kt`, `app/src/main/res/values/strings.xml`, `.opencode/CHANGELOG.md`.
+- **Verificación:** Verificada por el usuario (tamaño de texto y centrado ajustados tras revisión).
+
 ## 2026-12-21 — Records: rediseño de card, estadísticas históricas y pulido visual
 
 - **Fecha:** 2026-12-21

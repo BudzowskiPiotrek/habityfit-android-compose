@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.piodev.habityfit.R
+import com.piodev.habityfit.core.util.asString
 import com.piodev.habityfit.features.auth.presentation.viewmodel.RegisterViewModel
 
 @Composable
@@ -89,14 +90,14 @@ fun RegisterScreen(
                     isError = uiState.emailError != null,
                     supportingText = {
                         if (uiState.emailError != null)
-                            Text(uiState.emailError!!, color = MaterialTheme.colorScheme.error)
+                            Text(uiState.emailError!!.asString(), color = MaterialTheme.colorScheme.error)
                     }
                 )
 
                 uiState.error?.let {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = it,
+                        text = it.asString(),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall
                     )

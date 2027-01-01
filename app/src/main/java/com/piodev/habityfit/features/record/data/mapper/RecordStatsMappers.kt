@@ -6,7 +6,8 @@ import com.piodev.habityfit.features.record.data.model.RecordExerciseStats
 
 private data class LatestSessionBest(
     val date: Long,
-    val estimatedOneRm: Double
+    val estimatedOneRm: Double,
+    val exerciseOrder: Int
 )
 
 fun List<WorkoutSession>.toRecordStatsByExercise(): Map<String, RecordExerciseStats> {
@@ -42,7 +43,8 @@ fun List<WorkoutSession>.toRecordStatsByExercise(): Map<String, RecordExerciseSt
                 if (latest == null || session.date >= latest.date) {
                     latestBestByExercise[workoutExercise.exerciseId] = LatestSessionBest(
                         date = session.date,
-                        estimatedOneRm = sessionBestRm
+                        estimatedOneRm = sessionBestRm,
+                        exerciseOrder = workoutExercise.order
                     )
                 }
             }
@@ -53,7 +55,8 @@ fun List<WorkoutSession>.toRecordStatsByExercise(): Map<String, RecordExerciseSt
         val latest = latestBestByExercise[exerciseId]
         stats.copy(
             isIncreasing = latest == null || latest.estimatedOneRm >= stats.estimatedOneRm,
-            latestOneRm = latest?.estimatedOneRm ?: stats.estimatedOneRm
+            latestOneRm = latest?.estimatedOneRm ?: stats.estimatedOneRm,
+            lastExerciseOrder = latest?.exerciseOrder ?: stats.exerciseOrder
         )
     }
 }
